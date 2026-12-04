@@ -9,6 +9,7 @@ import {
   localDay,
   keywordStats,
   adDiff,
+  metaLibraryUrl,
   kolFields,
 } from "./model.js";
 import { icon as I, logo } from "./icons.js";
@@ -29,7 +30,7 @@ const panel = (title, body, aside = "") =>
   `<section class="panel"><header class="panelhead"><h2>${title}</h2>${aside}</header>${body}</section>`;
 const table = (heads, rows) =>
   `<div class="tablewrap" tabindex="0" aria-label="数据表"><table><thead><tr>${heads.map((h) => "<th>" + e(h) + "</th>").join("")}</tr></thead><tbody>${rows.map((r) => "<tr>" + r.map((c) => "<td>" + c + "</td>").join("") + "</tr>").join("")}</tbody></table></div>`;
-export function stamp(t, tz) {
+export function stamp(t, tz, precise = false) {
   return t
     ? new Intl.DateTimeFormat("zh-CN", {
         timeZone: tz,
@@ -38,6 +39,7 @@ export function stamp(t, tz) {
         day: "2-digit",
         hour: "2-digit",
         minute: "2-digit",
+        ...(precise ? { second: "2-digit", fractionalSecondDigits: 3 } : {}),
         hourCycle: "h23",
       }).format(new Date(t))
     : "尚无记录";
@@ -56,10 +58,25 @@ export function context(seed, local = {}, ui = {}) {
     ...(ui.scope === "private" ? local.config || {} : {}),
   };
   const snaps = ui.scope === "private" ? local.snapshots || [] : seed.snapshots;
-  const snapsSorted = [...snaps].sort((a, b) =>
+  const markets = [...new Set(snaps.map((s) => s.region))];
+  const market = markets.includes(ui.market)
+    ? ui.market
+    : markets.includes(cfg.region)
+      ? cfg.region
+      : markets[0] || cfg.region;
+  const scopedSnaps =
+    ui.scope === "private" &&
+    ["index", "posts", "topics", "ads"].includes(ui.page)
+      ? snaps.filter((s) => s.region === market)
+      : snaps;
+  const snapsSorted = [...scopedSnaps].sort((a, b) =>
     a.observed_at.localeCompare(b.observed_at),
   );
-  const cutoff = ui.cutoff || snapsSorted.at(-1)?.observed_at || seed.built_at;
+  const selectedCutoff = snapsSorted.some((s) => s.observed_at === ui.cutoff)
+    ? ui.cutoff
+    : "";
+  const cutoff =
+    selectedCutoff || snapsSorted.at(-1)?.observed_at || seed.built_at;
   const records = snapsSorted.filter((s) => s.observed_at <= cutoff);
   const all = history(records);
   const n = Number(ui.period || 30);
@@ -71,9 +88,11 @@ export function context(seed, local = {}, ui = {}) {
   return {
     picked,
     cfg,
+    market,
+    markets,
     seed,
     local,
-    ui,
+    ui: { ...ui, cutoff: selectedCutoff },
     snaps: records,
     available: snapsSorted,
     all,
@@ -154,6 +173,7 @@ function changes(c) {
   const latest = new Map();
   for (const s of c.snaps) latest.set(JSON.stringify([s.source, s.region]), s);
   return [...latest.values()]
+    .sort((a, b) => b.observed_at.localeCompare(a.observed_at))
     .map((s) => {
       const prev = c.snaps
         .filter(
@@ -176,7 +196,19 @@ function changes(c) {
       const adChanges = prev
         ? adDiff(prev, s).filter((a) => a.change !== "连续出现")
         : [];
-      return `<div class="changelog"><div><b>${e(s.source)}</b><small>${e(s.region)} · ${e(stamp(s.observed_at, c.tz))}</small></div><p>${prev ? `对比 ${e(stamp(prev.observed_at, c.tz))}：新增 ${added.length} 条内容，${rise.length} 条播放上升${s.ads.length || s.ad_checks.length ? "，" + adChanges.length + " 条广告变化" : ""}。` : `首次观测，记录 ${s.posts.length} 条内容${s.ads.length || s.ad_checks.length ? "、" + s.ads.length + " 条广告素材" : ""}。`}</p>${added[0] || rise[0] ? link((added[0] || rise[0]).url, "查看代表原帖") : ""}${adChanges[0] ? link(adChanges[0].url, "查看广告") : ""}</div>`;
+      const growth = rise
+        .map((p) => ({
+          p,
+          old: before.get(JSON.stringify([p.platform, p.id])).views,
+        }))
+        .sort((a, b) => b.p.views - b.old - (a.p.views - a.old))
+        .slice(0, 2);
+      const check = s.ad_checks[0];
+      const name =
+        check && s.source.startsWith("Meta 广告库 · ")
+          ? check.account + " · Meta 广告库"
+          : s.source;
+      return `<div class="changelog"><div><b>${e(name)}</b><small>${e(s.region)} · ${e(stamp(s.observed_at, c.tz))}</small></div><p>${prev ? `对比 ${e(stamp(prev.observed_at, c.tz))}：新增 ${added.length} 条内容，${rise.length} 条播放上升${(s.ads.length || s.ads_reviewed) && (prev.ads.length || prev.ads_reviewed) ? "，" + adChanges.length + " 条广告变化" : ""}。` : `首次观测，记录 ${s.posts.length} 条内容${s.ads.length || s.ad_checks.length ? "、" + s.ads.length + " 条广告素材" : ""}。`}</p>${growth.map(({ p, old }) => '<div class="growth">' + link(p.url, p.text || p.account) + "<small>播放 " + fmt(old) + " → " + fmt(p.views) + "（+" + fmt(p.views - old) + "）</small></div>").join("")}${added[0] ? link(added[0].url, "查看新增原帖") : ""}${check ? link(check.url, check.reported_count || (check.count != null ? "在投 " + fmt(check.count) + " 条 · 核查来源" : "核查广告主")) : ""}${adChanges[0] ? link(adChanges[0].url, "查看广告") : ""}</div>`;
     })
     .join("");
 }
@@ -340,7 +372,7 @@ function postsPage(c) {
     )
   );
 }
-function adsPage(c) {
+export function adSelection(c) {
   const adsnaps = c.snaps.filter((s) => s.ads.length || s.ad_checks.length);
   const groups = [
     ...new Set(adsnaps.map((s) => JSON.stringify([s.source, s.region]))),
@@ -356,22 +388,48 @@ function adsPage(c) {
     ),
   );
   const pid = ids.has(c.ui.pageId) ? c.ui.pageId : "";
+  return { adsnaps, groups, g, ss, end, prevs, prev, ids, pid };
+}
+function adsPage(c) {
+  const { adsnaps, groups, g, ss, end, prevs, prev, ids, pid } = adSelection(c);
   const options = (items) =>
-    items.map((s) => [
-      s.observed_at,
-      stamp(s.observed_at, c.tz) + " · " + s.observed_at.slice(17, 23),
-    ]);
-  const entries = prev
-    ? adDiff(prev, end, pid)
-    : (end?.ads || [])
-        .filter((a) => !pid || pid === a.page_id)
-        .map((a) => ({
-          ...a,
-          change: a.status === "stopped" ? "已确认停投" : "首次观测",
-        }));
+    items.map((s) => [s.observed_at, stamp(s.observed_at, c.tz, true)]);
+  const entries =
+    prev && (prev.ads.length || prev.ads_reviewed)
+      ? adDiff(prev, end, pid)
+      : (end?.ads || [])
+          .filter((a) => !pid || pid === a.page_id)
+          .map((a) => ({
+            ...a,
+            change: a.status === "stopped" ? "已确认停投" : "首次观测",
+          }));
   const checks = (end?.ad_checks || []).filter(
     (a) => !pid || a.page_id === pid,
   );
+  const verified = [
+    { account: "GENTLE MONSTER", page_id: "290015664371811" },
+    { account: "J.ESTINA", page_id: "454648791264759" },
+  ];
+  const savedChecks = c.available.flatMap((s) => s.ad_checks);
+  const advertisers = new Map(
+    [...verified, ...savedChecks].map((a) => [a.page_id, a.account]),
+  );
+  const editor = `<p>打开广告主的韩国地区查询页，核对在投数量后保存到个人工作区。首次保存会带入同一广告主已有的公开核查，作为对照。素材明细可通过 JSON 快照导入。</p>
+  <form id="manualAd" class="formspace interactive"><div class="formgrid">
+  ${select("advertiserPreset", "已有广告主", [["", "自定义广告主"], ...[...advertisers]], verified[0].page_id)}
+  <label>品牌名称<input required name="account" value="GENTLE MONSTER"></label>
+  <label>广告主主页 ID<input required name="advertiserId" inputmode="numeric" pattern="[0-9]+" value="290015664371811"></label>
+  <label>页面显示的结果数<input required name="count" type="number" min="0" step="1"></label>
+  ${select(
+    "countKind",
+    "显示口径",
+    [
+      ["exact", "精确计数"],
+      ["approx", "平台标注为约数"],
+    ],
+    "exact",
+  )}</div>
+  <div class="actions"><a class="btn" id="checkAdLink" target="_blank" rel="noreferrer" href="${e(metaLibraryUrl(verified[0].page_id))}">核查韩国广告库 ${I("link")}</a><button class="btn primary">保存本次核查</button></div></form>`;
   return (
     panel(
       "广告观测对比",
@@ -379,16 +437,44 @@ function adsPage(c) {
         ? `<div class="filters interactive">${select(
             "group",
             "来源与地区",
-            groups.map((k) => [k, JSON.parse(k).join(" · ")]),
+            groups.map((k) => {
+              const s = adsnaps.find(
+                (s) => JSON.stringify([s.source, s.region]) === k,
+              );
+              return [
+                k,
+                (s.source.startsWith("Meta 广告库 · ")
+                  ? s.ad_checks[0]?.account || s.source
+                  : s.source) +
+                  " · " +
+                  s.region,
+              ];
+            }),
             g,
           )}${select("to", "本次观测", options(ss), end.observed_at)}${select("from", "对照观测", prevs.length ? options(prevs) : [["", "尚无上次观测"]], prev?.observed_at || "")}${select("pageId", "广告主", [["", "全部广告主"], ...[...ids]], pid)}</div>${
             checks.length
               ? table(
-                  ["广告主", "主页 ID", "核实在投数", "来源"],
+                  [
+                    "广告主",
+                    "主页 ID",
+                    "在投结果",
+                    "上次结果",
+                    "核查时间",
+                    "来源",
+                  ],
                   checks.map((a) => [
                     e(a.account),
                     e(a.page_id),
-                    fmt(a.count),
+                    a.reported_count
+                      ? e(a.reported_count) + "（平台显示）"
+                      : fmt(a.count),
+                    (() => {
+                      const old = prev?.ad_checks.find(
+                        (v) => v.page_id === a.page_id,
+                      );
+                      return e(old?.reported_count || fmt(old?.count));
+                    })(),
+                    e(stamp(end.observed_at, c.tz)),
                     link(a.url, "广告主查询"),
                   ]),
                 )
@@ -400,13 +486,14 @@ function adsPage(c) {
             importLink,
           ),
     ) +
+    panel("广告主核查", editor) +
     panel(
       "广告创意变化",
       entries.length
         ? entries
             .map(
               (a) =>
-                `<article class="ad"><span class="tag">${e(a.change)}</span> <b>${e(a.account)}</b>${a.thumbnail ? '<img loading="lazy" alt="广告创意" class="adthumb" src="' + e(a.thumbnail) + '">' : ""}<p>${e(a.text || "没有文案")}</p><small>${e(a.kind)} · ID ${e(a.id)} ${a.start ? "· 起投 " + e(localDay(a.start, c.tz)) : ""}</small><p>${link(a.url, "素材来源")} ${a.landing ? link(a.landing, "落地页") : ""}</p></article>`,
+                `<article class="ad"><span class="tag">${e(a.change)}</span> <b>${e(a.account)}</b>${a.thumbnail ? '<img loading="lazy" alt="广告创意" class="adthumb" src="' + e(a.thumbnail) + '">' : ""}<p>${e(a.text || "没有文案")}</p><small>${e(a.kind)} · ID ${e(a.id)} ${a.start ? "· 起投 " + e(a.start.length === 10 ? a.start : localDay(a.start, c.tz)) : ""}</small><p>${link(a.url, "素材来源")} ${a.landing ? link(a.landing, "落地页") : ""}</p></article>`,
             )
             .join("")
         : empty("暂无创意明细", "“本次未见”仅表示本次快照没有收录该广告。"),
@@ -607,8 +694,21 @@ export function renderPage(page, c) {
   }[page](c);
   return `<div class="topbar"><button id="menu" class="mobile-btn" aria-controls="side" aria-expanded="false" aria-label="打开导航">${I("menu")}</button><span class="crumb">${I("overview")}<span>工作台</span><i>/</i><strong>${e(base)}</strong></span><label class="scope">${I("database")}<select id="scope" aria-label="选择工作区">${scopeOpts.map((a) => opt(...a, c.scope)).join("")}</select></label></div>
  <main id="main" tabindex="-1"><div class="pagehead"><div><h1>${base}</h1><p>${subtitles[page]}</p></div><div class="actions">${page === "index" ? '<a class="btn primary" href="data.html">' + I("upload") + "导入快照</a>" : ""}${["topics", "posts", "ads", "kol"].includes(page) ? '<button class="btn interactive" id="prompt">' + I("copy") + "复制模块提示词</button>" : ""}</div></div>
- ${!["kol", "data"].includes(page) ? `<div class="contextbar"><span class="market">${I("globe")}${e(c.scope === "public" ? "韩国 · 美物与美妆工具" : c.cfg.region + " · " + c.cfg.brand)}</span><span class="datepick">${I("calendar")}<select id="cutoff" aria-label="截至观测时间">${opt("", "最新观测" + (last ? " · " + localDay(c.available.at(-1).observed_at, c.tz) : ""), c.ui.cutoff || "")}${snapshots.map((t) => opt(t, stamp(t, c.tz) + " · " + t.slice(17, 23), c.ui.cutoff)).join("")}</select></span></div>` : ""}
- ${content}<footer class="pagefoot"><span>${I("clock")}数据截至 ${e(stamp(last, c.tz))}</span><span>页面构建 ${e(stamp(c.seed.built_at, c.tz))} · ${e(c.tz)}</span></footer></main>`;
+ ${
+   !["kol", "data"].includes(page)
+     ? `<div class="contextbar"><span class="market">${I("globe")}${e(c.scope === "public" ? "韩国 · 美物与美妆工具" : c.market + " · " + c.cfg.brand)}</span>${
+         c.scope === "private" && c.markets.length > 1
+           ? select(
+               "marketFilter",
+               "观测地区",
+               c.markets.map((r) => [r, r]),
+               c.market,
+             )
+           : ""
+       }<span class="datepick">${I("calendar")}<select id="cutoff" aria-label="截至观测时间">${opt("", "最新观测" + (last ? " · " + localDay(c.available.at(-1).observed_at, c.tz) : ""), c.ui.cutoff || "")}${snapshots.map((t) => opt(t, stamp(t, c.tz, true), c.ui.cutoff)).join("")}</select></span></div>`
+     : ""
+ }
+ ${content}<footer class="pagefoot"><span>${I("clock")}${page === "kol" ? "合作表导入 " + e(stamp(c.ui.kol?.importedAt, c.tz)) : "数据截至 " + e(stamp(last, c.tz))}</span><span>页面构建 ${e(stamp(c.seed.built_at, c.tz))} · ${e(c.tz)}</span></footer></main>`;
 }
 export function shell(page, seed) {
   const c = context(seed);

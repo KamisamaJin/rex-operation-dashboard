@@ -66,6 +66,16 @@ function date(v, k) {
   if (!iso(v)) throw Error(k + " 需要带时区的 ISO 日期");
   return new Date(v).toISOString();
 }
+function adStart(v) {
+  if (!v) return "";
+  if (
+    /^\d{4}-\d{2}-\d{2}$/.test(v) &&
+    Number.isFinite(Date.parse(v)) &&
+    new Date(v).toISOString().startsWith(v)
+  )
+    return v;
+  return date(v, "广告开始时间");
+}
 function array(v, k) {
   if (!Array.isArray(v)) throw Error(k + " 需要是数组");
   return v;
@@ -120,7 +130,7 @@ export function validateSnapshot(data) {
       : (() => {
           throw Error("广告状态应为 active 或 stopped");
         })(),
-    start: a.start ? date(a.start, "广告开始时间") : "",
+    start: adStart(a.start),
     kind: String(a.kind || "未标注"),
     thumbnail: url(a.thumbnail),
     landing: url(a.landing),
@@ -129,8 +139,12 @@ export function validateSnapshot(data) {
     page_id: str(c.page_id, "主页 ID"),
     account: str(c.account, "广告主"),
     count: num(c.count, "在投数"),
+    ...(c.reported_count
+      ? { reported_count: str(c.reported_count, "平台数量原文") }
+      : {}),
     url: link(c.url, "查询链接"),
   }));
+  if (data.ads_reviewed === true) s.ads_reviewed = true;
   for (const [items, key] of [
     [s.posts, postKey],
     [s.ads, (a) => JSON.stringify([a.page_id, a.id])],
@@ -253,6 +267,11 @@ export function adDiff(from, to, pageId = "") {
     from.observed_at >= to.observed_at
   )
     throw Error("请选择同来源、同地区且先后不同的两个观测时间");
+  if (
+    (!from.ads.length && !from.ads_reviewed) ||
+    (!to.ads.length && !to.ads_reviewed)
+  )
+    return [];
   const key = (a) => JSON.stringify([a.page_id, a.id]);
   const map = (s) =>
     new Map(
@@ -402,4 +421,20 @@ export function brief(posts, brand, notes = {}) {
       "本品牌改编方向：" + (notes[p.key]?.angle || "待编辑"),
     ]),
   ].join("\n");
+}
+
+export function metaLibraryUrl(pageId, country = "KR") {
+  if (
+    !/^\d+$/.test(pageId) ||
+    !(/^[A-Z]{2}$/.test(country) || country === "ALL")
+  )
+    return "";
+  const library = new URL("https://www.facebook.com/ads/library/");
+  library.search = new URLSearchParams({
+    active_status: "active",
+    ad_type: "all",
+    country,
+    view_all_page_id: pageId,
+  });
+  return library.href;
 }

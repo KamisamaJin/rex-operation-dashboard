@@ -1,14 +1,13 @@
 import {
-  pages,
-  initialConfig,
   validateSnapshot,
   mergeSnapshots,
   mapHeaders,
   rankKol,
+  metaLibraryUrl,
   brief,
   fmt,
 } from "./model.js";
-import { context, sidebar, renderPage } from "./view.js";
+import { context, sidebar, renderPage, adSelection } from "./view.js";
 import { readBook } from "./files.js";
 const page = document.body.dataset.page;
 async function loadPublished() {
@@ -41,6 +40,7 @@ let ui = {
   scope,
   period: read(localStorage, "period", 30),
   cutoff: read(sessionStorage, "cutoff." + scope, ""),
+  market: read(sessionStorage, "market." + scope, ""),
   keyword: new URLSearchParams(location.search).get("keyword") || undefined,
   kol: read(sessionStorage, "kol", {}),
 };
@@ -50,7 +50,7 @@ const scoped = () => ({
   notes: data.notesByScope?.[scope] || {},
   savedPosts: data.savedPostsByScope?.[scope] || {},
 });
-const ctx = () => context(seed, scoped(), ui);
+const ctx = () => context(seed, scoped(), { ...ui, page });
 const el = (id) => document.getElementById(id);
 let timer;
 function toast(t) {
@@ -70,6 +70,7 @@ function setScope(v) {
     period: ui.period,
     kol: ui.kol,
     cutoff: read(sessionStorage, "cutoff." + scope, ""),
+    market: read(sessionStorage, "market." + scope, ""),
   };
 }
 function draw(focusId = "") {
@@ -96,12 +97,13 @@ function saveKol(k) {
   sessionStorage.setItem(prefix + "kol", JSON.stringify(k));
   ui.kol = k;
 }
-function selectSheet(sheets, n) {
+function selectSheet(sheets, n, importedAt = new Date().toISOString()) {
   const { rows } = sheets[n];
   const headers = rows[0];
   return {
     sheets,
     sheet: n,
+    importedAt,
     headers,
     mapping: mapHeaders(headers),
     currency: ctx().cfg.currency,
@@ -143,6 +145,26 @@ document.addEventListener("change", async (ev) => {
         ...data,
         notesByScope: { ...data.notesByScope, [scope]: notes },
       });
+      return;
+    }
+    if (id === "advertiserPreset") {
+      const form = el("manualAd");
+      form.elements.account.value = target.value
+        ? target.selectedOptions[0].textContent
+        : "";
+      form.elements.advertiserId.value = target.value;
+      updateAdLink(form);
+      return;
+    }
+    if (id === "marketFilter") {
+      ui.market = target.value;
+      sessionStorage.setItem(
+        prefix + "market." + scope,
+        JSON.stringify(ui.market),
+      );
+      ui.cutoff = "";
+      sessionStorage.removeItem(prefix + "cutoff." + scope);
+      draw(id);
       return;
     }
     if (id === "scope") {
@@ -213,7 +235,9 @@ document.addEventListener("change", async (ev) => {
       return;
     }
     if (id === "kolSheet") {
-      saveKol(selectSheet(ui.kol.sheets, Number(target.value)));
+      saveKol(
+        selectSheet(ui.kol.sheets, Number(target.value), ui.kol.importedAt),
+      );
       draw(id);
     }
   } catch (err) {
@@ -331,34 +355,61 @@ document.addEventListener("click", async (ev) => {
         币种: cfg.currency,
       };
       text = text.replace(/\{\{([^{}]+)\}\}/g, (m, k) => fields[k] || m);
-      let evidence =
-        page === "kol"
-          ? (ui.kol.result || []).map((r) => ({
-              account: r.account,
-              row: r.row,
-              score: r.score,
-              reason: r.reason,
-            }))
-          : page === "ads"
-            ? c.snaps
-                .filter((s) => s.ads.length || s.ad_checks.length)
-                .slice(-2)
-            : (page === "posts" && c.picked.length ? c.picked : c.posts)
-                .filter((p) => !ui.keyword || p.keywords.includes(ui.keyword))
-                .slice(0, 30)
-                .map(({ text, at, source, url, views, keywords }) => ({
-                  text,
-                  at,
-                  source,
-                  url,
-                  views,
-                  keywords,
-                }));
+      let evidence;
+      if (page === "ads") {
+        const { prev, end, pid } = adSelection(c);
+        evidence = [prev, end].filter(Boolean).map((s) => ({
+          ...s,
+          ads: s.ads.filter((a) => !pid || a.page_id === pid),
+          ad_checks: s.ad_checks.filter((a) => !pid || a.page_id === pid),
+        }));
+      } else if (page === "kol") {
+        evidence = {
+          currency: ui.kol.currency,
+          window: ui.kol.window,
+          weights: ui.kol.weights,
+          rows: ui.kol.result || [],
+        };
+      } else {
+        const selected =
+          page === "posts" && c.picked.length
+            ? c.picked
+            : c.posts.filter(
+                (p) =>
+                  (!ui.keyword ||
+                    p.keywords.includes(ui.keyword) ||
+                    (page === "topics" && p.keywords.includes(ui.keywordB))) &&
+                  (!ui.platform || p.platform === ui.platform),
+              );
+        evidence = selected
+          .slice(0, 30)
+          .map(
+            ({
+              text,
+              at,
+              source,
+              url,
+              views,
+              keywords,
+              account,
+              platform,
+            }) => ({
+              text,
+              at,
+              source,
+              url,
+              views,
+              keywords,
+              account,
+              platform,
+            }),
+          );
+      }
       text +=
         "\n\n【本次已观测数据】\n观察市场：" +
-        cfg.region +
+        c.market +
         "。截至 " +
-        c.cutoff +
+        (page === "kol" ? ui.kol.importedAt || "尚未导入合作表" : c.cutoff) +
         "。平台和指标以以下来源为准，缺失项保留为空。\n" +
         JSON.stringify(evidence, null, 2);
       toast((await copy(text)) || "已复制全局要求、模块提示词和观测依据");
@@ -368,11 +419,74 @@ document.addEventListener("click", async (ev) => {
     noteError(err);
   }
 });
+function updateAdLink(form) {
+  const href = metaLibraryUrl(form.elements.advertiserId.value.trim());
+  const a = el("checkAdLink");
+  if (href) a.href = href;
+  else a.removeAttribute("href");
+}
+document.addEventListener("input", (ev) => {
+  if (ev.target.name === "advertiserId") updateAdLink(el("manualAd"));
+});
 document.addEventListener("submit", (ev) => {
   const form = ev.target;
   ev.preventDefault();
   try {
     const f = new FormData(form);
+    if (form.id === "manualAd") {
+      const pageId = f.get("advertiserId").trim(),
+        account = f.get("account").trim(),
+        source = "Meta 广告库 · " + pageId;
+      const snapshot = validateSnapshot({
+        version: 1,
+        source,
+        region: "韩国",
+        observed_at: new Date().toISOString(),
+        posts: [],
+        topics: [],
+        ads: [],
+        ad_checks: [
+          {
+            page_id: pageId,
+            account,
+            count:
+              el("countKind").value === "exact" ? Number(f.get("count")) : null,
+            ...(el("countKind").value === "approx"
+              ? { reported_count: "约" + f.get("count") + "条结果" }
+              : {}),
+            url: metaLibraryUrl(pageId),
+          },
+        ],
+      });
+      data = state();
+      const hasBaseline = data.snapshots.some(
+        (s) => s.source === source && s.region === snapshot.region,
+      );
+      const baseline = hasBaseline
+        ? null
+        : seed.snapshots
+            .filter(
+              (s) =>
+                s.source === source &&
+                s.region === snapshot.region &&
+                s.observed_at < snapshot.observed_at,
+            )
+            .at(-1);
+      const merged = mergeSnapshots(
+        data.snapshots,
+        baseline ? [baseline, snapshot] : [snapshot],
+      );
+      persist({ ...data, snapshots: merged.snapshots });
+      setScope("private");
+      ui.cutoff = "";
+      sessionStorage.removeItem(prefix + "cutoff.private");
+      ui.market = "韩国";
+      sessionStorage.setItem(prefix + "market.private", JSON.stringify("韩国"));
+      ui.group = JSON.stringify([source, "韩国"]);
+      draw();
+      toast("已保存本次广告主核查");
+      return;
+    }
     if (form.id === "config") {
       const cfg = Object.fromEntries([...f].map(([k, v]) => [k, v.trim()]));
       new Intl.DateTimeFormat("zh-CN", { timeZone: cfg.timezone });

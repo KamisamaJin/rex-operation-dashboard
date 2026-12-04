@@ -62,6 +62,17 @@ try {
     assert.equal(await p.locator('[aria-current="page"]').count(), 1);
     await shot("desktop-" + page);
   }
+  await go("ads");
+  await has("table", "平台显示");
+  const adSources = await p.locator("#group option").allTextContents();
+  assert.ok(adSources.some((n) => n.includes("J.ESTINA")));
+  await p.locator("#group").selectOption({ label: "J.ESTINA · 韩国" });
+  await has(".ad", "J Week");
+  await p.locator("#prompt").click();
+  assert.match(
+    await p.evaluate(() => navigator.clipboard.readText()),
+    /广告监控|广告投放/,
+  );
   await go("index");
   await p.locator('[data-period="7"]').click();
   await has(".chart-key", "按发布日期");
@@ -156,6 +167,11 @@ try {
   await go("posts");
   await p.locator("#sort").selectOption("speed");
   await has(".post", "每小时新增播放 2");
+  await p.locator("#prompt").click();
+  assert.match(
+    await p.evaluate(() => navigator.clipboard.readText()),
+    /爆款视频/,
+  );
   await go("ads");
   for (const t of ["首次见于本次", "连续出现", "本次未见", "已确认停投"])
     await has(".ad", t);
@@ -164,7 +180,42 @@ try {
   await has(".ad", "首次观测");
   await p.locator("#to").selectOption({ index: 1 });
   await shot("ads-populated");
-  ok("cross-date deltas, captured zero and 4 ad lifecycle states");
+  await p.locator("#advertiserPreset").selectOption("");
+  await p.locator("#manualAd [name=account]").fill("手工核查验收");
+  await p.locator("#manualAd [name=advertiserId]").fill("303");
+  assert.match(
+    await p.locator("#checkAdLink").getAttribute("href"),
+    /country=KR.*view_all_page_id=303/,
+  );
+  await p.locator("#manualAd [name=count]").fill("0");
+  await p.locator("#manualAd button").click();
+  await has("#toast", "已保存本次广告主核查");
+  const verifiedRow = p.locator("tr").filter({ hasText: "手工核查验收" });
+  assert.equal(await verifiedRow.locator("td").nth(2).innerText(), "0");
+  await p.locator("#advertiserPreset").selectOption("454648791264759");
+  await p.locator("#manualAd [name=count]").fill("23");
+  await p.locator("#countKind").selectOption("approx");
+  await p.locator("#manualAd button").click();
+  await has("table", "约23条结果");
+  await has("table", "约22条结果");
+  ok(
+    "cross-date deltas, exact zero, approximate counts, baseline and 4 ad lifecycle states",
+  );
+  await go("data");
+  const differentMarket = sample(1);
+  differentMarket.region = "日本";
+  differentMarket.posts = [differentMarket.posts[0]];
+  await p
+    .locator("#snapFile")
+    .setInputFiles(file("另一地区.json", JSON.stringify(differentMarket)));
+  await has("#toast", "新增 1 份");
+  await go("index");
+  await p.locator("#marketFilter").selectOption("日本");
+  assert.equal(await p.locator(".stat strong").first().innerText(), "1");
+  await go("topics");
+  assert.equal(await p.locator("#marketFilter").inputValue(), "日本");
+  await p.locator("#marketFilter").selectOption("韩国");
+  ok("market scope does not combine independent regions");
   await go("kol");
   down = p.waitForEvent("download");
   await p.locator("#kolTemplate").click();
@@ -176,6 +227,8 @@ try {
   await p.locator("#kolMapping button").click();
   await has("table", "1.20");
   await has("table", "1.14");
+  await p.locator("#prompt").click();
+  assert.match(await p.evaluate(() => navigator.clipboard.readText()), /1.14/);
   await has("table", "指标缺失");
   await has("table", "币种不同");
   await p.locator("#quote [name=price]").fill("200");
@@ -205,6 +258,8 @@ try {
     "CSV, multiline data model, XLSX multi-sheet import, raw rows, private ranking, weights, quote",
   );
   await p.locator("#scope").selectOption("public");
+  await go("index");
+  await p.locator("#cutoff").selectOption("");
   for (const width of [390, 320, 810]) {
     await p.setViewportSize({ width, height: 850 });
     for (const pg of files) {

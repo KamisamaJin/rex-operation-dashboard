@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "observed_at": "2026-12-04T13:37:46.971Z",
+  "source": "Meta 广告库 · 290015664371811",
+  "region": "韩国",
+  "posts": [],
+  "topics": [],
+  "ad_checks": [
+    {
+      "page_id": "290015664371811",
+      "account": "GENTLE MONSTER",
+      "count": null,
+      "reported_count": "约11条结果",
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KR&view_all_page_id=290015664371811"
+    }
+  ],
+  "ads": [
+    {
+      "id": "1152041784141713",
+      "page_id": "290015664371811",
+      "account": "GENTLE MONSTER",
+      "status": "active",
+      "text": "韩国官网开放智能眼镜预购，介绍翻译、导航、通话及音乐等免手持功能。",
+      "kind": "多版本素材",
+      "start": "2026-11-26",
+      "url": "https://www.facebook.com/ads/library/?id=1152041784141713",
+      "landing": "https://www.gentlemonster.com/kr/ko/category/intelligent-eyewear/shop-all"
+    },
+    {
+      "id": "4247912892008732",
+      "page_id": "290015664371811",
+      "account": "GENTLE MONSTER",
+      "status": "active",
+      "text": "以智能眼镜系列预购为主题，同一创意和文字用于多个广告。",
+      "kind": "多版本素材",
+      "start": "2026-11-26",
+      "url": "https://www.facebook.com/ads/library/?id=4247912892008732",
+      "landing": "https://www.gentlemonster.com/kr/ko/category/intelligent-eyewear/shop-all"
+    },
+    {
+      "id": "3676273762536683",
+      "page_id": "290015664371811",
+      "account": "GENTLE MONSTER",
+      "status": "active",
+      "text": "展示 Gemini 回答视野中问题的使用场景，邀请美韩顾客预购或预约体验。",
+      "kind": "视频",
+      "start": "2026-12-01",
+      "url": "https://www.facebook.com/ads/library/?id=3676273762536683",
+      "landing": "https://www.gentlemonster.com/kr/ko/category/intelligent-eyewear/shop-all"
+    },
+    {
+      "id": "1132277142748607",
+      "page_id": "290015664371811",
+      "account": "GENTLE MONSTER",
+      "status": "active",
+      "text": "围绕“向眼镜提问”演示智能功能，并介绍门店体验预约。",
+      "kind": "视频",
+      "start": "2026-12-01",
+      "url": "https://www.facebook.com/ads/library/?id=1132277142748607",
+      "landing": "https://www.gentlemonster.com/kr/ko/category/intelligent-eyewear/shop-all"
+    },
+    {
+      "id": "1153746790853155",
+      "page_id": "290015664371811",
+      "account": "GENTLE MONSTER",
+      "status": "active",
+      "text": "以免手持通话和实时分享所见场景为产品卖点。",
+      "kind": "视频",
+      "start": "2026-12-02",
+      "url": "https://www.facebook.com/ads/library/?id=1153746790853155",
+      "landing": "https://www.gentlemonster.com/kr/ko/category/intelligent-eyewear/shop-all"
+    },
+    {
+      "id": "3059532751051253",
+      "page_id": "290015664371811",
+      "account": "GENTLE MONSTER",
+      "status": "active",
+      "text": "演示无需手持设备的个性化导航与路线指引。",
+      "kind": "视频",
+      "start": "2026-12-02",
+      "url": "https://www.facebook.com/ads/library/?id=3059532751051253",
+      "landing": "https://www.gentlemonster.com/kr/ko/category/intelligent-eyewear/shop-all"
+    },
+    {
+      "id": "2363458487739149",
+      "page_id": "290015664371811",
+      "account": "GENTLE MONSTER",
+      "status": "active",
+      "text": "以语音控制音乐为主题，推广智能眼镜预购。",
+      "kind": "视频",
+      "start": "2026-12-03",
+      "url": "https://www.facebook.com/ads/library/?id=2363458487739149",
+      "landing": "https://www.gentlemonster.com/kr/ko/category/intelligent-eyewear/shop-all"
+    },
+    {
+      "id": "1197558276049405",
+      "page_id": "290015664371811",
+      "account": "GENTLE MONSTER",
+      "status": "active",
+      "text": "围绕免手持播放音乐介绍日常佩戴场景。",
+      "kind": "视频",
+      "start": "2026-12-03",
+      "url": "https://www.facebook.com/ads/library/?id=1197558276049405",
+      "landing": "https://www.gentlemonster.com/kr/ko/category/intelligent-eyewear/shop-all"
+    }
+  ]
+}

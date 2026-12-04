@@ -38,7 +38,11 @@ const prompts = promptText
   .slice(1)
   .map((x) => x.trim());
 if (prompts.length !== 5) throw Error("预期 5 段原图提示词");
-const last = raw.at(-1) || {};
+const last =
+  raw
+    .filter((s) => s.accounts?.length)
+    .sort((a, b) => a.observed_at.localeCompare(b.observed_at))
+    .at(-1) || {};
 let status = {};
 try {
   status = JSON.parse(

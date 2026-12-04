@@ -33,7 +33,7 @@ test("imports are chronological, idempotent and reject conflicting observations"
 test("snapshot validation distinguishes unknown and zero and rejects incomplete evidence", () => {
   assert.equal(b.posts[0].shares, null);
   assert.equal(b.topics[0].count, 0);
-  assert.equal(b.ad_checks[0].count, 0);
+  assert.equal(b.ad_checks[1].count, 0);
   for (const mutate of [
     (s) => (s.observed_at = "bad"),
     (s) => (s.posts[0].views = -1),
@@ -113,7 +113,7 @@ test("published input has verified Korean brand sources and unique source-linked
   for (const n of files) {
     const raw = JSON.parse(await readFile("data/public/" + n));
     assert.equal(raw.region, "韩国");
-    for (const account of raw.accounts)
+    for (const account of raw.accounts || [])
       assert.ok(url(account.verification_url));
     snapshots.push(validateSnapshot(raw));
   }
@@ -122,4 +122,27 @@ test("published input has verified Korean brand sources and unique source-linked
   assert.ok(new Set(his.map((p) => p.account)).size >= 3);
   assert.ok(his.every((p) => p.url && p.history.length >= 1));
   assert.ok(his.some((p) => p.history.length >= 2));
+});
+
+test("manual Meta observations preserve platform approximations and date precision", async () => {
+  const names = (await readdir("data/public")).filter((n) =>
+    n.startsWith("meta-"),
+  );
+  const snapshots = await Promise.all(
+    names.map(async (n) =>
+      validateSnapshot(JSON.parse(await readFile("data/public/" + n))),
+    ),
+  );
+  assert.equal(snapshots.length >= 2, true);
+  for (const s of snapshots) {
+    assert.match(s.ad_checks[0].reported_count, /约.+条结果/);
+    assert.equal(s.ad_checks[0].count, null);
+    assert.ok(
+      s.ads.every((a) => a.start.length === 10 && a.url.includes(a.id)),
+    );
+    assert.deepEqual(
+      adDiff(s, { ...s, observed_at: "2099-01-01T00:00:00Z", ads: [] }),
+      [],
+    );
+  }
 });

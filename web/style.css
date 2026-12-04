@@ -1050,3 +1050,12 @@ h3 {
     font-size: 12px;
   }
 }
+.growth {
+  padding: 7px 0;
+}
+.growth a {
+  font-size: 14px;
+}
+.growth small {
+  font-variant-numeric: tabular-nums;
+}

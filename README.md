@@ -7,7 +7,7 @@
 - **观测总览**切换 7 / 30 天或选定历史观测时间。图表按发布日期统计当前样本，每日数值可展开查看。来源失败时保留最近成功的数据并显示记录。
 - **竞品热词**支持关键词比较、品牌覆盖矩阵和平台话题计数。前期样本用于变化对照，受订阅源覆盖范围限制。
 - **内容监测**支持关键词、平台、发布时间和播放增速排序。选入选题篮时保留该次观测，可填写开头手法和改编方向，再导出 Markdown 简报。
-- **广告监控**接受经过核查的广告主主页、地区、素材和计数快照。按相同来源和地区比较两个时间点，区分首次发现、连续出现、本次未见和确认停投。
+- **广告监控**内置两家韩国广告主核查记录及 12 条有编号的真实创意。可按主页打开韩国广告库，记录精确计数或平台约数，也接受经过核查的广告主主页、地区、素材和计数快照。按相同来源和地区比较两个时间点，区分首次发现、连续出现、本次未见和确认停投。
 - **KOL 追踪**在当前标签页解析 CSV / XLSX，确认字段映射并选择工作表。对同币种、同观察窗口的已结案合作计算加权互动分与新报价。原表和排名仅保存在该标签页的 sessionStorage。
 - **数据与配置**支持个人快照批量导入、数据导出、工作区切换和品牌配置。个人数据存储在本浏览器，跨设备可通过快照导出、导入。各模块可复制填好配置与观测依据的原始提示词。
 
@@ -39,4 +39,4 @@ JSON 可包含一份快照或快照数组。每份必须有 version（1）、带
 | posts | id、platform、account、url、published_at、text、keywords，以及 views、likes、comments、saves、shares；可附 thumbnail |
 | topics | keyword、platform、count、url |
 | ads | id、page_id、account、url、status（active / stopped），可附 text、kind、start、thumbnail、landing |
-| ad_checks | page_id、account、count、url |
+| ad_checks | page_id、account、count、url；平台标注约数时填 reported_count 原文，count 留空 |

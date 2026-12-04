@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "observed_at": "2026-12-04T13:37:54.007Z",
+  "source": "Meta 广告库 · 454648791264759",
+  "region": "韩国",
+  "posts": [],
+  "topics": [],
+  "ad_checks": [
+    {
+      "page_id": "454648791264759",
+      "account": "J.ESTINA",
+      "count": null,
+      "reported_count": "约22条结果",
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KR&view_all_page_id=454648791264759"
+    }
+  ],
+  "ads": [
+    {
+      "id": "1163464216431364",
+      "page_id": "454648791264759",
+      "account": "J.ESTINA",
+      "status": "active",
+      "text": "J Week 七天活动推广年度热门商品，文案列出优惠券、银行卡优惠及每天限时福利。",
+      "kind": "公开广告素材",
+      "start": "2026-12-03",
+      "url": "https://www.facebook.com/ads/library/?id=1163464216431364"
+    },
+    {
+      "id": "1597618078787683",
+      "page_id": "454648791264759",
+      "account": "J.ESTINA",
+      "status": "active",
+      "text": "J Week 七天活动推广年度热门商品，文案列出优惠券、银行卡优惠及每天限时福利。",
+      "kind": "公开广告素材",
+      "start": "2026-12-03",
+      "url": "https://www.facebook.com/ads/library/?id=1597618078787683"
+    },
+    {
+      "id": "1161184086316164",
+      "page_id": "454648791264759",
+      "account": "J.ESTINA",
+      "status": "active",
+      "text": "J Week 七天活动推广年度热门商品，文案列出优惠券、银行卡优惠及每天限时福利。",
+      "kind": "公开广告素材",
+      "start": "2026-12-03",
+      "url": "https://www.facebook.com/ads/library/?id=1161184086316164"
+    },
+    {
+      "id": "29454084887588809",
+      "page_id": "454648791264759",
+      "account": "J.ESTINA",
+      "status": "active",
+      "text": "J Week 七天活动推广年度热门商品，文案列出优惠券、银行卡优惠及每天限时福利。",
+      "kind": "公开广告素材",
+      "start": "2026-12-03",
+      "url": "https://www.facebook.com/ads/library/?id=29454084887588809"
+    }
+  ]
+}

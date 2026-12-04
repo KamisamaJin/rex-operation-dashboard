@@ -47,8 +47,14 @@ export function sample(i) {
       {
         page_id: "101",
         account,
-        count: i ? 0 : 3,
+        count: i ? 2 : 3,
         url: "https://www.facebook.com/ads/library/?view_all_page_id=101",
+      },
+      {
+        page_id: "102",
+        account: "已核查零投放",
+        count: 0,
+        url: "https://www.facebook.com/ads/library/?view_all_page_id=102",
       },
     ],
   };
