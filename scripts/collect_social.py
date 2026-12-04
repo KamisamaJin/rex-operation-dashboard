@@ -4,20 +4,15 @@ import os
 import re
 import sys
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urlencode, urlparse
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
-from collect_public import keywords, write_snapshot
+from collect_public import BRANDS, keywords, write_snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
-BRANDS = [
-    ("GENTLE MONSTER", "gentlemonster", "gentlemonster_official", "6826277474369750017", "290015664371811"),
-    ("J.ESTINA", "j.estina_official", None, None, "454648791264759"),
-    ("STAND OIL", "standoil", "standoil", "7385058217133442056", None),
-    ("PICCASSO BRUSH", "piccasso_official", "piccasso_official", "7030698325930329089", None),
-]
 PLATFORMS = ("Instagram", "TikTok", "Meta 广告")
 STATUS = ROOT / "data/social-status.json"
 ARCHIVE = ROOT / "data/public"
@@ -173,24 +168,34 @@ def mentions(brand):
     return tiktok_posts(videos, brand, mention=term), len(videos)
 
 
-def discover_tiktok(ig):
+class ProfileLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.urls = []
+
+    def handle_starttag(self, tag, attrs):
+        href = dict(attrs).get("href")
+        if tag == "a" and href:
+            self.urls.append(href)
+
+
+def discover_tiktok(ig, website):
+    links = ProfileLinks()
+    with urlopen(website, timeout=15) as page:
+        if urlparse(page.geturl()).hostname.removeprefix("www.") != urlparse(website).hostname.removeprefix("www."):
+            raise SourceError("品牌官网跳转，待复核")
+        links.feed(page.read(2000000).decode("utf-8"))
     result = api("/v1/find-social-profiles", platform="instagram", handle=ig)
     if not matches((result.get("source") or {}).get("handle"), ig):
         raise SourceError("返回的关联账号来源不符")
     handles = set()
-    for link in rows(result, "source_linked_profile_urls"):
+    for link in links.urls + rows(result, "source_linked_profile_urls"):
         if not isinstance(link, str):
             continue
         u = urlparse(link)
         m = re.fullmatch(r"/@([a-zA-Z0-9._]+)/?", u.path)
         if u.hostname in ("www.tiktok.com", "tiktok.com") and m:
             handles.add(m[1])
-    for profile in rows(result, "profiles"):
-        evidence = set(profile.get("evidence") or [])
-        if profile.get("platform") == "tiktok" and evidence & {"website_link", "shared_website", "reciprocal_link", "verified_profile_link"}:
-            handle = str(profile.get("handle") or "")
-            if re.fullmatch(r"[a-zA-Z0-9._]+", handle):
-                handles.add(handle)
     if len(handles) != 1:
         raise SourceError("尚未从品牌官方 Instagram 核实唯一 TikTok 账号")
     return handles.pop()
@@ -256,8 +261,12 @@ def meta(brand, page_id):
 def run():
     previous = json.loads(STATUS.read_text())["checks"] if STATUS.exists() else []
     checks = []
-    for brand, ig, tt, uid, meta_id in BRANDS:
+    for entry in BRANDS:
+        brand, ig = entry["name"], entry["instagram"]
+        tt, uid, meta_id = entry.get("tiktok"), entry.get("tiktok_id"), entry.get("facebook_page")
         for platform in PLATFORMS:
+            if platform == "TikTok" and not (tt or entry.get("track_mentions")):
+                continue
             prior = next((r for r in previous if (r["brand"], r["platform"]) == (brand, platform)), {})
             day = datetime.now(timezone(timedelta(hours=9))).date()
             checked_sample = "品牌提及" not in prior.get("method", "") or "examined" in prior
@@ -281,11 +290,14 @@ def run():
                         due = not checked or datetime.now(timezone.utc) - datetime.fromisoformat(checked.replace("Z", "+00:00")) >= timedelta(days=7)
                         if due:
                             try:
-                                identity = discover_tiktok(ig)
-                            except SourceError as exc:
-                                if "尚未从品牌" not in str(exc):
-                                    raise
-                            check["identity_checked_at"] = now()
+                                identity = discover_tiktok(ig, entry["website"])
+                                check["identity_checked_at"] = now()
+                            except (SourceError, OSError, ValueError) as exc:
+                                # A lookup outage must not disable the separately verifiable mention feed.
+                                if isinstance(exc, SourceError) and "尚未从品牌" in str(exc):
+                                    check["identity_checked_at"] = now()
+                                else:
+                                    check["identity_note"] = "官号来源暂时不可核实"
                     if identity:
                         posts = tiktok(brand, identity, uid)
                     else:

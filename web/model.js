@@ -1,6 +1,6 @@
 export const pages = {
   index: ["观测总览", "overview"],
-  topics: ["竞品热词", "hash"],
+  topics: ["搜索与内容热词", "hash"],
   posts: ["内容监测", "layers"],
   ads: ["广告监控", "megaphone"],
   kol: ["KOL 追踪", "users"],

@@ -15,20 +15,12 @@ from xml.etree import ElementTree
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_CHANNELS = (
-    {"name": "GENTLE MONSTER", "id": "UCzsa6G23UA7EzsZJWiucwBw",
-     "website": "https://www.gentlemonster.com/kr/ko/", "category": "眼镜",
-     "verification_url": "https://www.youtube.com/@gentlemonsterofficial"},
-    {"name": "J.ESTINA", "id": "UC7e-MHte0nu3HkFxJfsTGZQ",
-     "website": "https://www.jestina.co.kr/", "category": "珠宝饰品",
-     "verification_url": "https://www.jestina.co.kr/"},
-    {"name": "STAND OIL", "id": "UCAkLbLYYdIbW49uw5bmVUlg",
-     "website": "https://standoil.kr/", "category": "包袋",
-     "verification_url": "https://standoil.kr/"},
-    {"name": "PICCASSO BRUSH", "id": "UC4_-vbeZN3B3W5EfTzz-9sA",
-     "website": "https://www.piccasso.co.kr/", "category": "美妆工具",
-     "verification_url": "https://www.piccasso.co.kr/"},
-)
+BRANDS = json.loads((ROOT / "data/brands.json").read_text(encoding="utf-8"))
+DEFAULT_CHANNELS = [
+    {"name": b["name"], "id": b["youtube"], "website": b["website"], "category": b["category"],
+     "verification_url": b.get("youtube_evidence", b["website"])}
+    for b in BRANDS if b.get("youtube")
+]
 NS = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
       "media": "http://search.yahoo.com/mrss/"}
 TOPIC_TERMS = {

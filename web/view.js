@@ -46,7 +46,7 @@ export function stamp(t, tz, precise = false) {
 }
 const subtitles = {
   index: "查看内容趋势、品牌动态与最新观测。",
-  topics: "比较关键词的内容覆盖与品牌采用情况。",
+  topics: "查看韩国购物搜索、综合趋势和品牌社媒用词。",
   posts: "筛选近期内容，整理下一份选题简报。",
   ads: "按广告主、地区和观测时间对比创意变化。",
   kol: "统一比较合作表现，试算下一次报价。",
@@ -216,8 +216,8 @@ function overview(c) {
   const accounts = new Set(c.posts.map((p) => p.account));
   const chips = c.ks.slice(0, 5);
   return `<div class="stats">${stat("观测内容", fmt(c.posts.length), "按原帖 ID 去重", "layers")}${stat("覆盖品牌", accounts.size, "周期内发布内容的品牌", "bag", "sage")}${stat("关联关键词", c.ks.length, "命中当前观测样本", "hash", "amber")}${stat("历史快照", c.snaps.length, "截至所选时间", "database", "blue")}</div>
- <div class="dashboard-grid">${panel("内容发布趋势", chart(c), timeTools(c))}${panel("热门关键词", chips.length ? `<div class="ranklist">${chips.map((k, i) => `<a href="topics.html?keyword=${encodeURIComponent(k.name)}"><span class="rank">${String(i + 1).padStart(2, "0")}</span><div><b>${e(k.name)}</b><div class="meter"><i style="width:${Math.round((k.items.length / chips[0].items.length) * 100)}%"></i></div></div><strong>${k.items.length}<small> 条</small></strong></a>`).join("")}</div>` : empty("暂无关键词", "导入带关键词的内容后可查看排行。"), '<a href="topics.html">查看全部</a>')}</div>
- <div class="dashboard-grid lower">${panel("观测变化", changes(c) || empty("等待首份快照", "导入两次观测后可查看变化。", importLink))}${panel("数据来源", health(c), '<a href="data.html">管理</a>')}</div>${spotlight(c)}`;
+ <div class="dashboard-grid">${panel("内容发布趋势", chart(c), timeTools(c))}${panel("品牌帖子高频词", chips.length ? `<div class="ranklist">${chips.map((k, i) => `<a href="topics.html?keyword=${encodeURIComponent(k.name)}"><span class="rank">${String(i + 1).padStart(2, "0")}</span><div><b>${e(k.name)}</b><div class="meter"><i style="width:${Math.round((k.items.length / chips[0].items.length) * 100)}%"></i></div></div><strong>${k.items.length}<small> 条</small></strong></a>`).join("")}</div>` : empty("暂无关键词", "导入带关键词的内容后可查看排行。"), '<a href="topics.html">查看全部</a>')}</div>
+ ${c.scope === "public" ? portalBoards(c, true) : ""}<div class="dashboard-grid lower">${panel("观测变化", changes(c) || empty("等待首份快照", "导入两次观测后可查看变化。", importLink))}${panel("数据来源", health(c), '<a href="data.html">管理</a>')}</div>${spotlight(c)}`;
 }
 function spotlight(c) {
   const pinned = [...c.posts].sort((a, b) =>
@@ -268,7 +268,7 @@ function health(c) {
 }
 function socialCoverage(c) {
   if (c.scope !== "public" || !c.seed.social?.checks?.length) return "";
-  return panel("韩国市场每日采集", '<p>每日韩国时间 08:17 调度。帖子和创意取各账号返回的首批样本，互动指标为公开累计值。广告筛选投放国家 KR 和在投状态。数量缺失时保留空值。</p>' +
+  return panel("韩国市场每日采集", identityReview(c) + '<p>每日韩国时间 08:17 调度。帖子和创意取各账号返回的首批样本，互动指标为公开累计值。广告筛选投放国家 KR 和在投状态。数量缺失时保留空值。</p>' +
     table(["品牌", "平台", "核查对象", "本轮结果", "最近成功（韩国时间）"], c.seed.social.checks.map((r) => {
       const id = r.identity;
       const target = !id ? "待确认" : r.platform === "Meta 广告" ? link(metaLibraryUrl(id), id) :
@@ -276,6 +276,39 @@ function socialCoverage(c) {
       const result = r.examined == null ? r.samples + " 条" : "检查 " + r.examined + " 条，命中 " + r.samples + " 条";
       return [e(r.brand), e(r.platform), target, e(r.state === "ok" ? (r.method || "已采样") + " · " + result : r.reason), e(stamp(r.last_success, "Asia/Seoul"))];
     })) + '<p class="meta">数据服务 ScrapeCreators · 本轮结束 ' + e(stamp(c.seed.social.at, "Asia/Seoul")) + "</p>");
+}
+function portalBoards(c, compact = false) {
+  if (c.scope !== "public") return "";
+  const cutoff = c.ui.cutoff && Date.parse(c.ui.cutoff);
+  const boards = (c.seed.searchBoards || []).filter((b) => !cutoff || Date.parse(b.observed_at) <= cutoff)
+    .sort((a, b) => Date.parse(b.observed_at) - Date.parse(a.observed_at));
+  const portals = [
+    ["naver", "Naver DataLab", "时尚配饰购物热搜", "Naver 购物「패션잡화」日榜，按平台原始名次展示。"],
+    ["daum", "Daum", "韩国综合议题趋势", "Daum 综合搜索、新闻和网页等信号。每天保留一次榜单快照。"],
+  ];
+  const cards = portals.map(([key, source, title, explanation]) => {
+    const board = boards.find((b) => b.source === source);
+    const status = c.seed.searchStatus?.[key];
+    const notice = !cutoff && status?.ok === false ? '<p class="notice">本轮读取失败 · ' + e(stamp(status.at, c.tz)) + '</p>' : "";
+    if (!board) return panel(source + " · " + title, notice + empty("此时间尚无榜单", "可切换到最新观测。"));
+    const when = source === "Daum" ? board.period.replace("오늘 ", "当日 ").replace(" 기준", "（韩国时间）") : board.period;
+    const entries = compact ? board.entries.slice(0, 3) : board.entries;
+    return panel(source + " · " + title, '<p class="meta">' + e(explanation) + '</p>' +
+      '<p class="meta">榜期 ' + e(when) + ' · 采集 ' + e(stamp(board.observed_at, "Asia/Seoul")) + '</p>' + notice +
+      table(["名次", "韩文原词"], entries.map((r) => [r.rank, link(r.url, r.term)])),
+      compact ? '<a href="topics.html#korean-search">完整榜单</a>' : link(board.url, "平台原榜"));
+  });
+  return '<div class="dashboard-grid" id="korean-search">' + cards.join("") + '</div>';
+}
+function identityReview(c) {
+  if (c.scope !== "public" || c.ui.cutoff) return "";
+  const brand = c.seed.brands?.find((b) => b.name === "J.ESTINA");
+  const r = c.seed.social?.checks?.find((row) => row.brand === "J.ESTINA" && row.platform === "TikTok");
+  if (!brand?.identity_review || r?.identity) return "";
+  const review = brand.identity_review;
+  return '<div class="notice"><b>J.ESTINA 韩国 TikTok 官号尚未核实</b><p>' +
+    e(review.date) + ' 人工复核：韩国官网列出 Instagram、Facebook 和 YouTube，两个近名 TikTok 账号均未获得品牌背书。另有可确认的越南市场推广。每日展示品牌提及及实际作者，每周复核官网和官方 Instagram。</p>' +
+    review.sources.map((r) => link(r.url, r.label)).join(" · ") + '</div>';
 }
 function topics(c) {
   const list = c.ks;
@@ -307,8 +340,9 @@ function topics(c) {
   const accounts = [...new Set(c.posts.map((p) => p.account))];
   const top = list.slice(0, 10);
   return (
+    portalBoards(c) +
     panel(
-      "关键词对比",
+      "品牌帖子关键词对比",
       list.length
         ? `<div class="filters interactive">${select("keyword", "关键词 A", options, name)}${select("keywordB", "关键词 B", [["", "不比较"], ...options], b)}</div><div class="compare">${selection.map((k) => `<article><span class="tag"># ${e(k.name)}</span><h3>${k.items.length} <small>条内容</small></h3><p>${k.accounts.size} 个品牌 · ${e([...k.accounts].join("、"))}</p><p>前 ${c.n} 天样本 ${prior.get(k.name) || 0} 条 · 变化 ${k.items.length - (prior.get(k.name) || 0) > 0 ? "+" : ""}${k.items.length - (prior.get(k.name) || 0)} 条</p>${link(k.items[0].url, "代表原帖")} <a href="posts.html?keyword=${encodeURIComponent(k.name)}">查看相关内容</a></article>`).join("")}</div>`
         : empty(
@@ -392,7 +426,7 @@ function postsPage(c) {
  ${rows.length ? `<div class="postlist">${rows.map((p) => `<article class="post"><div class="posthead"><b>${e(p.account)}</b><span>${e(p.platform)} · ${e(localDay(p.published_at, c.tz))}</span></div><div class="postbody">${p.thumbnail ? '<img loading="lazy" referrerpolicy="no-referrer" alt="" src="' + e(p.thumbnail) + '">' : ""}<div><h3>${link(p.url, p.text || "查看原帖")}</h3><div class="tags">${p.keywords.map((k) => "<span># " + e(k) + "</span>").join("")}</div><p class="postnums">播放 <b>${fmt(p.views)}</b>　点赞 <b>${fmt(p.likes)}</b>　评论 <b>${fmt(p.comments)}</b>　收藏 <b>${fmt(p.saves)}</b>　转发 <b>${fmt(p.shares)}</b></p></div></div><footer><small>${p.speed != null ? "每小时新增播放 " + fmt(p.speed) : p.history.length === 1 ? "首次发现" : "暂无可比播放数"} · 观测 ${e(stamp(p.at, c.tz))}</small><button class="btn sm interactive" data-basket="${e(p.key)}" aria-pressed="${basket.has(p.key)}">${I("bookmark")}${basket.has(p.key) ? "移出选题篮" : "加入选题篮"}</button></footer></article>`).join("")}</div>` : empty("当前条件下没有内容", "可换用 30 天时间窗口，或调整关键词与平台。")}`,
       timeTools(c),
     ) +
-    (mentions.length ? panel("TikTok 品牌提及", '<p>韩国地区检索，按韩文品牌名核对文案。下表保留视频的实际作者。</p>' +
+    (mentions.length ? panel("TikTok 品牌提及", identityReview(c) + '<p>韩国地区检索，按韩文品牌名核对文案。下表保留视频的实际作者。</p>' +
       (mentionRows.length ? table(["品牌", "实际作者", "发布日期", "播放", "原帖"], mentionRows.map((p) => [
         e(p.tracked_brand), e(p.account), e(localDay(p.published_at, c.tz)), fmt(p.views), link(p.url, p.text || "查看视频")
       ])) : empty("本周期内没有收录的提及", "可切换观测周期或历史时间。"))) : "") +
@@ -689,17 +723,14 @@ function dataPage(c) {
     panel("数据接入状态", health(c)) + socialCoverage(c) +
     (c.scope === "public"
       ? panel(
-          "官方频道与观测口径",
-          `<p>${e(c.seed.coverage)}</p>` +
-            table(
-              ["品牌", "品类", "品牌官网", "观测源"],
-              c.seed.accounts.map((a) => [
-                e(a.name),
-                e(a.category),
-                link(a.website, "官网"),
-                link(a.profile_url, "官方频道"),
-              ]),
-            ),
+          "观测品牌与选样依据",
+          `<p>当前配置 ${c.seed.brands.length} 个韩国品牌。按眼镜、珠宝、包袋和美妆工具选样，便于同品类对照。覆盖品牌数按所选周期内有内容的品牌计算。各平台本轮结果见上表。</p>` +
+            table(["品牌", "品类", "官网", "已配置的内容渠道"], c.seed.brands.map((b) => [
+              e(b.name), e(b.category), link(b.website, "品牌官网"),
+              [link("https://www.instagram.com/" + b.instagram + "/", "Instagram"),
+               b.tiktok ? link("https://www.tiktok.com/@" + b.tiktok, "TikTok") : (b.track_mentions ? "TikTok 监测" : ""),
+               b.youtube ? link("https://www.youtube.com/channel/" + b.youtube, "YouTube") : ""].filter(Boolean).join(" · ")
+            ]))
         )
       : "")
   );

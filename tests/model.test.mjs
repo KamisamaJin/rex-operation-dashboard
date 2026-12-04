@@ -151,7 +151,11 @@ test("published daily checks agree with the referenced Korean-market snapshots",
   const files = await readdir("data");
   if (!files.includes("social-status.json")) return;
   const { checks } = JSON.parse(await readFile("data/social-status.json"));
-  assert.equal(new Set(checks.map((r) => JSON.stringify([r.brand, r.platform]))).size, 12);
+  const brands = JSON.parse(await readFile("data/brands.json"));
+  const expected = brands.flatMap((b) => [
+    [b.name, "Instagram"], [b.name, "Meta 广告"], ...(b.tiktok || b.track_mentions ? [[b.name, "TikTok"]] : []),
+  ]).map((r) => JSON.stringify(r));
+  assert.deepEqual(checks.map((r) => JSON.stringify([r.brand, r.platform])).sort(), expected.sort());
   const history = await Promise.all((await readdir("data/public")).filter((n) => n.endsWith(".json")).map(async (n) =>
     validateSnapshot(JSON.parse(await readFile("data/public/" + n)))));
   for (const check of checks) {
@@ -175,6 +179,21 @@ test("published daily checks agree with the referenced Korean-market snapshots",
       assert.equal(snapshot.ad_checks[0].count, null);
     } else {
       assert.ok((mentioned || items.length > 0) && items.every((r) => r.platform === check.platform && r.published_at));
+    }
+  }
+});
+
+test("the Korean portals retain independent time, rank and original keyword links", async () => {
+  for (const name of await readdir("data/search")) {
+    const b = JSON.parse(await readFile("data/search/" + name));
+    assert.ok(Date.parse(b.observed_at) && b.period);
+    assert.deepEqual(b.entries.map((r) => r.rank), Array.from({length: 10}, (_, i) => i + 1));
+    const naver = b.source === "Naver DataLab";
+    assert.ok(naver || b.source === "Daum");
+    for (const r of b.entries) {
+      const u = new URL(r.url);
+      assert.equal(u.hostname, naver ? "search.naver.com" : "m.search.daum.net");
+      assert.equal(u.searchParams.get(naver ? "query" : "q"), r.term);
     }
   }
 });

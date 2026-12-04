@@ -1,0 +1,100 @@
+[
+  {
+    "name": "GENTLE MONSTER",
+    "category": "眼镜",
+    "website": "https://www.gentlemonster.com/kr/ko/",
+    "instagram": "gentlemonster",
+    "tiktok": "gentlemonster_official",
+    "tiktok_id": "6826277474369750017",
+    "facebook_page": "290015664371811",
+    "youtube": "UCzsa6G23UA7EzsZJWiucwBw",
+    "youtube_evidence": "https://www.youtube.com/@gentlemonsterofficial"
+  },
+  {
+    "name": "J.ESTINA",
+    "category": "珠宝饰品",
+    "website": "https://jestina.com/",
+    "instagram": "j.estina_official",
+    "tiktok": null,
+    "tiktok_id": null,
+    "facebook_page": "454648791264759",
+    "youtube": "UC7e-MHte0nu3HkFxJfsTGZQ",
+    "youtube_evidence": "https://www.jestina.co.kr/",
+    "track_mentions": true,
+    "identity_review": {
+      "date": "2026-12-04",
+      "sources": [
+        {
+          "label": "韩国品牌官网",
+          "url": "https://jestina.com/"
+        },
+        {
+          "label": "官方 Instagram",
+          "url": "https://www.instagram.com/j.estina_official/"
+        },
+        {
+          "label": "品牌官方 YouTube",
+          "url": "https://www.youtube.com/@jestinacom/about"
+        },
+        {
+          "label": "越南市场项目说明",
+          "url": "https://ablab.com.vn/portfolio/j-estina-2024/"
+        }
+      ]
+    }
+  },
+  {
+    "name": "STAND OIL",
+    "category": "包袋",
+    "website": "https://standoil.kr/",
+    "instagram": "standoil",
+    "tiktok": "standoil",
+    "tiktok_id": "7385058217133442056",
+    "facebook_page": null,
+    "youtube": "UCAkLbLYYdIbW49uw5bmVUlg",
+    "youtube_evidence": "https://standoil.kr/"
+  },
+  {
+    "name": "PICCASSO BRUSH",
+    "category": "美妆工具",
+    "website": "https://www.piccasso.co.kr/",
+    "instagram": "piccasso_official",
+    "tiktok": "piccasso_official",
+    "tiktok_id": "7030698325930329089",
+    "facebook_page": null,
+    "youtube": "UC4_-vbeZN3B3W5EfTzz-9sA",
+    "youtube_evidence": "https://www.piccasso.co.kr/"
+  },
+  {
+    "name": "OSOI",
+    "category": "包袋",
+    "website": "https://osoi.co.kr/",
+    "instagram": "osoi_official",
+    "tiktok": "osoiofficial",
+    "tiktok_id": "7319408672651904002"
+  },
+  {
+    "name": "BLUE ELEPHANT",
+    "category": "眼镜",
+    "website": "https://blueelephant.co/",
+    "instagram": "blueelephant.co",
+    "tiktok": "blueelephant_official",
+    "tiktok_id": "7393557235057001493"
+  },
+  {
+    "name": "VODANA",
+    "category": "美发造型工具",
+    "website": "https://www.voshop.co.kr/index.html",
+    "instagram": "vodana",
+    "tiktok": "vodana_official",
+    "tiktok_id": "6924452348463678465",
+    "youtube": "UCUfgUzQDy7fTWd_64OMiXwA"
+  },
+  {
+    "name": "STONEHENgE",
+    "category": "珠宝饰品",
+    "website": "https://www.stonehenge.co.kr/",
+    "instagram": "stonehenge_official",
+    "youtube": "UC6HxuvGkgRPQxi9be95ldfg"
+  }
+]

@@ -51,7 +51,13 @@ try {
 } catch (err) {
   if (err.code !== "ENOENT") throw err;
 }
+const brands = JSON.parse(await readFile(join(root, "data/brands.json"), "utf8"));
+const searchDir = join(root, "data/search");
+const searchBoards = await Promise.all((await readdir(searchDir)).filter((n) => n.endsWith(".json")).map(async (n) =>
+  JSON.parse(await readFile(join(searchDir, n), "utf8"))));
 const seed = {
+  brands, searchBoards,
+  searchStatus: JSON.parse(await readFile(join(root, "data/search-status.json"), "utf8")),
   snapshots,
   status,
   social: await readFile(join(root, "data/social-status.json"), "utf8")
@@ -60,7 +66,7 @@ const seed = {
   built_at: new Date().toISOString(),
   config: {
     ...initialConfig,
-    competitors: last.accounts?.map((a) => a.name).join("、") || "",
+    competitors: brands.map((a) => a.name).join("、"),
     keywords: last.terms?.join("、") || "",
   },
   accounts: last.accounts || [],

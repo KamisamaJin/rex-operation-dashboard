@@ -20,6 +20,7 @@ jobs:
     outputs:
       collection: ${{ steps.collect.outcome }}
       social: ${{ steps.social.outcome }}
+      search: ${{ steps.search.outcome }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,7 +40,12 @@ jobs:
         env:
           SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
         run: python3 scripts/collect_social.py
-      - name: Validate data and build static reports
+      - name: Read Naver shopping and Daum trends
+        id: search
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[observe]'))
+        continue-on-error: true
+        run: python3 scripts/collect_search.py
+      - name: Test and build the verified dashboard
         run: |
           npm test
           npm run build
@@ -92,7 +98,7 @@ jobs:
         id: publish
         uses: actions/deploy-pages@v4
       - name: Surface an upstream collection failure
-        if: needs.build.outputs.collection == 'failure' || needs.build.outputs.social == 'failure'
+        if: needs.build.outputs.collection == 'failure' || needs.build.outputs.social == 'failure' || needs.build.outputs.search == 'failure'
         run: |
           echo '::error::The verified previous observations were published with a source failure notice.'
           exit 1
