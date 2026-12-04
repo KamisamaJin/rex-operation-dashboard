@@ -243,8 +243,9 @@ function health(c) {
     return '<div class="healthlist">' + row("YouTube", youtube, !c.seed.status?.error)
       + ["Instagram", "TikTok", "Meta 广告"].map((p) => {
         const group = checks.filter((r) => r.platform === p);
-        const count = group.filter((r) => r.state === "ok").length;
-        const mentions = group.filter((r) => r.state === "ok" && r.method?.includes("品牌提及")).length;
+        const current = group.filter(r => r.state === "ok" && localDay(r.last_success, "Asia/Seoul") === localDay(c.seed.social.at, "Asia/Seoul"));
+        const count = current.length;
+        const mentions = current.filter(r => r.method?.includes("品牌提及")).length;
         return row(p, mentions ? `${count - mentions} 个官号 · ${mentions} 个品牌提及` : `${count} / ${group.length} 品牌已更新`, count === group.length);
       }).join("") + "</div>" + (c.seed.status?.error ? '<p class="notice">YouTube 最近采集失败 · ' + e(c.seed.status.error) + "</p>" : "");
   }
@@ -275,7 +276,8 @@ function socialCoverage(c) {
       const target = !id ? "待确认" : r.platform === "Meta 广告" ? link(metaLibraryUrl(id), id) :
         link(r.platform === "Instagram" ? "https://www.instagram.com/" + encodeURIComponent(id) + "/" : "https://www.tiktok.com/@" + encodeURIComponent(id), "@" + id);
       const result = r.examined == null ? r.samples + " 条" : "检查 " + r.examined + " 条，命中 " + r.samples + " 条";
-      const label = r.state === "ok" ? (r.provider || "ScrapeCreators") + " · " + (r.method || "已采样") + " · " + result : r.reason;
+      const earlier = r.last_success && localDay(r.last_success, "Asia/Seoul") !== localDay(c.seed.social.at, "Asia/Seoul");
+      const label = r.state === "ok" ? (earlier ? "沿用上次 · " : "") + (r.provider || "ScrapeCreators") + " · " + (r.method || "已采样") + " · " + result : r.reason;
       return [e(r.brand), e(r.platform), target, e(label) + (r.undated_count ? ' · <a href="posts.html#undated-tiktok">' + e(r.undated_count) + " 条待核发布日期</a>" : ""), e(stamp(r.last_success, "Asia/Seoul"))];
     })) + '<p class="meta">本轮结束 ' + e(stamp(c.seed.social.at, "Asia/Seoul")) + "</p>");
 }

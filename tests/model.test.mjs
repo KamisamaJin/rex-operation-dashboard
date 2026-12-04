@@ -169,7 +169,7 @@ test("published daily checks agree with the referenced Korean-market snapshots",
     const snapshot = history.find((s) => s.source === source && s.observed_at === check.last_success);
     assert.equal(snapshot?.region, "韩国");
     assert.equal(snapshot.provider, check.provider || "ScrapeCreators");
-    assert.ok(["ScrapeCreators", "TikTok 公开主页", "Instagram 公开主页"].includes(snapshot.provider));
+    assert.ok(["ScrapeCreators", "TikTok 公开主页", "Instagram 公开主页", "TikTok 公开主页 + ScrapeCreators"].includes(snapshot.provider));
     const items = ads ? snapshot.ads : snapshot.posts;
     const undated = snapshot.undated_videos || [];
     assert.equal(undated.length, check.undated_count || 0);

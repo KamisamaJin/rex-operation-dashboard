@@ -457,6 +457,23 @@ def run():
                             if FREE_ONLY or CHECK_PUBLIC:
                                 raise SourceError("TikTok 公开主页暂不可读，已保留上次快照")
                             posts = tiktok(brand, identity, uid or check.get("identity_uid"))
+                        if undated and not (FREE_ONLY or CHECK_PUBLIC):
+                            pending_urls = {item["url"] for item in undated}
+                            checked_urls = set(prior.get("date_lookup_urls", []))
+                            if pending_urls - checked_urls:
+                                try:
+                                    more = tiktok(brand, identity, uid or check.get("identity_uid"))
+                                    confirmed = [p for p in more if p["url"] in pending_urls]
+                                    posts.extend(confirmed)
+                                    found = {p["url"] for p in confirmed}
+                                    undated = [v for v in undated if v["url"] not in found]
+                                    checked_urls = pending_urls - found
+                                    if confirmed:
+                                        provider = "TikTok 公开主页 + ScrapeCreators"
+                                        method = "免费主页展示，第三方补核新视频"
+                                except (ValueError, OSError, KeyError, TypeError):
+                                    pass  # Keep the observed videos even if date verification is unavailable.
+                            check["date_lookup_urls"] = sorted(checked_urls & pending_urls)
                     else:
                         if same_day and checked_sample:
                             checks.append({**prior, **check})
