@@ -149,7 +149,23 @@ try {
   await p.locator("#config [name=brand]").fill("韩国配饰验收");
   await p.locator("#config button").click();
   await has("#toast", "已保存");
+  // Hold the data request to exercise a slow connection on the published site.
+  let releaseData;
+  const delayedData = new Promise((resolve) => { releaseData = resolve; });
+  const received = p.waitForRequest((request) => new URL(request.url()).pathname.endsWith("/observations.json"));
+  await p.route("**/observations.json", async (route) => {
+    await delayedData;
+    await route.continue();
+  }, { times: 1 });
   await p.reload({ waitUntil: "domcontentloaded" });
+  await received;
+  try {
+    assert.equal(await p.locator("#config [name=brand]").isVisible(), false);
+    assert.equal(await p.locator("main h1").isVisible(), true);
+  } finally {
+    releaseData();
+  }
+  await p.waitForFunction(() => document.documentElement.dataset.ready === "true");
   assert.equal(
     await p.locator("#config [name=brand]").inputValue(),
     "韩国配饰验收",

@@ -129,7 +129,6 @@ async function copy(t) {
   }
 }
 draw();
-document.documentElement.dataset.ready = "true";
 document.addEventListener("change", async (ev) => {
   const target = ev.target,
     id = target.id;
@@ -559,3 +558,4 @@ document.addEventListener("keydown", (ev) => {
     el("menu")?.setAttribute("aria-expanded", "false");
   }
 });
+document.documentElement.dataset.ready = "true";
