@@ -34,7 +34,7 @@ jobs:
         run: python3 scripts/refresh.py
       - name: Observe Korean Instagram, TikTok and Meta advertisers
         id: social
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && hashFiles('data/social-status.json') == '')
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (hashFiles('data/social-status.json') == '' || contains(github.event.head_commit.message, '[observe]')))
         continue-on-error: true
         env:
           SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}

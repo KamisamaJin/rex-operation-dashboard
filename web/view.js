@@ -78,7 +78,7 @@ export function context(seed, local = {}, ui = {}) {
   const cutoff =
     selectedCutoff || snapsSorted.at(-1)?.observed_at || seed.built_at;
   const records = snapsSorted.filter((s) => s.observed_at <= cutoff);
-  const all = history(records);
+  const all = history(records.filter((s) => !s.tracked_brand));
   const n = Number(ui.period || 30);
   const tz = cfg.timezone;
   const posts = within(all, cutoff, n, tz);
@@ -244,7 +244,8 @@ function health(c) {
       + ["Instagram", "TikTok", "Meta 广告"].map((p) => {
         const group = checks.filter((r) => r.platform === p);
         const count = group.filter((r) => r.state === "ok").length;
-        return row(p, `${count} / ${group.length} 品牌已更新`, count === group.length);
+        const mentions = group.filter((r) => r.state === "ok" && r.method?.includes("品牌提及")).length;
+        return row(p, mentions ? `${count - mentions} 个官号 · ${mentions} 个品牌提及` : `${count} / ${group.length} 品牌已更新`, count === group.length);
       }).join("") + "</div>" + (c.seed.status?.error ? '<p class="notice">YouTube 最近采集失败 · ' + e(c.seed.status.error) + "</p>" : "");
   }
   const sources = [
@@ -272,7 +273,7 @@ function socialCoverage(c) {
       const id = r.identity;
       const target = !id ? "待确认" : r.platform === "Meta 广告" ? link(metaLibraryUrl(id), id) :
         link(r.platform === "Instagram" ? "https://www.instagram.com/" + encodeURIComponent(id) + "/" : "https://www.tiktok.com/@" + encodeURIComponent(id), "@" + id);
-      return [e(r.brand), e(r.platform), target, e(r.state === "ok" ? "已采样 " + r.samples + " 条" : r.reason), e(stamp(r.last_success, "Asia/Seoul"))];
+      return [e(r.brand), e(r.platform), target, e(r.state === "ok" ? (r.method || "已采样") + " · " + r.samples + " 条" : r.reason), e(stamp(r.last_success, "Asia/Seoul"))];
     })) + '<p class="meta">数据服务 ScrapeCreators · 本轮结束 ' + e(stamp(c.seed.social.at, "Asia/Seoul")) + "</p>");
 }
 function topics(c) {
@@ -353,6 +354,9 @@ function topics(c) {
   );
 }
 function postsPage(c) {
+  const mentions = c.snaps.filter((s) => s.tracked_brand);
+  const mentionRows = within(history(mentions), c.cutoff, c.n, c.tz)
+    .sort((a, b) => b.published_at.localeCompare(a.published_at));
   let rows = c.posts.filter(
     (p) =>
       (!c.ui.keyword || p.keywords.includes(c.ui.keyword)) &&
@@ -372,7 +376,7 @@ function postsPage(c) {
     `<div class="formgrid briefnotes"><label>开头手法<input data-note="hook" data-key="${e(p.key)}" value="${e(notes[p.key]?.hook || "")}"></label><label>本品牌改编方向<input data-note="angle" data-key="${e(p.key)}" value="${e(notes[p.key]?.angle || "")}"></label></div>`;
   return (
     panel(
-      "内容列表",
+      "品牌账号内容",
       `<div class="filters interactive">${select("postKeyword", "关键词", [["", "全部关键词"], ...c.ks.map((k) => [k.name, k.name])], c.ui.keyword || "")}${select("platform", "平台", [["", "全部平台"], ...[...new Set(c.posts.map((p) => p.platform))].map((p) => [p, p])], c.ui.platform || "")}${select(
         "sort",
         "排序",
@@ -387,6 +391,10 @@ function postsPage(c) {
  ${rows.length ? `<div class="postlist">${rows.map((p) => `<article class="post"><div class="posthead"><b>${e(p.account)}</b><span>${e(p.platform)} · ${e(localDay(p.published_at, c.tz))}</span></div><div class="postbody">${p.thumbnail ? '<img loading="lazy" referrerpolicy="no-referrer" alt="" src="' + e(p.thumbnail) + '">' : ""}<div><h3>${link(p.url, p.text || "查看原帖")}</h3><div class="tags">${p.keywords.map((k) => "<span># " + e(k) + "</span>").join("")}</div><p class="postnums">播放 <b>${fmt(p.views)}</b>　点赞 <b>${fmt(p.likes)}</b>　评论 <b>${fmt(p.comments)}</b>　收藏 <b>${fmt(p.saves)}</b>　转发 <b>${fmt(p.shares)}</b></p></div></div><footer><small>${p.speed != null ? "每小时新增播放 " + fmt(p.speed) : p.history.length === 1 ? "首次发现" : "暂无可比播放数"} · 观测 ${e(stamp(p.at, c.tz))}</small><button class="btn sm interactive" data-basket="${e(p.key)}" aria-pressed="${basket.has(p.key)}">${I("bookmark")}${basket.has(p.key) ? "移出选题篮" : "加入选题篮"}</button></footer></article>`).join("")}</div>` : empty("当前条件下没有内容", "可换用 30 天时间窗口，或调整关键词与平台。")}`,
       timeTools(c),
     ) +
+    (mentions.length ? panel("TikTok 品牌提及", '<p>韩国地区检索，按韩文品牌名核对文案。下表保留视频的实际作者。</p>' +
+      (mentionRows.length ? table(["品牌", "实际作者", "发布日期", "播放", "原帖"], mentionRows.map((p) => [
+        e(p.tracked_brand), e(p.account), e(localDay(p.published_at, c.tz)), fmt(p.views), link(p.url, p.text || "查看视频")
+      ])) : empty("本周期内没有收录的提及", "可切换观测周期或历史时间。"))) : "") +
     panel(
       "选题篮",
       `${picked.map((p) => '<article class="briefitem"><strong>' + e(p.text || p.account) + "</strong>" + ' <button class="btn sm" data-basket="' + e(p.key) + '">移出</button>' + noteFields(p) + "</article>").join("")}<p>已选 ${basket.size} 条。导出的 Markdown 含原帖、关键词、观测数据与可编辑的改编提纲。</p><button class="btn primary interactive" id="exportBrief" ${basket.size ? "" : "disabled"}>${I("download")}导出选题简报</button>`,

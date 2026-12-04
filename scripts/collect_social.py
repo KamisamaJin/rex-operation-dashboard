@@ -3,7 +3,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlparse
@@ -107,20 +107,22 @@ def instagram(brand, handle):
     return list(posts.values())
 
 
-def tiktok(brand, handle, uid=None):
-    result = api("/v3/tiktok/profile/videos", handle=handle, region="KR", include_pinned="false")
+def tiktok_posts(items, brand, handle=None, uid=None, mention=None):
     posts = {}
-    for item in rows(result, "aweme_list"):
+    for item in items:
         author = item.get("author") or {}
-        if not matches(author.get("unique_id"), handle) or (uid and str(author.get("uid")) != uid):
+        owner = str(author.get("unique_id") or "")
+        if not re.fullmatch(r"[a-zA-Z0-9._]+", owner) or (handle and not matches(owner, handle)) or (uid and str(author.get("uid")) != uid):
             raise SourceError("返回的 TikTok 作者与观测配置不符")
         video = str(item.get("aweme_id") or "")
         if not video.isdigit():
             raise SourceError("缺少有效 TikTok 视频编号")
         caption = item.get("desc") or ""
         stats = item.get("statistics") or {}
-        posts[video] = dict(id="tt:" + video, platform="TikTok", account=brand,
-                            url=f"https://www.tiktok.com/@{handle}/video/{video}", text=caption,
+        if mention and mention not in caption:
+            continue
+        posts[video] = dict(id="tt:" + video, platform="TikTok", account=("@" + owner if mention else brand),
+                            url=f"https://www.tiktok.com/@{owner}/video/{video}", text=caption,
                             published_at=unixtime(item.get("create_time")), keywords=keywords(caption), kind="视频",
                             views=integer(stats, "play_count"), likes=integer(stats, "digg_count"),
                             comments=integer(stats, "comment_count"), shares=integer(stats, "share_count"),
@@ -128,6 +130,17 @@ def tiktok(brand, handle, uid=None):
     if not posts:
         raise SourceError("本次未返回可核验的公开视频")
     return list(posts.values())
+
+
+def tiktok(brand, handle, uid=None):
+    result = api("/v3/tiktok/profile/videos", handle=handle, region="KR", include_pinned="false")
+    return tiktok_posts(rows(result, "aweme_list"), brand, handle, uid)
+
+
+def mentions(brand):
+    term = "제이에스티나"
+    result = api("/v1/tiktok/search/keyword", query=term, region="KR", date_posted="this-month", sort_by="date-posted")
+    return tiktok_posts(rows(result, "search_item_list"), brand, mention=term)
 
 
 def discover_tiktok(ig):
@@ -142,25 +155,59 @@ def discover_tiktok(ig):
         m = re.fullmatch(r"/@([a-zA-Z0-9._]+)/?", u.path)
         if u.hostname in ("www.tiktok.com", "tiktok.com") and m:
             handles.add(m[1])
+    for profile in rows(result, "profiles"):
+        evidence = set(profile.get("evidence") or [])
+        if profile.get("platform") == "tiktok" and evidence & {"website_link", "shared_website", "reciprocal_link", "verified_profile_link"}:
+            handle = str(profile.get("handle") or "")
+            if re.fullmatch(r"[a-zA-Z0-9._]+", handle):
+                handles.add(handle)
     if len(handles) != 1:
         raise SourceError("尚未从品牌官方 Instagram 核实唯一 TikTok 账号")
     return handles.pop()
 
 
 def find_advertiser(brand, ig):
-    result = api("/v1/facebook/adLibrary/search/companies", query=brand)
-    ids = {str(c["page_id"]) for c in rows(result, "searchResults")
-           if c.get("page_id") and str(c["page_id"]).isdigit() and not c.get("page_is_deleted")
-           and matches(c.get("ig_username"), ig)}
-    if len(ids) != 1:
-        raise SourceError("尚未核实关联品牌 Instagram 的唯一广告主主页")
-    return ids.pop()
+    queries = [brand, ig, "피카소"] if brand == "PICCASSO BRUSH" else [brand, ig]
+    candidates = {}
+    for query in queries:
+        result = api("/v1/facebook/adLibrary/search/companies", query=query)
+        hits = [r for r in rows(result, "searchResults") if str(r.get("page_id", "")).isdigit() and not r.get("page_is_deleted")]
+        ids = {str(c["page_id"]) for c in hits if matches(c.get("ig_username"), ig)}
+        if len(ids) == 1:
+            return ids.pop()
+        for c in hits:
+            if any(t in str(c.get("name", "")).casefold() for t in ("piccasso", "피카소")):
+                candidates[str(c["page_id"])] = c.get("name", "")
+    if brand == "PICCASSO BRUSH":
+        verified = set()
+        for candidate in list(candidates)[:3]:
+            profile = api("/v1/facebook/profile", url="https://www.facebook.com/" + candidate)
+            site = (urlparse(profile.get("website") or "").hostname or "").removeprefix("www.")
+            ad_id = str((profile.get("adLibrary") or {}).get("pageId") or "")
+            if site in {"piccasso.co.kr", "piccasso.com", "piccassobrush.com"} and candidate == ad_id:
+                verified.add(candidate)
+        if len(verified) == 1:
+            return verified.pop()
+        print("Advertiser identity candidates:", list(candidates.items())[:5], flush=True)
+    raise SourceError("尚未核实关联品牌官方账号或官网的唯一广告主主页")
 
 
 def meta(brand, page_id):
-    result = api("/v1/facebook/adLibrary/company/ads", pageId=page_id, country="KR", status="ACTIVE")
+    method = "广告主主页首批素材"
+    try:
+        result = api("/v1/facebook/adLibrary/company/ads", pageId=page_id, country="KR", status="ACTIVE")
+        items = rows(result, "results")
+    except SourceError as exc:
+        if "HTTP 5" not in str(exc) and "暂时" not in str(exc):
+            raise
+        query = {"GENTLE MONSTER": "젠틀몬스터", "J.ESTINA": "제이에스티나", "PICCASSO BRUSH": "피카소"}.get(brand, brand)
+        result = api("/v1/facebook/adLibrary/search/ads", query=query, country="KR", status="ACTIVE", ad_type="all")
+        items = [a for a in rows(result, "searchResults") if str(a.get("page_id")) == page_id]
+        if not items:
+            raise SourceError("主页查询失败，韩国搜索结果也未返回可核实的该主页素材")
+        method = "韩国广告搜索首批结果，按已核实的主页 ID 筛选"
     ads = {}
-    for item in rows(result, "results"):
+    for item in items:
         ad_id = str(item.get("ad_archive_id") or "")
         if str(item.get("page_id")) != page_id or not ad_id.isdigit() or item.get("is_active") is not True:
             raise SourceError("广告归属或在投状态校验失败")
@@ -173,7 +220,7 @@ def meta(brand, page_id):
                           kind=creative.get("display_format") or "广告")
     query = "https://www.facebook.com/ads/library/?" + urlencode(dict(active_status="active", ad_type="all", country="KR", view_all_page_id=page_id))
     # A first page (even one without a cursor) contains no independently reported account total.
-    return list(ads.values()), [dict(account=brand, page_id=page_id, count=None, url=query)]
+    return list(ads.values()), [dict(account=brand, page_id=page_id, count=None, url=query)], method
 
 
 def run():
@@ -182,27 +229,50 @@ def run():
     for brand, ig, tt, uid, meta_id in BRANDS:
         for platform in PLATFORMS:
             prior = next((r for r in previous if (r["brand"], r["platform"]) == (brand, platform)), {})
+            day = datetime.now(timezone(timedelta(hours=9))).date()
+            if prior.get("state") == "ok" and datetime.fromisoformat(prior["last_success"].replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=9))).date() == day:
+                checks.append(prior)
+                continue
             check = dict(brand=brand, platform=platform, attempted_at=now(),
-                         last_success=prior.get("last_success"), identity=prior.get("identity"))
+                         last_success=prior.get("last_success"), identity=prior.get("identity"), identity_checked_at=prior.get("identity_checked_at"))
             try:
                 posts, ads, counts = [], [], []
                 identity = check["identity"]
                 source = platform + " · " + brand
+                method = "品牌官方账号首批内容"
                 if platform == "Instagram":
                     identity = ig
                     posts = instagram(brand, identity)
                 elif platform == "TikTok":
-                    identity = tt or identity or discover_tiktok(ig)
-                    posts = tiktok(brand, identity, uid)
+                    identity = tt or identity
+                    if not identity:
+                        checked = check.get("identity_checked_at")
+                        due = not checked or datetime.now(timezone.utc) - datetime.fromisoformat(checked.replace("Z", "+00:00")) >= timedelta(days=7)
+                        if due:
+                            try:
+                                identity = discover_tiktok(ig)
+                            except SourceError as exc:
+                                if "尚未从品牌" not in str(exc):
+                                    raise
+                            check["identity_checked_at"] = now()
+                    if identity:
+                        posts = tiktok(brand, identity, uid)
+                    else:
+                        posts = mentions(brand)
+                        method = "韩国品牌提及 · 官方账号待核实"
+                        source = "TikTok 品牌提及 · " + brand
                 else:
                     identity = meta_id or identity or find_advertiser(brand, ig)
-                    ads, counts = meta(brand, identity)
+                    check["identity"] = identity
+                    ads, counts, method = meta(brand, identity)
                     source = "Meta 广告库 · " + identity
                 stamp = now()
                 snapshot = dict(version=1, region="韩国", source=source, observed_at=stamp,
-                                provider="ScrapeCreators", posts=posts, ads=ads, ad_checks=counts, topics=[])
+                                provider="ScrapeCreators", method=method, posts=posts, ads=ads, ad_checks=counts, topics=[])
+                if platform == "TikTok" and not identity:
+                    snapshot["tracked_brand"] = brand
                 write_snapshot(snapshot, ARCHIVE, {"Instagram": "ig", "TikTok": "tt", "Meta 广告": "fb"}[platform] + "-" + ig)
-                check.update(state="ok", identity=identity, last_success=stamp, samples=len(ads or posts))
+                check.update(state="ok", identity=identity, last_success=stamp, samples=len(ads or posts), method=method)
             except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:
                 reason = str(exc) if isinstance(exc, SourceError) else "来源结构或快照校验异常"
                 check.update(state="unverified" if reason.startswith("尚未核实") or reason.startswith("尚未从品牌") else "failed", reason=reason)

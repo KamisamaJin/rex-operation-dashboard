@@ -146,3 +146,35 @@ test("manual Meta observations preserve platform approximations and date precisi
     );
   }
 });
+
+test("published daily checks agree with the referenced Korean-market snapshots", async () => {
+  const files = await readdir("data");
+  if (!files.includes("social-status.json")) return;
+  const { checks } = JSON.parse(await readFile("data/social-status.json"));
+  assert.equal(new Set(checks.map((r) => JSON.stringify([r.brand, r.platform]))).size, 12);
+  const history = await Promise.all((await readdir("data/public")).filter((n) => n.endsWith(".json")).map(async (n) =>
+    validateSnapshot(JSON.parse(await readFile("data/public/" + n)))));
+  for (const check of checks) {
+    if (check.state !== "ok") {
+      assert.ok(check.reason);
+      continue;
+    }
+    const ads = check.platform === "Meta 广告";
+    const mentioned = check.method?.includes("品牌提及");
+    const source = ads ? "Meta 广告库 · " + check.identity : (mentioned ? "TikTok 品牌提及" : check.platform) + " · " + check.brand;
+    const snapshot = history.find((s) => s.source === source && s.observed_at === check.last_success);
+    assert.equal(snapshot?.region, "韩国");
+    assert.equal(snapshot.provider, "ScrapeCreators");
+    const items = ads ? snapshot.ads : snapshot.posts;
+    assert.equal(items.length, check.samples);
+    assert.ok(items.every((r) => r.url && (mentioned ? r.account.startsWith("@") : r.account === check.brand)));
+    if (mentioned) assert.equal(snapshot.tracked_brand, check.brand);
+    if (ads) {
+      assert.ok(items.every((r) => r.page_id === check.identity && r.status === "active"));
+      assert.equal(new URL(snapshot.ad_checks[0].url).searchParams.get("country"), "KR");
+      assert.equal(snapshot.ad_checks[0].count, null);
+    } else {
+      assert.ok(items.length > 0 && items.every((r) => r.platform === check.platform && r.published_at));
+    }
+  }
+});
