@@ -283,7 +283,7 @@ function portalBoards(c, compact = false) {
   const boards = (c.seed.searchBoards || []).filter((b) => !cutoff || Date.parse(b.observed_at) <= cutoff)
     .sort((a, b) => Date.parse(b.observed_at) - Date.parse(a.observed_at));
   const portals = [
-    ["naver", "Naver DataLab", "时尚配饰购物热搜", "Naver 购物「패션잡화」日榜，按平台原始名次展示。"],
+    ["naver", "Naver DataLab", "时尚配饰购物热搜", "在 Naver DataLab 选择「패션잡화 → 일간」可核对本榜。"],
     ["daum", "Daum", "韩国综合议题趋势", "Daum 综合搜索、新闻和网页等信号。每天保留一次榜单快照。"],
   ];
   const cards = portals.map(([key, source, title, explanation]) => {
@@ -306,9 +306,12 @@ function identityReview(c) {
   const r = c.seed.social?.checks?.find((row) => row.brand === "J.ESTINA" && row.platform === "TikTok");
   if (!brand?.identity_review || r?.identity) return "";
   const review = brand.identity_review;
+  const automatic = r?.identity_note || (Number.isInteger(r?.directory_candidates)
+    ? "韩文账号检索核对了 " + r.directory_candidates + " 个候选，尚未确认韩国官号。复核时间 " + stamp(r.identity_checked_at, "Asia/Seoul") + "。"
+    : "");
   return '<div class="notice"><b>J.ESTINA 韩国 TikTok 官号尚未核实</b><p>' +
     e(review.date) + ' 人工复核：韩国官网列出 Instagram、Facebook 和 YouTube，两个近名 TikTok 账号均未获得品牌背书。另有可确认的越南市场推广。每日展示品牌提及及实际作者，每周复核官网和官方 Instagram。</p>' +
-    review.sources.map((r) => link(r.url, r.label)).join(" · ") + '</div>';
+    (automatic ? '<p>' + e(automatic) + '</p>' : '') + review.sources.map((r) => link(r.url, r.label)).join(" · ") + '</div>';
 }
 function topics(c) {
   const list = c.ks;

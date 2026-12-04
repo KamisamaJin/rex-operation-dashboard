@@ -185,20 +185,42 @@ def discover_tiktok(ig, website):
         if urlparse(page.geturl()).hostname.removeprefix("www.") != urlparse(website).hostname.removeprefix("www."):
             raise SourceError("品牌官网跳转，待复核")
         links.feed(page.read(2000000).decode("utf-8"))
-    result = api("/v1/find-social-profiles", platform="instagram", handle=ig)
-    if not matches((result.get("source") or {}).get("handle"), ig):
+    profile = api("/v1/instagram/profile", handle=ig, region="KR")
+    owner = (profile.get("data") or {}).get("user") or {}
+    if not matches(owner.get("username"), ig):
         raise SourceError("返回的关联账号来源不符")
+    declared = [v.get("url") for v in owner.get("bio_links", []) if isinstance(v, dict)]
+    declared.append(owner.get("external_url"))
     handles = set()
-    for link in links.urls + rows(result, "source_linked_profile_urls"):
+    for link in links.urls + declared:
         if not isinstance(link, str):
             continue
         u = urlparse(link)
         m = re.fullmatch(r"/@([a-zA-Z0-9._]+)/?", u.path)
-        if u.hostname in ("www.tiktok.com", "tiktok.com") and m:
-            handles.add(m[1])
+        if u.scheme == "https" and u.hostname in ("www.tiktok.com", "tiktok.com") and m:
+            handles.add(m[1].casefold())
+    directory = api("/v1/tiktok/search/users", query="제이에스티나", trim="true")
+    hits = rows(directory, "users")
+    candidates = set()
+    for hit in hits:
+        if not isinstance(hit, dict):
+            continue
+        user = hit.get("user_info") or hit.get("user") or hit
+        handle = user.get("unique_id") or user.get("uniqueId")
+        if handle:
+            candidates.add(str(handle).casefold())
+    if hits and not candidates:
+        raise SourceError("账号搜索结构变化，候选账号无法核实")
+    print(f"J.ESTINA Korea identity check: {len(candidates)} directory candidates, {len(handles)} declared profiles")
     if len(handles) != 1:
-        raise SourceError("尚未从品牌官方 Instagram 核实唯一 TikTok 账号")
-    return handles.pop()
+        return None, None, len(candidates)
+    handle = handles.pop()
+    profile = api("/v1/tiktok/profile", handle=handle).get("user") or {}
+    number = str(profile.get("id") or "")
+    if (not matches(profile.get("uniqueId"), handle) or not number.isdigit()
+            or re.search(r"(vietnam|thailand|indonesia|japan|[._](vn|tw|jp|th|id)$)", handle, flags=re.I)):
+        return None, None, len(candidates)
+    return handle, number, len(candidates)
 
 
 def find_advertiser(brand, ig):
@@ -270,11 +292,16 @@ def run():
             prior = next((r for r in previous if (r["brand"], r["platform"]) == (brand, platform)), {})
             day = datetime.now(timezone(timedelta(hours=9))).date()
             checked_sample = "品牌提及" not in prior.get("method", "") or "examined" in prior
-            if checked_sample and prior.get("state") == "ok" and datetime.fromisoformat(prior["last_success"].replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=9))).date() == day:
+            same_day = prior.get("state") == "ok" and datetime.fromisoformat(prior["last_success"].replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=9))).date() == day
+            extended_review = platform == "TikTok" and entry.get("track_mentions") and "directory_candidates" not in prior
+            if checked_sample and same_day and not extended_review:
                 checks.append(prior)
                 continue
             check = dict(brand=brand, platform=platform, attempted_at=now(),
                          last_success=prior.get("last_success"), identity=prior.get("identity"), identity_checked_at=prior.get("identity_checked_at"))
+            for key in ("directory_candidates", "identity_uid"):
+                if key in prior:
+                    check[key] = prior[key]
             try:
                 posts, ads, counts = [], [], []
                 identity = check["identity"]
@@ -287,20 +314,22 @@ def run():
                     identity = tt or identity
                     if not identity:
                         checked = check.get("identity_checked_at")
-                        due = not checked or datetime.now(timezone.utc) - datetime.fromisoformat(checked.replace("Z", "+00:00")) >= timedelta(days=7)
+                        due = extended_review or not checked or datetime.now(timezone.utc) - datetime.fromisoformat(checked.replace("Z", "+00:00")) >= timedelta(days=7)
                         if due:
                             try:
-                                identity = discover_tiktok(ig, entry["website"])
+                                identity, found_uid, check["directory_candidates"] = discover_tiktok(ig, entry["website"])
+                                if identity:
+                                    check["identity_uid"] = found_uid
                                 check["identity_checked_at"] = now()
-                            except (SourceError, OSError, ValueError) as exc:
-                                # A lookup outage must not disable the separately verifiable mention feed.
-                                if isinstance(exc, SourceError) and "尚未从品牌" in str(exc):
-                                    check["identity_checked_at"] = now()
-                                else:
-                                    check["identity_note"] = "官号来源暂时不可核实"
+                            except (OSError, ValueError, TypeError) as exc:
+                                print("Official directory check unavailable:", type(exc).__name__, flush=True)
+                                check["identity_note"] = "自动复核来源暂时不可用"
                     if identity:
-                        posts = tiktok(brand, identity, uid)
+                        posts = tiktok(brand, identity, uid or check.get("identity_uid"))
                     else:
+                        if same_day and checked_sample:
+                            checks.append({**prior, **check})
+                            continue
                         posts, check["examined"] = mentions(brand)
                         method = "韩国品牌提及 · 官方账号待核实"
                         source = "TikTok 品牌提及 · " + brand
