@@ -268,14 +268,16 @@ function health(c) {
 }
 function socialCoverage(c) {
   if (c.scope !== "public" || !c.seed.social?.checks?.length) return "";
-  return panel("韩国市场每日采集", identityReview(c) + '<p>每日韩国时间 08:17 调度。帖子和创意取各账号返回的首批样本，互动指标为公开累计值。广告筛选投放国家 KR 和在投状态。数量缺失时保留空值。</p>' +
+  const mode = c.seed.social.mode === "free" ? "仅免费来源" : "免费来源优先，缺失时可使用已配置的 ScrapeCreators 额度";
+  return panel("韩国市场每日采集", identityReview(c) + '<p>每日韩国时间 08:17 调度。' + (c.seed.social.mode ? e(mode) + "。" : "") + '互动指标为公开累计值。广告筛选投放国家 KR 和在投状态。数量缺失时保留空值。</p>' +
     table(["品牌", "平台", "核查对象", "本轮结果", "最近成功（韩国时间）"], c.seed.social.checks.map((r) => {
       const id = r.identity;
       const target = !id ? "待确认" : r.platform === "Meta 广告" ? link(metaLibraryUrl(id), id) :
         link(r.platform === "Instagram" ? "https://www.instagram.com/" + encodeURIComponent(id) + "/" : "https://www.tiktok.com/@" + encodeURIComponent(id), "@" + id);
       const result = r.examined == null ? r.samples + " 条" : "检查 " + r.examined + " 条，命中 " + r.samples + " 条";
-      return [e(r.brand), e(r.platform), target, e(r.state === "ok" ? (r.method || "已采样") + " · " + result : r.reason), e(stamp(r.last_success, "Asia/Seoul"))];
-    })) + '<p class="meta">数据服务 ScrapeCreators · 本轮结束 ' + e(stamp(c.seed.social.at, "Asia/Seoul")) + "</p>");
+      const label = r.state === "ok" ? (r.provider || "ScrapeCreators") + " · " + (r.method || "已采样") + " · " + result : r.reason;
+      return [e(r.brand), e(r.platform), target, e(label) + (r.undated_count ? ' · <a href="posts.html#undated-tiktok">' + e(r.undated_count) + " 条待核发布日期</a>" : ""), e(stamp(r.last_success, "Asia/Seoul"))];
+    })) + '<p class="meta">本轮结束 ' + e(stamp(c.seed.social.at, "Asia/Seoul")) + "</p>");
 }
 function portalBoards(c, compact = false) {
   if (c.scope !== "public") return "";
@@ -425,6 +427,13 @@ function topics(c) {
 }
 function postsPage(c) {
   const mentions = c.snaps.filter((s) => s.tracked_brand);
+  const datedUrls = new Set(c.all.map(p => p.url));
+  const undated = new Map();
+  for (const snapshot of c.snaps) {
+    for (const item of snapshot.undated_videos || []) {
+      if (!datedUrls.has(item.url)) undated.set(item.url, [e(snapshot.source), link(item.url, item.text || "查看视频"), fmt(item.views), e(stamp(snapshot.observed_at, c.tz))]);
+    }
+  }
   const mentionRows = within(history(mentions), c.cutoff, c.n, c.tz)
     .sort((a, b) => b.published_at.localeCompare(a.published_at));
   let rows = c.posts.filter(
@@ -461,6 +470,8 @@ function postsPage(c) {
  ${rows.length ? `<div class="postlist">${rows.map((p) => `<article class="post"><div class="posthead"><b>${e(p.account)}</b><span>${e(p.platform)} · ${e(localDay(p.published_at, c.tz))}</span></div><div class="postbody">${p.thumbnail ? '<img loading="lazy" referrerpolicy="no-referrer" alt="" src="' + e(p.thumbnail) + '">' : ""}<div><h3>${link(p.url, p.text || "查看原帖")}</h3><div class="tags">${p.keywords.map((k) => "<span># " + e(k) + "</span>").join("")}</div><p class="postnums">播放 <b>${fmt(p.views)}</b>　点赞 <b>${fmt(p.likes)}</b>　评论 <b>${fmt(p.comments)}</b>　收藏 <b>${fmt(p.saves)}</b>　转发 <b>${fmt(p.shares)}</b></p></div></div><footer><small>${p.speed != null ? "每小时新增播放 " + fmt(p.speed) : p.history.length === 1 ? "首次发现" : "暂无可比播放数"} · 观测 ${e(stamp(p.at, c.tz))}</small><button class="btn sm interactive" data-basket="${e(p.key)}" aria-pressed="${basket.has(p.key)}">${I("bookmark")}${basket.has(p.key) ? "移出选题篮" : "加入选题篮"}</button></footer></article>`).join("")}</div>` : empty("当前条件下没有内容", "可换用 30 天时间窗口，或调整关键词与平台。")}`,
       timeTools(c),
     ) +
+    (undated.size ? '<div id="undated-tiktok">' + panel("TikTok 发布日期待核", '<p>官方主页展示了这些视频。核实发布日期后，将计入相应日期的内容统计。</p>' +
+      table(["来源", "视频原帖", "播放", "最近观测"], [...undated.values()])) + '</div>' : "") +
     (mentions.length ? panel("TikTok 品牌提及", identityReview(c) + '<p>韩国地区检索，按韩文品牌名核对文案。下表保留视频的实际作者。</p>' +
       (mentionRows.length ? table(["品牌", "实际作者", "发布日期", "播放", "原帖"], mentionRows.map((p) => [
         e(p.tracked_brand), e(p.account), e(localDay(p.published_at, c.tz)), fmt(p.views), link(p.url, p.text || "查看视频")

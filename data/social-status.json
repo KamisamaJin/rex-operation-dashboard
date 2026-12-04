@@ -1,23 +1,30 @@
 {
-  "at": "2026-12-04T14:38:02.019Z",
+  "at": "2026-12-04T14:59:56.770Z",
+  "mode": "free_first",
   "checks": [
     {
       "brand": "GENTLE MONSTER",
       "platform": "Instagram",
-      "attempted_at": "2026-12-04T14:14:01.825Z",
-      "last_success": "2026-12-04T14:14:17.745Z",
+      "attempted_at": "2026-12-04T14:59:45.753Z",
+      "last_success": "2026-12-04T14:59:46.689Z",
       "identity": "gentlemonster",
+      "identity_checked_at": null,
       "state": "ok",
-      "samples": 12
+      "samples": 6,
+      "method": "免费主页展示的原帖",
+      "provider": "Instagram 公开主页"
     },
     {
       "brand": "GENTLE MONSTER",
       "platform": "TikTok",
-      "attempted_at": "2026-12-04T14:14:17.746Z",
-      "last_success": "2026-12-04T14:14:24.420Z",
+      "attempted_at": "2026-12-04T14:59:46.692Z",
+      "last_success": "2026-12-04T14:59:47.443Z",
       "identity": "gentlemonster_official",
+      "identity_checked_at": null,
       "state": "ok",
-      "samples": 10
+      "samples": 10,
+      "method": "免费主页展示的视频",
+      "provider": "TikTok 公开主页"
     },
     {
       "brand": "GENTLE MONSTER",
@@ -33,11 +40,14 @@
     {
       "brand": "J.ESTINA",
       "platform": "Instagram",
-      "attempted_at": "2026-12-04T14:14:27.053Z",
-      "last_success": "2026-12-04T14:14:29.682Z",
+      "attempted_at": "2026-12-04T14:59:47.445Z",
+      "last_success": "2026-12-04T14:59:47.989Z",
       "identity": "j.estina_official",
+      "identity_checked_at": null,
       "state": "ok",
-      "samples": 12
+      "samples": 6,
+      "method": "免费主页展示的原帖",
+      "provider": "Instagram 公开主页"
     },
     {
       "brand": "J.ESTINA",
@@ -67,20 +77,26 @@
     {
       "brand": "STAND OIL",
       "platform": "Instagram",
-      "attempted_at": "2026-12-04T14:14:50.733Z",
-      "last_success": "2026-12-04T14:14:53.822Z",
+      "attempted_at": "2026-12-04T14:59:47.990Z",
+      "last_success": "2026-12-04T14:59:48.697Z",
       "identity": "standoil",
+      "identity_checked_at": null,
       "state": "ok",
-      "samples": 12
+      "samples": 6,
+      "method": "免费主页展示的原帖",
+      "provider": "Instagram 公开主页"
     },
     {
       "brand": "STAND OIL",
       "platform": "TikTok",
-      "attempted_at": "2026-12-04T14:14:53.823Z",
-      "last_success": "2026-12-04T14:14:58.969Z",
+      "attempted_at": "2026-12-04T14:59:48.700Z",
+      "last_success": "2026-12-04T14:59:49.577Z",
       "identity": "standoil",
+      "identity_checked_at": null,
       "state": "ok",
-      "samples": 10
+      "samples": 10,
+      "method": "免费主页展示的视频",
+      "provider": "TikTok 公开主页"
     },
     {
       "brand": "STAND OIL",
@@ -94,20 +110,26 @@
     {
       "brand": "PICCASSO BRUSH",
       "platform": "Instagram",
-      "attempted_at": "2026-12-04T14:15:05.730Z",
-      "last_success": "2026-12-04T14:15:08.360Z",
+      "attempted_at": "2026-12-04T14:59:49.580Z",
+      "last_success": "2026-12-04T14:59:50.226Z",
       "identity": "piccasso_official",
+      "identity_checked_at": null,
       "state": "ok",
-      "samples": 12
+      "samples": 6,
+      "method": "免费主页展示的原帖",
+      "provider": "Instagram 公开主页"
     },
     {
       "brand": "PICCASSO BRUSH",
       "platform": "TikTok",
-      "attempted_at": "2026-12-04T14:15:08.361Z",
-      "last_success": "2026-12-04T14:15:26.223Z",
+      "attempted_at": "2026-12-04T14:59:50.228Z",
+      "last_success": "2026-12-04T14:59:50.939Z",
       "identity": "piccasso_official",
+      "identity_checked_at": null,
       "state": "ok",
-      "samples": 10
+      "samples": 10,
+      "method": "免费主页展示的视频",
+      "provider": "TikTok 公开主页"
     },
     {
       "brand": "PICCASSO BRUSH",
@@ -123,24 +145,26 @@
     {
       "brand": "OSOI",
       "platform": "Instagram",
-      "attempted_at": "2026-12-04T14:32:47.014Z",
-      "last_success": "2026-12-04T14:32:50.098Z",
+      "attempted_at": "2026-12-04T14:59:50.941Z",
+      "last_success": "2026-12-04T14:59:51.726Z",
       "identity": "osoi_official",
       "identity_checked_at": null,
       "state": "ok",
-      "samples": 12,
-      "method": "品牌官方账号首批内容"
+      "samples": 6,
+      "method": "免费主页展示的原帖",
+      "provider": "Instagram 公开主页"
     },
     {
       "brand": "OSOI",
       "platform": "TikTok",
-      "attempted_at": "2026-12-04T14:32:50.100Z",
-      "last_success": "2026-12-04T14:32:58.970Z",
+      "attempted_at": "2026-12-04T14:59:51.729Z",
+      "last_success": "2026-12-04T14:59:52.546Z",
       "identity": "osoiofficial",
       "identity_checked_at": null,
       "state": "ok",
       "samples": 10,
-      "method": "品牌官方账号首批内容"
+      "method": "免费主页展示的视频",
+      "provider": "TikTok 公开主页"
     },
     {
       "brand": "OSOI",
@@ -156,24 +180,26 @@
     {
       "brand": "BLUE ELEPHANT",
       "platform": "Instagram",
-      "attempted_at": "2026-12-04T14:33:03.088Z",
-      "last_success": "2026-12-04T14:33:07.887Z",
+      "attempted_at": "2026-12-04T14:59:52.549Z",
+      "last_success": "2026-12-04T14:59:53.087Z",
       "identity": "blueelephant.co",
       "identity_checked_at": null,
       "state": "ok",
-      "samples": 12,
-      "method": "品牌官方账号首批内容"
+      "samples": 6,
+      "method": "免费主页展示的原帖",
+      "provider": "Instagram 公开主页"
     },
     {
       "brand": "BLUE ELEPHANT",
       "platform": "TikTok",
-      "attempted_at": "2026-12-04T14:33:07.888Z",
-      "last_success": "2026-12-04T14:33:14.742Z",
+      "attempted_at": "2026-12-04T14:59:53.089Z",
+      "last_success": "2026-12-04T14:59:53.694Z",
       "identity": "blueelephant_official",
       "identity_checked_at": null,
       "state": "ok",
       "samples": 10,
-      "method": "品牌官方账号首批内容"
+      "method": "免费主页展示的视频",
+      "provider": "TikTok 公开主页"
     },
     {
       "brand": "BLUE ELEPHANT",
@@ -189,24 +215,27 @@
     {
       "brand": "VODANA",
       "platform": "Instagram",
-      "attempted_at": "2026-12-04T14:33:18.761Z",
-      "last_success": "2026-12-04T14:33:21.396Z",
+      "attempted_at": "2026-12-04T14:59:53.696Z",
+      "last_success": "2026-12-04T14:59:54.372Z",
       "identity": "vodana",
       "identity_checked_at": null,
       "state": "ok",
-      "samples": 12,
-      "method": "品牌官方账号首批内容"
+      "samples": 6,
+      "method": "免费主页展示的原帖",
+      "provider": "Instagram 公开主页"
     },
     {
       "brand": "VODANA",
       "platform": "TikTok",
-      "attempted_at": "2026-12-04T14:33:21.397Z",
-      "last_success": "2026-12-04T14:33:29.021Z",
+      "attempted_at": "2026-12-04T14:59:54.375Z",
+      "last_success": "2026-12-04T14:59:55.026Z",
       "identity": "vodana_official",
       "identity_checked_at": null,
+      "undated_count": 3,
       "state": "ok",
-      "samples": 7,
-      "method": "品牌官方账号首批内容"
+      "samples": 10,
+      "method": "免费主页展示的视频",
+      "provider": "TikTok 公开主页"
     },
     {
       "brand": "VODANA",
@@ -222,13 +251,14 @@
     {
       "brand": "STONEHENgE",
       "platform": "Instagram",
-      "attempted_at": "2026-12-04T14:33:38.332Z",
-      "last_success": "2026-12-04T14:33:40.844Z",
+      "attempted_at": "2026-12-04T14:59:55.027Z",
+      "last_success": "2026-12-04T14:59:56.768Z",
       "identity": "stonehenge_official",
       "identity_checked_at": null,
       "state": "ok",
-      "samples": 12,
-      "method": "品牌官方账号首批内容"
+      "samples": 6,
+      "method": "免费主页展示的原帖",
+      "provider": "Instagram 公开主页"
     },
     {
       "brand": "STONEHENgE",

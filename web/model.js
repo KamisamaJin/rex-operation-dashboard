@@ -93,6 +93,11 @@ export function validateSnapshot(data) {
   if (data.method) s.method = str(data.method, "采样方式");
   if (data.tracked_brand) s.tracked_brand = str(data.tracked_brand, "提及品牌");
   if (data.examined != null) s.examined = num(data.examined, "核查视频数");
+  if (data.undated_videos) {
+    s.undated_videos = array(data.undated_videos, "待核日期的视频").map(v => ({
+      url: link(v.url, "视频原帖"), text: String(v.text || ""), views: num(v.views, "播放量"),
+    }));
+  }
   s.posts = data.posts.map((p) => {
     const r = {
       id: str(p.id, "帖子 ID"),

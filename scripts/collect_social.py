@@ -3,6 +3,7 @@ import json
 import os
 import re
 import sys
+from functools import lru_cache
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -16,6 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PLATFORMS = ("Instagram", "TikTok", "Meta 广告")
 STATUS = ROOT / "data/social-status.json"
 ARCHIVE = ROOT / "data/public"
+FREE_ONLY = os.environ.get("SOCIAL_MODE", "").lower() == "free"
+CHECK_PUBLIC = "--check-public" in sys.argv
+paid_exhausted = False
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -24,6 +28,10 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 class SourceError(ValueError):
+    pass
+
+
+class PaidUnavailable(SourceError):
     pass
 
 
@@ -50,6 +58,11 @@ def integer(obj, field):
 
 
 def api(path, **params):
+    global paid_exhausted
+    if FREE_ONLY or CHECK_PUBLIC:
+        raise PaidUnavailable("仅免费来源 · 第三方采集已关闭")
+    if paid_exhausted:
+        raise PaidUnavailable("ScrapeCreators 额度已用尽，本轮第三方请求已停止")
     key = os.environ.get("SCRAPECREATORS_API_KEY")
     if not key:
         raise SourceError("仓库尚未提供 SCRAPECREATORS_API_KEY")
@@ -59,6 +72,9 @@ def api(path, **params):
         with build_opener(NoRedirect()).open(request, timeout=45) as response:
             result = json.load(response)
     except HTTPError as exc:
+        if exc.code == 402:
+            paid_exhausted = True
+            raise PaidUnavailable("ScrapeCreators 额度已用尽，本轮第三方请求已停止") from None
         hint = {401: "请检查密钥", 403: "授权受限", 402: "请检查服务额度", 429: "频率或额度受限"}.get(exc.code, "服务未完成查询")
         raise SourceError(f"服务 HTTP {exc.code} · {hint}") from None
     except (URLError, TimeoutError, ValueError) as exc:
@@ -77,6 +93,85 @@ def rows(result, key):
 
 def matches(value, handle):
     return str(value or "").casefold() == handle.casefold()
+
+
+def public_page(url):
+    with urlopen(url, timeout=15) as response:
+        if urlparse(response.geturl()).netloc != urlparse(url).netloc:
+            raise SourceError("公开主页跳转至不同站点")
+        return response.read(3000000).decode("utf-8")
+
+
+def instagram_embed(brand, handle):
+    doc = public_page(f"https://www.instagram.com/{handle}/embed/")
+    marker = re.search(r'"contextJSON"\s*:\s*', doc)
+    if not marker:
+        raise SourceError("Instagram 公开嵌入页未返回主页内容")
+    encoded, _ = json.JSONDecoder().raw_decode(doc[marker.end():])
+    profile = json.loads(encoded)["context"]
+    if not matches(profile["username"], handle) or not str(profile["owner_id"]).isdigit():
+        raise SourceError("Instagram 公开主页身份不符")
+    posts = {}
+    for wrapper in profile["graphql_media"]:
+        media = wrapper["shortcode_media"]
+        owner = media["owner"]
+        if not matches(owner.get("username"), handle) or str(owner.get("id")) != str(profile["owner_id"]):
+            continue
+        code = media["shortcode"]
+        if not re.fullmatch(r"[\w-]+", code, re.ASCII):
+            raise SourceError("Instagram 公开主页原帖链接无效")
+        caption = "\n".join(edge["node"]["text"] for edge in media["edge_media_to_caption"]["edges"])
+        visible_counts = media.get("like_and_view_counts_disabled") is False
+        posts[code] = dict(id="ig:" + code, platform="Instagram", account=brand,
+                           url=f"https://www.instagram.com/p/{code}/", text=caption, keywords=keywords(caption),
+                           kind="视频" if media["is_video"] else "图文", published_at=unixtime(media["taken_at_timestamp"]),
+                           views=integer(media, "video_view_count") if visible_counts else None,
+                           likes=integer(media.get("edge_liked_by", {}), "count") if visible_counts else None,
+                           comments=integer(media.get("edge_media_to_comment", {}), "count"))
+    if not posts:
+        raise SourceError("Instagram 公开主页未返回可归属的帖子")
+    return list(posts.values())
+
+
+@lru_cache(maxsize=1)
+def archived_tiktok_dates():
+    dates = {}
+    for path in sorted(ARCHIVE.glob("tt-*.json")):
+        snapshot = json.loads(path.read_text())
+        if snapshot.get("tracked_brand"):
+            continue
+        for post in snapshot["posts"]:
+            dates[(post["account"], post["url"])] = post["published_at"]
+    return dates
+
+
+def tiktok_embed(brand, handle, uid):
+    route = "/embed/@" + handle
+    doc = public_page("https://www.tiktok.com" + route)
+    marker = re.search(r'<script[^>]*id="__FRONTITY_CONNECT_STATE__"[^>]*>(.*?)</script>', doc, re.S)
+    if not marker:
+        raise SourceError("TikTok 公开嵌入页未返回主页内容")
+    profile = json.loads(marker[1])["source"]["data"][route]
+    owner = profile["userInfo"]
+    if not uid or not matches(owner.get("uniqueId"), handle) or str(owner.get("id")) != uid or owner.get("privateAccount"):
+        raise SourceError("TikTok 公开主页身份不符")
+    dated, undated = {}, {}
+    for item in profile["videoList"][:10]:
+        video = str(item["id"])
+        if item.get("privateItem") or not matches(item.get("authorUniqueId"), handle) or not video.isdigit():
+            continue
+        url = f"https://www.tiktok.com/@{handle}/video/{video}"
+        caption = item.get("desc") or ""
+        views = integer(item, "playCount")
+        published = unixtime(item["createTime"]) if item.get("createTime") else archived_tiktok_dates().get((brand, url))
+        if published:
+            dated[video] = dict(id="tt:" + video, platform="TikTok", account=brand, url=url, text=caption,
+                                keywords=keywords(caption), kind="视频", views=views, published_at=published)
+        else:
+            undated[video] = dict(url=url, text=caption, views=views)
+    if not (dated or undated):
+        raise SourceError("TikTok 公开主页未返回可核实的视频")
+    return list(dated.values()), list(undated.values())
 
 
 def instagram(brand, handle):
@@ -308,7 +403,12 @@ def run():
             checked_sample = "品牌提及" not in prior.get("method", "") or "examined" in prior
             same_day = prior.get("state") == "ok" and datetime.fromisoformat(prior["last_success"].replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=9))).date() == day
             extended_review = platform == "TikTok" and entry.get("track_mentions") and "profiles_reviewed" not in prior
-            if checked_sample and same_day and not extended_review:
+            public_profile = platform == "Instagram" or (platform == "TikTok" and (tt or prior.get("identity")))
+            if CHECK_PUBLIC and not public_profile and prior and not FREE_ONLY:
+                checks.append(prior)
+                continue
+            refresh_profile = CHECK_PUBLIC and public_profile and not prior.get("provider", "").endswith("公开主页")
+            if checked_sample and same_day and not extended_review and not refresh_profile:
                 checks.append(prior)
                 continue
             check = dict(brand=brand, platform=platform, attempted_at=now(),
@@ -317,13 +417,22 @@ def run():
                 if key in prior:
                     check[key] = prior[key]
             try:
-                posts, ads, counts = [], [], []
+                posts, ads, counts, undated = [], [], [], []
                 identity = check["identity"]
                 source = platform + " · " + brand
                 method = "品牌官方账号首批内容"
+                provider = "ScrapeCreators"
                 if platform == "Instagram":
                     identity = ig
-                    posts = instagram(brand, identity)
+                    check["identity"] = identity
+                    try:
+                        posts = instagram_embed(brand, identity)
+                        provider = "Instagram 公开主页"
+                        method = "免费主页展示的原帖"
+                    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                        if FREE_ONLY or CHECK_PUBLIC:
+                            raise SourceError("Instagram 公开主页暂不可读，已保留上次快照")
+                        posts = instagram(brand, identity)
                 elif platform == "TikTok":
                     identity = tt or identity
                     if not identity:
@@ -339,7 +448,15 @@ def run():
                                 print("Official directory check unavailable:", type(exc).__name__, flush=True)
                                 check["identity_note"] = "自动复核来源暂时不可用"
                     if identity:
-                        posts = tiktok(brand, identity, uid or check.get("identity_uid"))
+                        check["identity"] = identity
+                        try:
+                            posts, undated = tiktok_embed(brand, identity, uid or check.get("identity_uid"))
+                            provider = "TikTok 公开主页"
+                            method = "免费主页展示的视频"
+                        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                            if FREE_ONLY or CHECK_PUBLIC:
+                                raise SourceError("TikTok 公开主页暂不可读，已保留上次快照")
+                            posts = tiktok(brand, identity, uid or check.get("identity_uid"))
                     else:
                         if same_day and checked_sample:
                             checks.append({**prior, **check})
@@ -354,19 +471,24 @@ def run():
                     source = "Meta 广告库 · " + identity
                 stamp = now()
                 snapshot = dict(version=1, region="韩国", source=source, observed_at=stamp,
-                                provider="ScrapeCreators", method=method, posts=posts, ads=ads, ad_checks=counts, topics=[])
+                                provider=provider, method=method, posts=posts, ads=ads, ad_checks=counts, topics=[])
+                if undated:
+                    snapshot["undated_videos"] = undated
+                    check["undated_count"] = len(undated)
                 if platform == "TikTok" and not identity:
                     snapshot["tracked_brand"] = brand
                     snapshot["examined"] = check["examined"]
                 write_snapshot(snapshot, ARCHIVE, {"Instagram": "ig", "TikTok": "tt", "Meta 广告": "fb"}[platform] + "-" + ig)
-                check.update(state="ok", identity=identity, last_success=stamp, samples=len(ads or posts), method=method)
+                check.update(state="ok", identity=identity, last_success=stamp, samples=len(ads or posts) + len(undated), method=method, provider=provider)
+            except PaidUnavailable as exc:
+                check.update(state="paused", reason=str(exc))
             except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:
                 reason = str(exc) if isinstance(exc, SourceError) else "来源结构或快照校验异常"
                 check.update(state="unverified" if reason.startswith("尚未核实") or reason.startswith("尚未从品牌") else "failed", reason=reason)
             checks.append(check)
             print(f'{brand} / {platform}: {check.get("reason", str(check.get("samples")) + " samples")}', flush=True)
     tmp = STATUS.with_suffix(".tmp")
-    tmp.write_text(json.dumps(dict(at=now(), checks=checks), ensure_ascii=False, indent=2) + "\n")
+    tmp.write_text(json.dumps(dict(at=now(), mode="free" if FREE_ONLY else "free_first", checks=checks), ensure_ascii=False, indent=2) + "\n")
     tmp.replace(STATUS)
     return 1 if any(c["state"] == "failed" for c in checks) else 0
 

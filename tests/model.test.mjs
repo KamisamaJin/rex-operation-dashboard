@@ -168,9 +168,13 @@ test("published daily checks agree with the referenced Korean-market snapshots",
     const source = ads ? "Meta 广告库 · " + check.identity : (mentioned ? "TikTok 品牌提及" : check.platform) + " · " + check.brand;
     const snapshot = history.find((s) => s.source === source && s.observed_at === check.last_success);
     assert.equal(snapshot?.region, "韩国");
-    assert.equal(snapshot.provider, "ScrapeCreators");
+    assert.equal(snapshot.provider, check.provider || "ScrapeCreators");
+    assert.ok(["ScrapeCreators", "TikTok 公开主页", "Instagram 公开主页"].includes(snapshot.provider));
     const items = ads ? snapshot.ads : snapshot.posts;
-    assert.equal(items.length, check.samples);
+    const undated = snapshot.undated_videos || [];
+    assert.equal(undated.length, check.undated_count || 0);
+    assert.ok(undated.every(v => new URL(v.url).hostname === "www.tiktok.com" && new URL(v.url).pathname.startsWith("/@" + check.identity + "/video/") && !v.published_at));
+    assert.equal(items.length + undated.length, check.samples);
     assert.ok(items.every((r) => r.url && (mentioned ? r.account.startsWith("@") : r.account === check.brand)));
     if (mentioned) assert.equal(snapshot.tracked_brand, check.brand);
     if (ads) {
@@ -178,7 +182,7 @@ test("published daily checks agree with the referenced Korean-market snapshots",
       assert.equal(new URL(snapshot.ad_checks[0].url).searchParams.get("country"), "KR");
       assert.equal(snapshot.ad_checks[0].count, null);
     } else {
-      assert.ok((mentioned || items.length > 0) && items.every((r) => r.platform === check.platform && r.published_at));
+      assert.ok((mentioned || check.samples > 0) && items.every((r) => r.platform === check.platform && r.published_at));
     }
   }
 });

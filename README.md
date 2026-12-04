@@ -29,12 +29,12 @@ python3 -m http.server 48751 --bind 127.0.0.1 --directory dist
 工作流在主分支推送、手动运行及每日韩国时间 08:17 触发。手动更新运行 `python3 scripts/refresh.py`，再重新构建。脚本校验官方频道 ID，只采集真实视频，未公开指标存为 null。Git 仓库保留公开快照。个人导入与报价表不进入发布目录。
 
 在仓库 Settings → Pages 将 Source 设置为 GitHub Actions。工作流先采集、校验、构建并运行浏览器验收，再保存观测并发布 dist。上游采集失败时仍可发布最后的有效快照，站点标注原因，工作流报告失败以便复查。
-Instagram、TikTok 和 Meta 广告通过仓库 Actions Secret `SCRAPECREATORS_API_KEY` 调用 ScrapeCreators。每天按品牌配置逐项检查，密钥只在采集步骤使用。定时和手动运行均可触发；同一韩国自然日的重跑只补尚未成功的项目。普通代码推送仅构建、验证并发布；提交说明包含 `[observe]` 可触发补采。数据页展示每个品牌、平台、采样方式、条数和最近成功时间。
+Instagram 和已核实的 TikTok 官号优先从平台公开展示的主页内容采样，无需第三方密钥。公开页不可读时可用已配置的 ScrapeCreators 额度补采；韩国 Meta 广告和 J.ESTINA 的 TikTok 品牌提及仍使用该服务。可在仓库 Actions Variables 把 `SOCIAL_MODE` 设为 `free`，关闭所有 ScrapeCreators 请求。密钥保存在 Actions Secret `SCRAPECREATORS_API_KEY`。同一韩国自然日重跑只补未成功的项目。提交说明中的 `[observe]` 触发补采，`[public-social]` 仅验收免费主页，`[search]` 单独更新韩国关键词。数据页展示实际来源、采样方式、条数和最近成功时间。
 
-- Instagram 按品牌专业账号采样首批公开帖子。TikTok 官号用账号名和已核实的数字 ID 校验原作者。韩国是观察和检索市场，互动数为原帖公开累计。
+- Instagram 校验主页和原帖作者，跳过其他账号主发的合著及隐藏的互动指标。TikTok 校验账号名和已核实的数字 ID，取公开主页展示的前十条视频。嵌入页缺少发布时间时，按同品牌原帖链接匹配已核实的历史发布日期；仍缺日期的视频在内容页单列，可打开原帖。韩国是观察和检索市场，互动数为原帖公开累计。
 - J.ESTINA 的 TikTok 官号尚待确认时，每周重新核对韩国官网和官方 Instagram 明确链接的主页，每日检索韩国市场中含「제이에스티나」的公开视频。结果保留实际作者，在内容页的「TikTok 品牌提及」中单列。
 - Meta 广告用 `country=KR`、`status=ACTIVE` 和已核实的主页 ID 取首批创意。主页查询暂时失败时，可用同地区搜索结果按主页 ID 复核。每条记录保留广告库 ID 和直达链接。采样条数与广告主在投总量是两个字段，平台未提供总量时显示「—」。
-- 任一来源异常时保留历史与最近成功时间。服务按调用扣额度，余额耗尽后需要账号持有人在供应商侧处理。工作流支持在 Actions 中手动补跑。
+- 任一来源异常时保留历史与最近成功时间。ScrapeCreators 返回 HTTP 402 后，本轮停止向该服务发请求，后续品牌继续检查免费来源。工作流没有购买额度的操作。
 
 [数据服务接口文档](https://docs.scrapecreators.com/introduction/) · [仓库密钥设置](https://github.com/KamisamaJin/rex-operation-dashboard/settings/secrets/actions)
 

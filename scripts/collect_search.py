@@ -87,7 +87,8 @@ def wconcept():
     script = Path(__file__).with_name("wconcept.mjs")
     result = subprocess.run(["node", str(script), WCONCEPT], capture_output=True, text=True, timeout=65)
     if result.returncode:
-        raise ValueError("W Concept 公开搜索框未返回可核实的热门搜索榜")
+        detail = result.stderr.strip().splitlines()
+        raise ValueError("W Concept 公开榜暂不可读 · " + (detail[-1][:130] if detail else "浏览器未完成查询"))
     entries = validate(json.loads(result.stdout))
     return dict(source="W Concept", url=WCONCEPT, period=datetime.now(SEOUL).date().isoformat(), entries=entries)
 
