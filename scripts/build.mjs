@@ -1,0 +1,79 @@
+import {
+  readFile,
+  readdir,
+  mkdir,
+  copyFile,
+  writeFile,
+} from "node:fs/promises";
+import { resolve, join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  initialConfig,
+  pages,
+  validateSnapshot,
+  mergeSnapshots,
+} from "../web/model.js";
+import { shell } from "../web/view.js";
+import { logo } from "../web/icons.js";
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const out = join(root, "dist");
+await mkdir(out, { recursive: true });
+let snapshots = [];
+const raw = [];
+for (const name of (await readdir(join(root, "data/public")))
+  .filter((n) => n.endsWith(".json"))
+  .sort()) {
+  const data = JSON.parse(
+    await readFile(join(root, "data/public", name), "utf8"),
+  );
+  raw.push(data);
+  snapshots = mergeSnapshots(snapshots, [validateSnapshot(data)]).snapshots;
+}
+const promptText = await readFile(
+  join(root, "社媒内容运营看板提示词.txt"),
+  "utf8",
+);
+const prompts = promptText
+  .split(/^━+[^━\n]+━+[ \t]*$/m)
+  .slice(1)
+  .map((x) => x.trim());
+if (prompts.length !== 5) throw Error("预期 5 段原图提示词");
+const last = raw.at(-1) || {};
+let status = {};
+try {
+  status = JSON.parse(
+    await readFile(join(root, "data/collection-status.json"), "utf8"),
+  );
+} catch (err) {
+  if (err.code !== "ENOENT") throw err;
+}
+const seed = {
+  snapshots,
+  status,
+  built_at: new Date().toISOString(),
+  config: {
+    ...initialConfig,
+    competitors: last.accounts?.map((a) => a.name).join("、") || "",
+    keywords: last.terms?.join("、") || "",
+  },
+  accounts: last.accounts || [],
+  coverage: last.coverage || "",
+  prompts,
+};
+await writeFile(join(out, "observations.json"), JSON.stringify(seed));
+for (const page of Object.keys(pages))
+  await writeFile(join(out, page + ".html"), shell(page, seed));
+for (const f of await readdir(join(root, "web")))
+  await copyFile(join(root, "web", f), join(out, f));
+await writeFile(
+  join(out, "mark.svg"),
+  logo.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '),
+);
+await writeFile(join(out, ".nojekyll"), "");
+console.log(
+  "Built " +
+    Object.keys(pages).length +
+    " pages from " +
+    snapshots.length +
+    " verified snapshots.",
+);

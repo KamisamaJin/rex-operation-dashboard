@@ -1,0 +1,246 @@
+import assert from "node:assert/strict";
+import { mkdir, readFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { sample, kolCsv } from "./fixtures.mjs";
+const { chromium } = await import(
+  process.env.PLAYWRIGHT_MODULE || "playwright"
+);
+const base =
+  (process.env.TEST_BASE_URL || "http://127.0.0.1:48751").replace(/\/$/, "") +
+  "/";
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.env.CHROME_BINARY
+    ? { executablePath: process.env.CHROME_BINARY }
+    : {}),
+});
+const ctx = await browser.newContext({
+  viewport: { width: 1440, height: 960 },
+  permissions: ["clipboard-read", "clipboard-write"],
+});
+const p = await ctx.newPage();
+p.setDefaultTimeout(6500);
+const errors = [];
+p.on("pageerror", (e) => errors.push(e.message));
+const files = ["index", "topics", "posts", "ads", "kol", "data"];
+const shots = "output/playwright";
+await mkdir(shots, { recursive: true });
+const go = async (name) => {
+  const res = await p.goto(base + name + ".html", {
+    waitUntil: "domcontentloaded",
+  });
+  assert.equal(res.status(), 200);
+  await p.waitForFunction(
+    () => document.documentElement.dataset.ready === "true",
+  );
+};
+const textOf = (sel) => p.locator(sel).innerText();
+const has = async (sel, t) => {
+  await p
+    .locator(sel)
+    .filter({ hasText: t })
+    .first()
+    .waitFor({ state: "visible" });
+};
+const file = (name, content, type = "application/json") => ({
+  name,
+  mimeType: type,
+  buffer: Buffer.from(content),
+});
+const shot = async (name) =>
+  p.screenshot({
+    path: shots + "/" + name + ".png",
+    animations: "disabled",
+    timeout: 15000,
+  });
+const ok = (s) => console.log("PASS " + s);
+try {
+  for (const page of files) {
+    await go(page);
+    assert.equal(await p.locator("h1").count(), 1);
+    assert.ok((await textOf("h1")).length);
+    assert.equal(await p.locator('[aria-current="page"]').count(), 1);
+    await shot("desktop-" + page);
+  }
+  await go("index");
+  await p.locator('[data-period="7"]').click();
+  await has(".chart-key", "按发布日期");
+  assert.equal(
+    await p.locator('[data-period="7"]').getAttribute("aria-pressed"),
+    "true",
+  );
+  await p.locator(".chartdetails summary").click();
+  assert.equal(await p.locator(".daily span").count(), 7);
+  await p.locator('[data-period="30"]').click();
+  await p.locator("#cutoff").selectOption({ index: 2 });
+  await has(".changelog", "观测");
+  ok("6 desktop routes, chart, dates, 7/30-day controls");
+  await go("topics");
+  await p.locator("#keyword").selectOption({ index: 1 });
+  await p.locator("#keywordB").selectOption("");
+  assert.equal(await p.locator(".compare article").count(), 1);
+  await p.locator("#prompt").click();
+  assert.match(
+    await p.evaluate(() => navigator.clipboard.readText()),
+    /竞品热词|关键词作战地图/,
+  );
+  ok("keyword comparison and evidence-backed prompt");
+  await go("posts");
+  await p.locator("#sort").selectOption("speed");
+  await p.locator("#platform").selectOption({ index: 1 });
+  await p.locator("#postKeyword").selectOption({ index: 1 });
+  await p.locator("[data-basket]").first().click();
+  await p.locator('[data-note="hook"]').fill("产品特写");
+  await p.locator('[data-note="angle"]').fill("比较包内收纳");
+  await p.locator('[data-note="angle"]').blur();
+  await p.reload({ waitUntil: "domcontentloaded" });
+  await p.waitForFunction(
+    () => document.documentElement.dataset.ready === "true",
+  );
+  let down = p.waitForEvent("download");
+  await p.locator("#exportBrief").click();
+  let download = await down;
+  const exported = await readFile(await download.path(), "utf8");
+  assert.match(exported, /原帖：https:/);
+  assert.match(exported, /开头手法：产品特写/);
+  assert.match(exported, /本品牌改编方向：比较包内收纳/);
+  await p.locator("[data-basket][aria-pressed=true]").first().click();
+  assert.equal(await p.locator("#exportBrief").isDisabled(), true);
+  ok("post filters, speed, persistent basket, brief export and removal");
+  await go("data");
+  down = p.waitForEvent("download");
+  await p.locator("#snapTemplate").click();
+  download = await down;
+  assert.equal(
+    JSON.parse(await readFile(await download.path(), "utf8")).version,
+    1,
+  );
+  down = p.waitForEvent("download");
+  await p.locator("#exportData").click();
+  download = await down;
+  assert.ok(
+    JSON.parse(await readFile(await download.path(), "utf8")).length >= 2,
+  );
+  const input = p.locator("#snapFile");
+  const samples = [sample(0), sample(1)];
+  await input.setInputFiles(file("验收.json", JSON.stringify(samples)));
+  await has("#toast", "新增 2 份");
+  assert.equal(await p.locator("#scope").inputValue(), "private");
+  await input.setInputFiles(file("duplicate.json", JSON.stringify(samples)));
+  await has("#toast", "新增 0 份");
+  await input.setInputFiles(file("bad.json", "{}"));
+  await has("#toast", "操作未完成");
+  const conflict = sample(0);
+  conflict.posts = [];
+  await input.setInputFiles(file("conflict.json", JSON.stringify(conflict)));
+  await has("#toast", "冲突");
+  await p.locator("#config [name=brand]").fill("韩国配饰验收");
+  await p.locator("#config button").click();
+  await has("#toast", "已保存");
+  await p.reload({ waitUntil: "domcontentloaded" });
+  assert.equal(
+    await p.locator("#config [name=brand]").inputValue(),
+    "韩国配饰验收",
+  );
+  ok(
+    "templates, export, import, atomic duplicate/conflict/error paths and configuration",
+  );
+  await go("index");
+  await has(".changelog", "新增 1 条内容");
+  await p.locator("#cutoff").selectOption({ index: 2 });
+  await has(".changelog", "首次观测");
+  await p.locator("#cutoff").selectOption("");
+  await go("topics");
+  await has("table", "梳具");
+  await go("posts");
+  await p.locator("#sort").selectOption("speed");
+  await has(".post", "每小时新增播放 2");
+  await go("ads");
+  for (const t of ["首次见于本次", "连续出现", "本次未见", "已确认停投"])
+    await has(".ad", t);
+  await p.locator("#pageId").selectOption("101");
+  await p.locator("#to").selectOption({ index: 0 });
+  await has(".ad", "首次观测");
+  await p.locator("#to").selectOption({ index: 1 });
+  await shot("ads-populated");
+  ok("cross-date deltas, captured zero and 4 ad lifecycle states");
+  await go("kol");
+  down = p.waitForEvent("download");
+  await p.locator("#kolTemplate").click();
+  assert.match(await readFile(await (await down).path(), "utf8"), /合作价格/);
+  await p
+    .locator("#kolFile")
+    .setInputFiles(file("kos.csv", kolCsv, "text/csv"));
+  await has("#kolMapping", "确认字段映射");
+  await p.locator("#kolMapping button").click();
+  await has("table", "1.20");
+  await has("table", "1.14");
+  await has("table", "指标缺失");
+  await has("table", "币种不同");
+  await p.locator("#quote [name=price]").fill("200");
+  await p.locator("#quote button").click();
+  await has("#quoteResult", "0.60");
+  await shot("kol-populated");
+  await p.locator("#kolMapping details summary").click();
+  await p.locator("[name=w0]").fill("90");
+  await p.locator("#kolMapping button").click();
+  await has("#toast", "合计 100%");
+  await go("kol");
+  await has("table", "1.20");
+  const xl = execFileSync("python3", ["tests/workbook.py"]);
+  await p
+    .locator("#kolFile")
+    .setInputFiles(
+      file(
+        "book.xlsx",
+        xl,
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      ),
+    );
+  await p.locator("#kolSheet").selectOption("1");
+  await p.locator("#kolMapping button").click();
+  await has("table", "乙表 · 3");
+  ok(
+    "CSV, multiline data model, XLSX multi-sheet import, raw rows, private ranking, weights, quote",
+  );
+  await p.locator("#scope").selectOption("public");
+  for (const width of [390, 320, 810]) {
+    await p.setViewportSize({ width, height: 850 });
+    for (const pg of files) {
+      await go(pg);
+      assert.ok(
+        await p.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth + 1,
+        ),
+        "overflow " + pg + " " + width,
+      );
+      if (width === 390) await shot("mobile-" + pg);
+    }
+  }
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.locator("#menu").click();
+  await p
+    .getByRole("navigation")
+    .getByRole("link", { name: "观测总览" })
+    .click();
+  await has("h1", "观测总览");
+  ok("6 routes at 320/390/810px and mobile navigation");
+  const raw = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 1280, height: 800 },
+  });
+  const nojs = await raw.newPage();
+  for (const pg of files) {
+    const r = await nojs.goto(base + pg + ".html", {
+      waitUntil: "domcontentloaded",
+    });
+    assert.equal(r.status(), 200);
+    assert.ok(await nojs.locator("main h1").isVisible());
+    assert.ok((await nojs.locator("main section").count()) > 0);
+  }
+  await raw.close();
+  assert.deepEqual(errors, []);
+  ok("6 no-JavaScript reports; zero uncaught browser errors");
+} finally {
+  await browser.close();
+}

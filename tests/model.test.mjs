@@ -1,0 +1,125 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile, readdir } from "node:fs/promises";
+import {
+  validateSnapshot,
+  mergeSnapshots,
+  history,
+  within,
+  days,
+  keywordStats,
+  adDiff,
+  rankKol,
+  mapHeaders,
+  brief,
+  esc,
+  url,
+} from "../web/model.js";
+import { csv } from "../web/files.js";
+import { sample, times, kolCsv } from "./fixtures.mjs";
+const a = validateSnapshot(sample(0)),
+  b = validateSnapshot(sample(1));
+test("imports are chronological, idempotent and reject conflicting observations", () => {
+  const m = mergeSnapshots([], [b, a, a]);
+  assert.equal(m.added, 2);
+  assert.deepEqual(m.snapshots, [a, b]);
+  assert.deepEqual(mergeSnapshots(m.snapshots, [a, b]).snapshots, m.snapshots);
+  assert.throws(
+    () => mergeSnapshots(m.snapshots, [{ ...a, posts: [] }]),
+    /冲突/,
+  );
+  assert.equal(m.snapshots[0].posts.length, 1);
+});
+test("snapshot validation distinguishes unknown and zero and rejects incomplete evidence", () => {
+  assert.equal(b.posts[0].shares, null);
+  assert.equal(b.topics[0].count, 0);
+  assert.equal(b.ad_checks[0].count, 0);
+  for (const mutate of [
+    (s) => (s.observed_at = "bad"),
+    (s) => (s.posts[0].views = -1),
+    (s) => s.posts.push(s.posts[0]),
+    (s) => (s.posts[0].url = "wrong"),
+    (s) => (s.ads[0].page_id = ""),
+    (s) => (s.posts[0].published_at = "2030-01-01T12:00:00Z"),
+  ]) {
+    const x = sample(0);
+    mutate(x);
+    assert.throws(() => validateSnapshot(x));
+  }
+});
+test("periods use publication day in market time; one video may match two keywords", () => {
+  const rows = history([a, b]);
+  assert.equal(rows.length, 2);
+  assert.equal(rows.find((p) => p.id === "a").speed, 2);
+  assert.equal(rows.find((p) => p.id === "b").speed, null);
+  assert.equal(keywordStats(rows)[0].items.length, 2);
+  assert.equal(within(rows, times[1], 7, "Asia/Seoul").length, 2);
+  assert.equal(days("2026-11-02T17:00:00Z", 1, "Asia/Seoul")[0], "2026-11-03");
+  assert.equal(
+    within(rows, "2026-12-02T05:00:00.000Z", 7, "Asia/Seoul").length,
+    0,
+  );
+  assert.equal(
+    history([a, { ...b, region: "其他地区" }]).find((p) => p.id === "a").speed,
+    null,
+  );
+  assert.match(brief(rows, "验收"), /原帖：https:/);
+});
+test("ad differences preserve non-observation, confirmed stop and comparison boundaries", () => {
+  assert.deepEqual(
+    adDiff(a, b)
+      .map((x) => x.change)
+      .sort(),
+    ["连续出现", "首次见于本次", "已确认停投", "本次未见"].sort(),
+  );
+  for (const bad of [{ ...b, source: "other" }, { ...b, region: "other" }, a])
+    assert.throws(() => adDiff(a, bad));
+});
+test("quote scoring and currency, incomplete and open collaboration handling", () => {
+  const [h, ...r] = csv(kolCsv);
+  const m = mapHeaders(h),
+    rows = rankKol(r, m, "KRW", "发布后 7 天");
+  assert.deepEqual(
+    rows.slice(0, 2).map((x) => x.score),
+    [1.2, 1.14],
+  );
+  assert.equal(rows[0].row, 2);
+  assert.deepEqual(
+    rows.slice(2).map((x) => x.reason),
+    ["待结案", "指标缺失", "币种不同"],
+  );
+  const zero = r[0].slice();
+  zero[3] = "0";
+  assert.equal(rankKol([zero], m, "KRW", "发布后 7 天")[0].score, null);
+  assert.throws(() => rankKol(r, m, "KRW", "7", [1, 1, 1, 1]));
+  assert.throws(() => rankKol(r, { ...m, shares: m.likes }, "KRW", "7"));
+  assert.equal(rankKol(r, m, "KRW", "发布后 30 天")[0].score, null);
+});
+test("CSV accepts BOM, escaped quotes, embedded commas and line breaks", () => {
+  assert.deepEqual(csv('\uFEFFa,b\r\n"甲,乙","x""y\nz"'), [
+    ["a", "b"],
+    ["甲,乙", 'x"y\nz'],
+  ]);
+  assert.throws(() => csv('"unclosed'));
+  assert.equal(url("missing protocol"), "");
+  assert.equal(esc("<&"), "&lt;&amp;");
+});
+test("published input has three verified Korean brand sources and unique source-linked records", async () => {
+  const files = (await readdir("data/public")).filter((n) =>
+    n.endsWith(".json"),
+  );
+  assert.ok(files.length >= 2);
+  const snapshots = [];
+  for (const n of files) {
+    const raw = JSON.parse(await readFile("data/public/" + n));
+    assert.equal(raw.region, "韩国");
+    for (const account of raw.accounts)
+      assert.ok(url(account.verification_url));
+    snapshots.push(validateSnapshot(raw));
+  }
+  const his = history(mergeSnapshots([], snapshots).snapshots);
+  assert.ok(his.length >= 3);
+  assert.equal(new Set(his.map((p) => p.account)).size, 3);
+  assert.ok(his.every((p) => p.url && p.history.length >= 1));
+  assert.ok(his.some((p) => p.history.length >= 2));
+});
