@@ -46,7 +46,7 @@ export function stamp(t, tz, precise = false) {
 }
 const subtitles = {
   index: "查看内容趋势、品牌动态与最新观测。",
-  topics: "查看韩国购物搜索、综合趋势和品牌社媒用词。",
+  topics: "查看韩国站内热搜、时尚搜索周报、创作者标签和品牌帖子用词。",
   posts: "筛选近期内容，整理下一份选题简报。",
   ads: "按广告主、地区和观测时间对比创意变化。",
   kol: "统一比较合作表现，试算下一次报价。",
@@ -282,21 +282,53 @@ function portalBoards(c, compact = false) {
   const cutoff = c.ui.cutoff && Date.parse(c.ui.cutoff);
   const boards = (c.seed.searchBoards || []).filter((b) => !cutoff || Date.parse(b.observed_at) <= cutoff)
     .sort((a, b) => Date.parse(b.observed_at) - Date.parse(a.observed_at));
-  const portals = [
-    ["naver", "Naver DataLab", "时尚配饰购物热搜", "在 Naver DataLab 选择「패션잡화 → 일간」可核对本榜。"],
+  const sources = [
+    ["naver", "Naver DataLab", "时尚配饰购物热搜", "Naver 购物洞察的时尚配饰日榜。原榜筛选项为「패션잡화 → 일간」。"],
+    ["wconcept", "W Concept", "时尚站内热搜", "打开韩国站搜索框可查看「인기 검색어」前十名。平台未注明排名的统计周期。"],
+    ["zigzag", "ZIGZAG", "每周搜索涨跌", "KakaoStyle 搜索周报正文披露了这些词的搜索变化。保留原文顺序，每日检查新一期。"],
+    ["brunch", "BrunchStory", "创作者文章标签", "从包袋、珠宝、眼镜、发型四个韩文话题各取最近发布的至多三篇，统计与话题共同出现的作者标签。点击原词可看一篇命中文章。"],
     ["daum", "Daum", "韩国综合议题趋势", "Daum 综合搜索、新闻和网页等信号。每天保留一次榜单快照。"],
   ];
-  const cards = portals.map(([key, source, title, explanation]) => {
+  const cards = sources.filter(([key]) => !compact || ["naver", "daum"].includes(key)).map(([key, source, title, explanation]) => {
     const board = boards.find((b) => b.source === source);
     const status = c.seed.searchStatus?.[key];
     const notice = !cutoff && status?.ok === false ? '<p class="notice">本轮读取失败 · ' + e(stamp(status.at, c.tz)) + '</p>' : "";
-    if (!board) return panel(source + " · " + title, notice + empty("此时间尚无榜单", "可切换到最新观测。"));
+    if (!board) return panel(source + " · " + title, notice + empty("此时间尚无观测", "可切换到最新观测。"));
     const when = source === "Daum" ? board.period.replace("오늘 ", "当日 ").replace(" 기준", "（韩国时间）") : board.period;
     const entries = compact ? board.entries.slice(0, 3) : board.entries;
+    let period = "榜期 " + when;
+    let sourceLabel = "平台原榜";
+    let metric = "名次";
+    let metricValue = (r) => r.rank;
+    if (key === "wconcept") {
+      period = "";
+      sourceLabel = "平台搜索框";
+    } else if (key === "zigzag") {
+      period = "周报发布 " + when;
+      sourceLabel = "阅读本期周报";
+      metric = "搜索变化";
+      metricValue = (r) => (r.growth_pct > 0 ? "+" : "") + r.growth_pct.toLocaleString("zh-CN") + "%";
+    } else if (key === "brunch") {
+      period = "文章发布 " + when + " · 核实 " + board.articles.length + "/" + board.attempted + " 篇";
+      sourceLabel = "珠宝话题原页";
+      metric = "命中文章";
+      metricValue = (r) => r.count + " 篇";
+    }
+    const headers = ["韩文原词", metric];
+    if (key === "brunch") headers.push("来源话题");
+    const evidence = entries.length
+      ? table(headers, entries.map((r) => {
+          const cells = [link(r.url, r.term), e(metricValue(r))];
+          if (key === "brunch") {
+            const topics = board.articles.filter((a) => a.tags.includes(r.term)).flatMap((a) => a.topics.filter((t) => a.tags.includes(t)));
+            cells.push(e([...new Set(topics)].join("、")));
+          }
+          return cells;
+        }))
+      : '<p class="meta">这批文章仅含采样话题本身的标签。</p>';
     return panel(source + " · " + title, '<p class="meta">' + e(explanation) + '</p>' +
-      '<p class="meta">榜期 ' + e(when) + ' · 采集 ' + e(stamp(board.observed_at, "Asia/Seoul")) + '</p>' + notice +
-      table(["名次", "韩文原词"], entries.map((r) => [r.rank, link(r.url, r.term)])),
-      compact ? '<a href="topics.html#korean-search">完整榜单</a>' : link(board.url, "平台原榜"));
+      '<p class="meta">' + (period ? e(period) + ' · ' : '') + '采集（韩国时间） ' + e(stamp(board.observed_at, "Asia/Seoul")) + '</p>' + notice + evidence,
+      compact ? '<a href="topics.html#korean-search">全部 5 个来源</a>' : link(board.url, sourceLabel));
   });
   return '<div class="dashboard-grid" id="korean-search">' + cards.join("") + '</div>';
 }

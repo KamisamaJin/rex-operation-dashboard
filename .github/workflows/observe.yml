@@ -40,9 +40,9 @@ jobs:
         env:
           SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
         run: python3 scripts/collect_social.py
-      - name: Read Naver shopping and Daum trends
+      - name: Observe Korean shopping searches, weekly reports and creator tags
         id: search
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[observe]'))
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[observe]') || contains(github.event.head_commit.message, '[search]')))
         continue-on-error: true
         run: python3 scripts/collect_search.py
       - name: Test and build the verified dashboard

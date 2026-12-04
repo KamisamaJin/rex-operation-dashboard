@@ -1,0 +1,240 @@
+{
+  "source": "BrunchStory",
+  "url": "https://brunch.co.kr/keyword/%EC%A3%BC%EC%96%BC%EB%A6%AC",
+  "period": "2026-11-26 至 2026-12-04",
+  "topics": [
+    "가방",
+    "주얼리",
+    "안경",
+    "헤어스타일"
+  ],
+  "attempted": 12,
+  "articles": [
+    {
+      "url": "https://brunch.co.kr/@201957443f2543a/90",
+      "title": "가방은 버렸어",
+      "published_at": "2026-12-04T22:00:02+09:00",
+      "topics": [
+        "가방"
+      ],
+      "tags": [
+        "가방",
+        "신발장"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@lifelog1/21",
+      "title": "4. 너의 가방 속에는 뭐가 들어있니?",
+      "published_at": "2026-12-04T12:47:39+09:00",
+      "topics": [
+        "가방"
+      ],
+      "tags": [
+        "가방",
+        "지갑"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@4ee2725c71714e2/1210",
+      "title": "落詩(낙서 또는 詩) - 276",
+      "published_at": "2026-12-04T10:32:28+09:00",
+      "topics": [
+        "헤어스타일"
+      ],
+      "tags": [
+        "명품",
+        "헤어스타일"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@donko/2944",
+      "title": "사람을 칠 뻔했다. ",
+      "published_at": "2026-12-04T08:00:43+09:00",
+      "topics": [
+        "안경"
+      ],
+      "tags": [
+        "갈비",
+        "감기",
+        "안경"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@201957443f2543a/89",
+      "title": "오늘은 못 고친다고 적어 드렸다",
+      "published_at": "2026-12-03T22:00:01+09:00",
+      "topics": [
+        "가방"
+      ],
+      "tags": [
+        "가방",
+        "가죽"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@ewwe99/309",
+      "title": "AI 안경이 묻는다, 정답이 곧 배움인가?",
+      "published_at": "2026-12-03T21:48:33+09:00",
+      "topics": [
+        "안경"
+      ],
+      "tags": [
+        "AI",
+        "배움",
+        "안경"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@4922907/36",
+      "title": "작은 파우치 하나에서 시작된 취향의 비즈니스",
+      "published_at": "2026-12-02T14:42:19+09:00",
+      "topics": [
+        "주얼리"
+      ],
+      "tags": [
+        "덴마크",
+        "브랜드스토리",
+        "주얼리"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@imusecom/210",
+      "title": "[주얼리] 보이지 않는 기술, 피어나는 보석의 예술",
+      "published_at": "2026-11-30T04:07:21+09:00",
+      "topics": [
+        "주얼리"
+      ],
+      "tags": [
+        "보석",
+        "세팅",
+        "주얼리"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@karouseling/3",
+      "title": "우리는 쉰 살까지 실패해도 된다",
+      "published_at": "2026-11-29T11:00:04+09:00",
+      "topics": [
+        "주얼리"
+      ],
+      "tags": [
+        "순수",
+        "주얼리",
+        "창업"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@drillmasteer/9676",
+      "title": "소정이",
+      "published_at": "2026-11-27T20:00:05+09:00",
+      "topics": [
+        "헤어스타일"
+      ],
+      "tags": [
+        "식당",
+        "하루",
+        "헤어스타일"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@7c2c7bf206e14a0/529",
+      "title": "일 년 만에 나를 다듬다",
+      "published_at": "2026-11-26T19:34:02+09:00",
+      "topics": [
+        "헤어스타일"
+      ],
+      "tags": [
+        "미용실",
+        "헤어스타일"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "term": "신발장",
+      "count": 1,
+      "url": "https://brunch.co.kr/@201957443f2543a/90"
+    },
+    {
+      "term": "지갑",
+      "count": 1,
+      "url": "https://brunch.co.kr/@lifelog1/21"
+    },
+    {
+      "term": "명품",
+      "count": 1,
+      "url": "https://brunch.co.kr/@4ee2725c71714e2/1210"
+    },
+    {
+      "term": "갈비",
+      "count": 1,
+      "url": "https://brunch.co.kr/@donko/2944"
+    },
+    {
+      "term": "감기",
+      "count": 1,
+      "url": "https://brunch.co.kr/@donko/2944"
+    },
+    {
+      "term": "가죽",
+      "count": 1,
+      "url": "https://brunch.co.kr/@201957443f2543a/89"
+    },
+    {
+      "term": "AI",
+      "count": 1,
+      "url": "https://brunch.co.kr/@ewwe99/309"
+    },
+    {
+      "term": "배움",
+      "count": 1,
+      "url": "https://brunch.co.kr/@ewwe99/309"
+    },
+    {
+      "term": "덴마크",
+      "count": 1,
+      "url": "https://brunch.co.kr/@4922907/36"
+    },
+    {
+      "term": "브랜드스토리",
+      "count": 1,
+      "url": "https://brunch.co.kr/@4922907/36"
+    },
+    {
+      "term": "보석",
+      "count": 1,
+      "url": "https://brunch.co.kr/@imusecom/210"
+    },
+    {
+      "term": "세팅",
+      "count": 1,
+      "url": "https://brunch.co.kr/@imusecom/210"
+    },
+    {
+      "term": "순수",
+      "count": 1,
+      "url": "https://brunch.co.kr/@karouseling/3"
+    },
+    {
+      "term": "창업",
+      "count": 1,
+      "url": "https://brunch.co.kr/@karouseling/3"
+    },
+    {
+      "term": "식당",
+      "count": 1,
+      "url": "https://brunch.co.kr/@drillmasteer/9676"
+    },
+    {
+      "term": "하루",
+      "count": 1,
+      "url": "https://brunch.co.kr/@drillmasteer/9676"
+    },
+    {
+      "term": "미용실",
+      "count": 1,
+      "url": "https://brunch.co.kr/@7c2c7bf206e14a0/529"
+    }
+  ],
+  "observed_at": "2026-12-04T14:50:16+00:00"
+}

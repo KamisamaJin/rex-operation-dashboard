@@ -183,17 +183,42 @@ test("published daily checks agree with the referenced Korean-market snapshots",
   }
 });
 
-test("the Korean portals retain independent time, rank and original keyword links", async () => {
+test("Korean keyword observations retain their platform units and evidence", async () => {
+  const seen = new Set();
   for (const name of await readdir("data/search")) {
     const b = JSON.parse(await readFile("data/search/" + name));
+    seen.add(b.source);
     assert.ok(Date.parse(b.observed_at) && b.period);
+    assert.equal(new Set(b.entries.map(r => r.term)).size, b.entries.length);
+    if (b.source === "ZIGZAG") {
+      assert.equal(new URL(b.url).hostname, "partnerlounge.kakaostyle.com");
+      assert.ok(b.entries.length && b.entries.every(r => Number.isFinite(r.growth_pct) && r.url === b.url && !("rank" in r)));
+      continue;
+    }
+    if (b.source === "BrunchStory") {
+      assert.ok(b.articles.length <= b.attempted && b.attempted <= 3 * b.topics.length);
+      assert.equal(new Set(b.articles.map(a => a.url)).size, b.articles.length);
+      const tags = new Set(b.articles.flatMap(a => a.tags).filter(t => !b.topics.includes(t)));
+      assert.deepEqual(tags, new Set(b.entries.map(r => r.term)));
+      for (const a of b.articles) {
+        assert.equal(new URL(a.url).hostname, "brunch.co.kr");
+        assert.ok(a.topics.some(t => b.topics.includes(t) && a.tags.includes(t)) && Date.parse(a.published_at));
+      }
+      for (const r of b.entries) {
+        const docs = b.articles.filter(a => a.tags.includes(r.term));
+        assert.equal(r.count, docs.length);
+        assert.ok(docs.some(a => a.url === r.url) && !("rank" in r));
+      }
+      continue;
+    }
     assert.deepEqual(b.entries.map((r) => r.rank), Array.from({length: 10}, (_, i) => i + 1));
-    const naver = b.source === "Naver DataLab";
-    assert.ok(naver || b.source === "Daum");
+    const sources = {"Naver DataLab": ["search.naver.com", "query"], Daum: ["m.search.daum.net", "q"], "W Concept": ["display.wconcept.co.kr", "keyword"]};
+    const [host, parameter] = sources[b.source];
     for (const r of b.entries) {
       const u = new URL(r.url);
-      assert.equal(u.hostname, naver ? "search.naver.com" : "m.search.daum.net");
-      assert.equal(u.searchParams.get(naver ? "query" : "q"), r.term);
+      assert.equal(u.hostname, host);
+      assert.equal(u.searchParams.get(parameter), r.term);
     }
   }
+  assert.deepEqual(seen, new Set(["Naver DataLab", "Daum", "W Concept", "ZIGZAG", "BrunchStory"]));
 });

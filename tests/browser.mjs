@@ -70,9 +70,16 @@ try {
       assert.equal(await daily.locator("tbody tr").filter({ hasText: b.name }).count(), sourceCount);
     }
     await go("topics");
-    assert.equal(await p.locator("#korean-search tbody tr").count(), 20);
-    assert.ok(await p.getByRole("heading", {name: /Naver DataLab/}).isVisible());
-    assert.ok(await p.getByRole("heading", {name: /Daum/}).isVisible());
+    for (const source of ["Naver DataLab", "Daum", "W Concept", "ZIGZAG", "BrunchStory"]) {
+      const board = p.locator("#korean-search section").filter({ has: p.getByRole("heading", { name: new RegExp(source) }) });
+      assert.ok(await board.isVisible());
+      const rows = board.locator("tbody tr");
+      if (source === "ZIGZAG") assert.match(await rows.first().innerText(), /%/);
+      else if (source === "BrunchStory") {
+        if (await rows.count()) assert.match(await rows.first().innerText(), /篇/);
+        else assert.match(await board.innerText(), /仅含采样话题/);
+      } else assert.equal(await rows.count(), 10);
+    }
     await go("posts");
     for (const platform of ["Instagram", "TikTok"]) {
       if (await p.locator(`#platform option[value="${platform}"]`).count()) {
@@ -82,7 +89,7 @@ try {
         assert.equal(new URL(source).hostname, platform === "TikTok" ? "www.tiktok.com" : "www.instagram.com");
       }
     }
-    ok("brand-by-platform coverage, both Korean rankings and live social post filters");
+    ok("brand-by-platform coverage, five Korean keyword sources and live social post filters");
   }
   await go("ads");
   await p.locator("#to").selectOption({ index: 0 });
