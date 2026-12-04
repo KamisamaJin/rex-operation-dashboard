@@ -468,6 +468,7 @@ document.addEventListener("submit", (ev) => {
               (s) =>
                 s.source === source &&
                 s.region === snapshot.region &&
+                s.ad_checks.some((a) => a.page_id === pageId && (a.count != null || a.reported_count)) &&
                 s.observed_at < snapshot.observed_at,
             )
             .at(-1);

@@ -54,6 +54,9 @@ try {
 const seed = {
   snapshots,
   status,
+  social: await readFile(join(root, "data/social-status.json"), "utf8")
+    .then(JSON.parse)
+    .catch((err) => { if (err.code === "ENOENT") return null; throw err; }),
   built_at: new Date().toISOString(),
   config: {
     ...initialConfig,

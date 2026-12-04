@@ -89,6 +89,7 @@ export function validateSnapshot(data) {
     observed_at: date(data.observed_at, "observed_at"),
   };
   for (const k of ["posts", "topics", "ads"]) array(data[k], k);
+  if (data.provider) s.provider = str(data.provider, "数据提供方");
   s.posts = data.posts.map((p) => {
     const r = {
       id: str(p.id, "帖子 ID"),

@@ -63,10 +63,12 @@ try {
     await shot("desktop-" + page);
   }
   await go("ads");
+  await p.locator("#to").selectOption({ index: 0 });
   await has("table", "平台显示");
   const adSources = await p.locator("#group option").allTextContents();
   assert.ok(adSources.some((n) => n.includes("J.ESTINA")));
   await p.locator("#group").selectOption({ label: "J.ESTINA · 韩国" });
+  await p.locator("#to").selectOption({ index: 0 });
   await has(".ad", "J Week");
   await p.locator("#prompt").click();
   assert.match(

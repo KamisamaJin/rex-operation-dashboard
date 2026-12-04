@@ -19,6 +19,7 @@ jobs:
       contents: write
     outputs:
       collection: ${{ steps.collect.outcome }}
+      social: ${{ steps.social.outcome }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,6 +32,13 @@ jobs:
         if: github.event_name != 'pull_request'
         continue-on-error: true
         run: python3 scripts/refresh.py
+      - name: Observe Korean Instagram, TikTok and Meta advertisers
+        id: social
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && hashFiles('data/social-status.json') == '')
+        continue-on-error: true
+        env:
+          SCRAPECREATORS_API_KEY: ${{ secrets.SCRAPECREATORS_API_KEY }}
+        run: python3 scripts/collect_social.py
       - name: Validate data and build static reports
         run: |
           npm test
@@ -59,7 +67,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/public/ data/collection-status.json
+          git add data/
           if ! git diff --cached --quiet; then
             git commit -m "Record official channel observation"
             git push origin HEAD:main
@@ -84,7 +92,7 @@ jobs:
         id: publish
         uses: actions/deploy-pages@v4
       - name: Surface an upstream collection failure
-        if: needs.build.outputs.collection == 'failure'
+        if: needs.build.outputs.collection == 'failure' || needs.build.outputs.social == 'failure'
         run: |
           echo '::error::The verified previous observations were published with a source failure notice.'
           exit 1

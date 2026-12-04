@@ -139,10 +139,10 @@ def collect(channels, region):
     }
 
 
-def write_snapshot(data, directory):
+def write_snapshot(data, directory, prefix="youtube"):
     directory.mkdir(parents=True, exist_ok=True)
     stamp = data["observed_at"].replace(":", "").replace("-", "")
-    target = directory / f"youtube-{stamp}.json"
+    target = directory / f"{prefix}-{stamp}.json"
     # Link the completed file atomically without replacing an existing observation.
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory, suffix=".tmp") as tmp:
         json.dump(data, tmp, ensure_ascii=False, indent=2, allow_nan=False)

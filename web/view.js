@@ -236,6 +236,17 @@ function spotlight(c) {
   );
 }
 function health(c) {
+  if (c.scope === "public" && !c.ui.cutoff && c.seed.social?.checks?.length) {
+    const checks = c.seed.social.checks;
+    const youtube = c.seed.status?.error ? "更新失败" : "已有观测";
+    const row = (platform, label, ok) => `<div><span class="point ${ok ? "ok" : ""}"></span><b>${e(platform)}</b><small>${e(label)}</small></div>`;
+    return '<div class="healthlist">' + row("YouTube", youtube, !c.seed.status?.error)
+      + ["Instagram", "TikTok", "Meta 广告"].map((p) => {
+        const group = checks.filter((r) => r.platform === p);
+        const count = group.filter((r) => r.state === "ok").length;
+        return row(p, `${count} / ${group.length} 品牌已更新`, count === group.length);
+      }).join("") + "</div>" + (c.seed.status?.error ? '<p class="notice">YouTube 最近采集失败 · ' + e(c.seed.status.error) + "</p>" : "");
+  }
   const sources = [
     ...new Set(c.snaps.flatMap((s) => s.posts.map((p) => p.platform))),
   ];
@@ -253,6 +264,16 @@ function health(c) {
     .join(
       "",
     )}<div><span class="point ${c.snaps.some((s) => s.ad_checks.length || s.ads.length) ? "ok" : ""}"></span><b>Meta 广告</b><small>${c.snaps.some((s) => s.ad_checks.length || s.ads.length) ? "已有快照" : "待导入"}</small></div></div>${c.scope === "public" && c.seed.status?.error ? `<p class="notice">最近采集失败 · ${e(stamp(c.seed.status.at, c.tz))} · ${e(c.seed.status.error)}</p>` : ""}`;
+}
+function socialCoverage(c) {
+  if (c.scope !== "public" || !c.seed.social?.checks?.length) return "";
+  return panel("韩国市场每日采集", '<p>每日韩国时间 08:17 调度。帖子和创意取各账号返回的首批样本，互动指标为公开累计值。广告筛选投放国家 KR 和在投状态。数量缺失时保留空值。</p>' +
+    table(["品牌", "平台", "核查对象", "本轮结果", "最近成功（韩国时间）"], c.seed.social.checks.map((r) => {
+      const id = r.identity;
+      const target = !id ? "待确认" : r.platform === "Meta 广告" ? link(metaLibraryUrl(id), id) :
+        link(r.platform === "Instagram" ? "https://www.instagram.com/" + encodeURIComponent(id) + "/" : "https://www.tiktok.com/@" + encodeURIComponent(id), "@" + id);
+      return [e(r.brand), e(r.platform), target, e(r.state === "ok" ? "已采样 " + r.samples + " 条" : r.reason), e(stamp(r.last_success, "Asia/Seoul"))];
+    })) + '<p class="meta">数据服务 ScrapeCreators · 本轮结束 ' + e(stamp(c.seed.social.at, "Asia/Seoul")) + "</p>");
 }
 function topics(c) {
   const list = c.ks;
@@ -475,7 +496,7 @@ function adsPage(c) {
                       return e(old?.reported_count || fmt(old?.count));
                     })(),
                     e(stamp(end.observed_at, c.tz)),
-                    link(a.url, "广告主查询"),
+                    link(a.url, "广告主查询") + (end.provider ? "<small> · " + e(end.provider) + "，首批素材样本</small>" : ""),
                   ]),
                 )
               : '<p class="meta">本次没有经核实的广告主总量。</p>'
@@ -656,7 +677,7 @@ function dataPage(c) {
         )
         .join("")}</div><button class="btn primary">保存配置</button></form>`,
     ) +
-    panel("数据接入状态", health(c)) +
+    panel("数据接入状态", health(c)) + socialCoverage(c) +
     (c.scope === "public"
       ? panel(
           "官方频道与观测口径",
