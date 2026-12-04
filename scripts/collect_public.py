@@ -1,4 +1,4 @@
-"""Save one public, timestamped observation of Korean accessories brands on YouTube."""
+"""Observe Korean accessories and beauty-tool brands through their public YouTube feeds."""
 
 import argparse
 import json
@@ -25,6 +25,9 @@ DEFAULT_CHANNELS = (
     {"name": "STAND OIL", "id": "UCAkLbLYYdIbW49uw5bmVUlg",
      "website": "https://standoil.kr/", "category": "包袋",
      "verification_url": "https://standoil.kr/"},
+    {"name": "PICCASSO BRUSH", "id": "UC4_-vbeZN3B3W5EfTzz-9sA",
+     "website": "https://www.piccasso.co.kr/", "category": "美妆工具",
+     "verification_url": "https://www.piccasso.co.kr/"},
 )
 NS = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
       "media": "http://search.yahoo.com/mrss/"}
@@ -32,6 +35,10 @@ TOPIC_TERMS = {
     "眼镜": r"\b(?:eyewear|sunglasses|glasses)\b|아이웨어|선글라스|안경",
     "珠宝": r"\bjewell?ery\b|주얼리|쥬얼리",
     "包袋": r"\b(?:bags?|handbags?)\b|가방|핸드백",
+    "化妆刷": r"\bbrush(?:es)?\b|브러쉬|브러시",
+    "美妆海绵": r"\bsponges?\b|스펀지",
+    "粉扑": r"\bpuffs?\b|퍼프",
+    "化妆包": r"\b(?:makeup bag|pouch)(?:es|s)?\b|파우치",
     "冬季": r"\bwinter\b|겨울",
     "节日": r"\b(?:holiday|christmas)\b|홀리데이|크리스마스",
     "快闪店": r"\bpop[\s-]?up\b|팝업",

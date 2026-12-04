@@ -104,7 +104,7 @@ test("CSV accepts BOM, escaped quotes, embedded commas and line breaks", () => {
   assert.equal(url("missing protocol"), "");
   assert.equal(esc("<&"), "&lt;&amp;");
 });
-test("published input has three verified Korean brand sources and unique source-linked records", async () => {
+test("published input has verified Korean brand sources and unique source-linked records", async () => {
   const files = (await readdir("data/public")).filter((n) =>
     n.endsWith(".json"),
   );
@@ -119,7 +119,7 @@ test("published input has three verified Korean brand sources and unique source-
   }
   const his = history(mergeSnapshots([], snapshots).snapshots);
   assert.ok(his.length >= 3);
-  assert.equal(new Set(his.map((p) => p.account)).size, 3);
+  assert.ok(new Set(his.map((p) => p.account)).size >= 3);
   assert.ok(his.every((p) => p.url && p.history.length >= 1));
   assert.ok(his.some((p) => p.history.length >= 2));
 });

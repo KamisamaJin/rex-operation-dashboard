@@ -64,7 +64,12 @@ export function context(seed, local = {}, ui = {}) {
   const all = history(records);
   const n = Number(ui.period || 30);
   const tz = cfg.timezone;
+  const posts = within(all, cutoff, n, tz);
+  const picked = (local.basket || [])
+    .map((key) => local.savedPosts?.[key] || all.find((p) => p.key === key))
+    .filter(Boolean);
   return {
+    picked,
     cfg,
     seed,
     local,
@@ -75,8 +80,8 @@ export function context(seed, local = {}, ui = {}) {
     cutoff,
     n,
     tz,
-    posts: within(all, cutoff, n, tz),
-    ks: keywordStats(within(all, cutoff, n, tz)),
+    posts,
+    ks: keywordStats(posts),
     scope: ui.scope || "public",
   };
 }
@@ -308,7 +313,7 @@ function postsPage(c) {
         b.published_at.localeCompare(a.published_at),
   );
   const basket = new Set(c.local.basket || []);
-  const picked = c.all.filter((p) => basket.has(p.key));
+  const picked = c.picked;
   const notes = c.local.notes || {};
   const noteFields = (p) =>
     `<div class="formgrid briefnotes"><label>开头手法<input data-note="hook" data-key="${e(p.key)}" value="${e(notes[p.key]?.hook || "")}"></label><label>本品牌改编方向<input data-note="angle" data-key="${e(p.key)}" value="${e(notes[p.key]?.angle || "")}"></label></div>`;
@@ -331,7 +336,7 @@ function postsPage(c) {
     ) +
     panel(
       "选题篮",
-      `${picked.map((p) => '<article class="briefitem"><strong>' + e(p.text || p.account) + "</strong>" + noteFields(p) + "</article>").join("")}<p>已选 ${basket.size} 条。导出的 Markdown 含原帖、关键词、观测数据与可编辑的改编提纲。</p><button class="btn primary interactive" id="exportBrief" ${basket.size ? "" : "disabled"}>${I("download")}导出选题简报</button>`,
+      `${picked.map((p) => '<article class="briefitem"><strong>' + e(p.text || p.account) + "</strong>" + ' <button class="btn sm" data-basket="' + e(p.key) + '">移出</button>' + noteFields(p) + "</article>").join("")}<p>已选 ${basket.size} 条。导出的 Markdown 含原帖、关键词、观测数据与可编辑的改编提纲。</p><button class="btn primary interactive" id="exportBrief" ${basket.size ? "" : "disabled"}>${I("download")}导出选题简报</button>`,
     )
   );
 }
@@ -602,7 +607,7 @@ export function renderPage(page, c) {
   }[page](c);
   return `<div class="topbar"><button id="menu" class="mobile-btn" aria-controls="side" aria-expanded="false" aria-label="打开导航">${I("menu")}</button><span class="crumb">${I("overview")}<span>工作台</span><i>/</i><strong>${e(base)}</strong></span><label class="scope">${I("database")}<select id="scope" aria-label="选择工作区">${scopeOpts.map((a) => opt(...a, c.scope)).join("")}</select></label></div>
  <main id="main" tabindex="-1"><div class="pagehead"><div><h1>${base}</h1><p>${subtitles[page]}</p></div><div class="actions">${page === "index" ? '<a class="btn primary" href="data.html">' + I("upload") + "导入快照</a>" : ""}${["topics", "posts", "ads", "kol"].includes(page) ? '<button class="btn interactive" id="prompt">' + I("copy") + "复制模块提示词</button>" : ""}</div></div>
- ${!["kol", "data"].includes(page) ? `<div class="contextbar"><span class="market">${I("globe")}${e(c.scope === "public" ? "韩国 · 美物与配饰" : c.cfg.region + " · " + c.cfg.brand)}</span><span class="datepick">${I("calendar")}<select id="cutoff" aria-label="截至观测时间">${opt("", "最新观测" + (last ? " · " + localDay(c.available.at(-1).observed_at, c.tz) : ""), c.ui.cutoff || "")}${snapshots.map((t) => opt(t, stamp(t, c.tz) + " · " + t.slice(17, 23), c.ui.cutoff)).join("")}</select></span></div>` : ""}
+ ${!["kol", "data"].includes(page) ? `<div class="contextbar"><span class="market">${I("globe")}${e(c.scope === "public" ? "韩国 · 美物与美妆工具" : c.cfg.region + " · " + c.cfg.brand)}</span><span class="datepick">${I("calendar")}<select id="cutoff" aria-label="截至观测时间">${opt("", "最新观测" + (last ? " · " + localDay(c.available.at(-1).observed_at, c.tz) : ""), c.ui.cutoff || "")}${snapshots.map((t) => opt(t, stamp(t, c.tz) + " · " + t.slice(17, 23), c.ui.cutoff)).join("")}</select></span></div>` : ""}
  ${content}<footer class="pagefoot"><span>${I("clock")}数据截至 ${e(stamp(last, c.tz))}</span><span>页面构建 ${e(stamp(c.seed.built_at, c.tz))} · ${e(c.tz)}</span></footer></main>`;
 }
 export function shell(page, seed) {

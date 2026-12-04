@@ -72,8 +72,9 @@ try {
   await p.locator(".chartdetails summary").click();
   assert.equal(await p.locator(".daily span").count(), 7);
   await p.locator('[data-period="30"]').click();
-  await p.locator("#cutoff").selectOption({ index: 2 });
-  await has(".changelog", "观测");
+  const oldest = await p.locator("#cutoff option").last().getAttribute("value");
+  await p.locator("#cutoff").selectOption(oldest);
+  await has(".changelog", "首次观测");
   ok("6 desktop routes, chart, dates, 7/30-day controls");
   await go("topics");
   await p.locator("#keyword").selectOption({ index: 1 });

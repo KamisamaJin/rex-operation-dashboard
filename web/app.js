@@ -40,6 +40,7 @@ let data = state();
 let ui = {
   scope,
   period: read(localStorage, "period", 30),
+  cutoff: read(sessionStorage, "cutoff." + scope, ""),
   keyword: new URLSearchParams(location.search).get("keyword") || undefined,
   kol: read(sessionStorage, "kol", {}),
 };
@@ -47,6 +48,7 @@ const scoped = () => ({
   ...data,
   basket: data.baskets?.[scope] || [],
   notes: data.notesByScope?.[scope] || {},
+  savedPosts: data.savedPostsByScope?.[scope] || {},
 });
 const ctx = () => context(seed, scoped(), ui);
 const el = (id) => document.getElementById(id);
@@ -63,7 +65,12 @@ function persist(v) {
 function setScope(v) {
   localStorage.setItem(prefix + "scope", JSON.stringify(v));
   scope = v;
-  ui = { scope, period: ui.period, kol: ui.kol };
+  ui = {
+    scope,
+    period: ui.period,
+    kol: ui.kol,
+    cutoff: read(sessionStorage, "cutoff." + scope, ""),
+  };
 }
 function draw(focusId = "") {
   const c = ctx();
@@ -158,6 +165,11 @@ document.addEventListener("change", async (ev) => {
       id === "postKeyword"
     ) {
       ui[id === "postKeyword" ? "keyword" : id] = target.value;
+      if (id === "cutoff")
+        sessionStorage.setItem(
+          prefix + "cutoff." + scope,
+          JSON.stringify(target.value),
+        );
       if (id === "group") {
         delete ui.to;
         delete ui.from;
@@ -233,9 +245,23 @@ document.addEventListener("click", async (ev) => {
     if (b.dataset.basket) {
       data = state();
       const s = new Set(scoped().basket);
-      if (s.has(b.dataset.basket)) s.delete(b.dataset.basket);
-      else s.add(b.dataset.basket);
-      persist({ ...data, baskets: { ...data.baskets, [scope]: [...s] } });
+      const key = b.dataset.basket,
+        saved = { ...scoped().savedPosts };
+      if (s.has(key)) {
+        s.delete(key);
+        delete saved[key];
+      } else {
+        const post = ctx().all.find((p) => p.key === key);
+        if (!post) throw Error("没有找到当前观测记录");
+        const { history: observations, ...capture } = post;
+        s.add(key);
+        saved[key] = capture;
+      }
+      persist({
+        ...data,
+        baskets: { ...data.baskets, [scope]: [...s] },
+        savedPostsByScope: { ...data.savedPostsByScope, [scope]: saved },
+      });
       draw();
       [...document.querySelectorAll("[data-basket]")]
         .find((el) => el.dataset.basket === b.dataset.basket)
@@ -245,9 +271,7 @@ document.addEventListener("click", async (ev) => {
     }
     const c = ctx();
     if (b.id === "exportBrief") {
-      const all = context(seed, scoped(), { ...ui, cutoff: "" }).all.filter(
-        (p) => scoped().basket.includes(p.key),
-      );
+      const all = c.picked;
       download(
         "选题简报.md",
         brief(all, c.cfg.brand, scoped().notes),
@@ -319,7 +343,7 @@ document.addEventListener("click", async (ev) => {
             ? c.snaps
                 .filter((s) => s.ads.length || s.ad_checks.length)
                 .slice(-2)
-            : c.posts
+            : (page === "posts" && c.picked.length ? c.picked : c.posts)
                 .filter((p) => !ui.keyword || p.keywords.includes(ui.keyword))
                 .slice(0, 30)
                 .map(({ text, at, source, url, views, keywords }) => ({
