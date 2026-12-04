@@ -273,7 +273,8 @@ function socialCoverage(c) {
       const id = r.identity;
       const target = !id ? "待确认" : r.platform === "Meta 广告" ? link(metaLibraryUrl(id), id) :
         link(r.platform === "Instagram" ? "https://www.instagram.com/" + encodeURIComponent(id) + "/" : "https://www.tiktok.com/@" + encodeURIComponent(id), "@" + id);
-      return [e(r.brand), e(r.platform), target, e(r.state === "ok" ? (r.method || "已采样") + " · " + r.samples + " 条" : r.reason), e(stamp(r.last_success, "Asia/Seoul"))];
+      const result = r.examined == null ? r.samples + " 条" : "检查 " + r.examined + " 条，命中 " + r.samples + " 条";
+      return [e(r.brand), e(r.platform), target, e(r.state === "ok" ? (r.method || "已采样") + " · " + result : r.reason), e(stamp(r.last_success, "Asia/Seoul"))];
     })) + '<p class="meta">数据服务 ScrapeCreators · 本轮结束 ' + e(stamp(c.seed.social.at, "Asia/Seoul")) + "</p>");
 }
 function topics(c) {

@@ -92,6 +92,7 @@ export function validateSnapshot(data) {
   if (data.provider) s.provider = str(data.provider, "数据提供方");
   if (data.method) s.method = str(data.method, "采样方式");
   if (data.tracked_brand) s.tracked_brand = str(data.tracked_brand, "提及品牌");
+  if (data.examined != null) s.examined = num(data.examined, "核查视频数");
   s.posts = data.posts.map((p) => {
     const r = {
       id: str(p.id, "帖子 ID"),

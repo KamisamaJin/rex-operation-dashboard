@@ -6,7 +6,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode, urlparse
+from urllib.parse import unquote, urlencode, urlparse
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from collect_public import keywords, write_snapshot
@@ -116,7 +116,7 @@ def tiktok_posts(items, brand, handle=None, uid=None, mention=None):
                 continue
             raise SourceError("平台未返回有效的视频记录")
         caption = item.get("desc") or ""
-        if mention and mention not in caption:
+        if mention and not any(term in caption.casefold() for term in (mention, "j.estina", "jestina")):
             continue
         matching += 1
         author = item.get("author") or {}
@@ -127,7 +127,7 @@ def tiktok_posts(items, brand, handle=None, uid=None, mention=None):
             raw_url = item.get("url")
             if raw_url:
                 u = urlparse(raw_url)
-                path = re.fullmatch(r"/@([\w.]+)/video/(\d+)/?", u.path)
+                path = re.fullmatch(r"/@([\w.]+)/video/(\d+)/?", unquote(u.path))
                 if u.hostname not in ("www.tiktok.com", "tiktok.com") or not path or video != path[2]:
                     continue
                 if owner and not matches(owner, path[1]):
@@ -158,8 +158,19 @@ def tiktok(brand, handle, uid=None):
 
 def mentions(brand):
     term = "제이에스티나"
-    result = api("/v1/tiktok/search/keyword", query=term, region="KR", date_posted="this-month", sort_by="date-posted")
-    return tiktok_posts(rows(result, "search_item_list"), brand, mention=term)
+    result = api("/v1/tiktok/search/keyword", query=term, region="KR", date_posted="this-month", sort_by="date-posted", trim="true")
+    hits = rows(result, "search_item_list")
+    videos = []
+    for hit in hits:
+        if not isinstance(hit, dict):
+            continue
+        item = hit.get("aweme_info") or hit.get("aweme") or hit
+        if isinstance(item, dict) and item.get("aweme_id") and isinstance(item.get("desc"), str):
+            videos.append(item)
+    if hits and not videos:
+        print("Search result shape:", sorted(hits[0])[:20] if isinstance(hits[0], dict) else type(hits[0]).__name__)
+        raise SourceError("检索结果结构变动，无法核查视频文案")
+    return tiktok_posts(videos, brand, mention=term), len(videos)
 
 
 def discover_tiktok(ig):
@@ -249,7 +260,8 @@ def run():
         for platform in PLATFORMS:
             prior = next((r for r in previous if (r["brand"], r["platform"]) == (brand, platform)), {})
             day = datetime.now(timezone(timedelta(hours=9))).date()
-            if prior.get("state") == "ok" and datetime.fromisoformat(prior["last_success"].replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=9))).date() == day:
+            checked_sample = "品牌提及" not in prior.get("method", "") or "examined" in prior
+            if checked_sample and prior.get("state") == "ok" and datetime.fromisoformat(prior["last_success"].replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=9))).date() == day:
                 checks.append(prior)
                 continue
             check = dict(brand=brand, platform=platform, attempted_at=now(),
@@ -277,7 +289,7 @@ def run():
                     if identity:
                         posts = tiktok(brand, identity, uid)
                     else:
-                        posts = mentions(brand)
+                        posts, check["examined"] = mentions(brand)
                         method = "韩国品牌提及 · 官方账号待核实"
                         source = "TikTok 品牌提及 · " + brand
                 else:
@@ -290,6 +302,7 @@ def run():
                                 provider="ScrapeCreators", method=method, posts=posts, ads=ads, ad_checks=counts, topics=[])
                 if platform == "TikTok" and not identity:
                     snapshot["tracked_brand"] = brand
+                    snapshot["examined"] = check["examined"]
                 write_snapshot(snapshot, ARCHIVE, {"Instagram": "ig", "TikTok": "tt", "Meta 广告": "fb"}[platform] + "-" + ig)
                 check.update(state="ok", identity=identity, last_success=stamp, samples=len(ads or posts), method=method)
             except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:
