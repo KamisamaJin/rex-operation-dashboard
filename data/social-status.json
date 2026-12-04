@@ -1,0 +1,113 @@
+{
+  "at": "2026-12-04T14:15:26.797Z",
+  "checks": [
+    {
+      "brand": "GENTLE MONSTER",
+      "platform": "Instagram",
+      "attempted_at": "2026-12-04T14:14:01.825Z",
+      "last_success": "2026-12-04T14:14:17.745Z",
+      "identity": "gentlemonster",
+      "state": "ok",
+      "samples": 12
+    },
+    {
+      "brand": "GENTLE MONSTER",
+      "platform": "TikTok",
+      "attempted_at": "2026-12-04T14:14:17.746Z",
+      "last_success": "2026-12-04T14:14:24.420Z",
+      "identity": "gentlemonster_official",
+      "state": "ok",
+      "samples": 10
+    },
+    {
+      "brand": "GENTLE MONSTER",
+      "platform": "Meta 广告",
+      "attempted_at": "2026-12-04T14:14:24.421Z",
+      "last_success": null,
+      "identity": null,
+      "state": "failed",
+      "reason": "服务 HTTP 500 · 服务未完成查询"
+    },
+    {
+      "brand": "J.ESTINA",
+      "platform": "Instagram",
+      "attempted_at": "2026-12-04T14:14:27.053Z",
+      "last_success": "2026-12-04T14:14:29.682Z",
+      "identity": "j.estina_official",
+      "state": "ok",
+      "samples": 12
+    },
+    {
+      "brand": "J.ESTINA",
+      "platform": "TikTok",
+      "attempted_at": "2026-12-04T14:14:29.683Z",
+      "last_success": null,
+      "identity": null,
+      "state": "unverified",
+      "reason": "尚未从品牌官方 Instagram 核实唯一 TikTok 账号"
+    },
+    {
+      "brand": "J.ESTINA",
+      "platform": "Meta 广告",
+      "attempted_at": "2026-12-04T14:14:48.281Z",
+      "last_success": null,
+      "identity": null,
+      "state": "failed",
+      "reason": "服务 HTTP 500 · 服务未完成查询"
+    },
+    {
+      "brand": "STAND OIL",
+      "platform": "Instagram",
+      "attempted_at": "2026-12-04T14:14:50.733Z",
+      "last_success": "2026-12-04T14:14:53.822Z",
+      "identity": "standoil",
+      "state": "ok",
+      "samples": 12
+    },
+    {
+      "brand": "STAND OIL",
+      "platform": "TikTok",
+      "attempted_at": "2026-12-04T14:14:53.823Z",
+      "last_success": "2026-12-04T14:14:58.969Z",
+      "identity": "standoil",
+      "state": "ok",
+      "samples": 10
+    },
+    {
+      "brand": "STAND OIL",
+      "platform": "Meta 广告",
+      "attempted_at": "2026-12-04T14:14:58.971Z",
+      "last_success": "2026-12-04T14:15:05.729Z",
+      "identity": "1640518122671871",
+      "state": "ok",
+      "samples": 30
+    },
+    {
+      "brand": "PICCASSO BRUSH",
+      "platform": "Instagram",
+      "attempted_at": "2026-12-04T14:15:05.730Z",
+      "last_success": "2026-12-04T14:15:08.360Z",
+      "identity": "piccasso_official",
+      "state": "ok",
+      "samples": 12
+    },
+    {
+      "brand": "PICCASSO BRUSH",
+      "platform": "TikTok",
+      "attempted_at": "2026-12-04T14:15:08.361Z",
+      "last_success": "2026-12-04T14:15:26.223Z",
+      "identity": "piccasso_official",
+      "state": "ok",
+      "samples": 10
+    },
+    {
+      "brand": "PICCASSO BRUSH",
+      "platform": "Meta 广告",
+      "attempted_at": "2026-12-04T14:15:26.224Z",
+      "last_success": null,
+      "identity": null,
+      "state": "unverified",
+      "reason": "尚未核实关联品牌 Instagram 的唯一广告主主页"
+    }
+  ]
+}
