@@ -109,25 +109,44 @@ def instagram(brand, handle):
 
 def tiktok_posts(items, brand, handle=None, uid=None, mention=None):
     posts = {}
+    matching = 0
     for item in items:
-        author = item.get("author") or {}
-        owner = str(author.get("unique_id") or "")
-        if not re.fullmatch(r"[a-zA-Z0-9._]+", owner) or (handle and not matches(owner, handle)) or (uid and str(author.get("uid")) != uid):
-            raise SourceError("返回的 TikTok 作者与观测配置不符")
-        video = str(item.get("aweme_id") or "")
-        if not video.isdigit():
-            raise SourceError("缺少有效 TikTok 视频编号")
+        if not isinstance(item, dict):
+            if mention:
+                continue
+            raise SourceError("平台未返回有效的视频记录")
         caption = item.get("desc") or ""
-        stats = item.get("statistics") or {}
         if mention and mention not in caption:
             continue
+        matching += 1
+        author = item.get("author") or {}
+        owner = str(author.get("unique_id") or "")
+        video = str(item.get("aweme_id") or "")
+        if mention:
+            # The keyword endpoint may include creator cards and removed videos.
+            raw_url = item.get("url")
+            if raw_url:
+                u = urlparse(raw_url)
+                path = re.fullmatch(r"/@([\w.]+)/video/(\d+)/?", u.path)
+                if u.hostname not in ("www.tiktok.com", "tiktok.com") or not path or video != path[2]:
+                    continue
+                if owner and not matches(owner, path[1]):
+                    continue
+                owner = path[1]
+            if not re.fullmatch(r"[\w.]+", owner) or not video.isdigit() or not item.get("create_time"):
+                continue
+        elif not matches(owner, handle) or (uid and str(author.get("uid")) != uid):
+            raise SourceError("返回的 TikTok 作者与观测配置不符")
+        if not video.isdigit():
+            raise SourceError("缺少有效 TikTok 视频编号")
+        stats = item.get("statistics") or {}
         posts[video] = dict(id="tt:" + video, platform="TikTok", account=("@" + owner if mention else brand),
                             url=f"https://www.tiktok.com/@{owner}/video/{video}", text=caption,
                             published_at=unixtime(item.get("create_time")), keywords=keywords(caption), kind="视频",
                             views=integer(stats, "play_count"), likes=integer(stats, "digg_count"),
                             comments=integer(stats, "comment_count"), shares=integer(stats, "share_count"),
                             saves=integer(stats, "collect_count"))
-    if not posts:
+    if not posts and (not mention or matching):
         raise SourceError("本次未返回可核验的公开视频")
     return list(posts.values())
 

@@ -174,7 +174,7 @@ test("published daily checks agree with the referenced Korean-market snapshots",
       assert.equal(new URL(snapshot.ad_checks[0].url).searchParams.get("country"), "KR");
       assert.equal(snapshot.ad_checks[0].count, null);
     } else {
-      assert.ok(items.length > 0 && items.every((r) => r.platform === check.platform && r.published_at));
+      assert.ok((mentioned || items.length > 0) && items.every((r) => r.platform === check.platform && r.published_at));
     }
   }
 });

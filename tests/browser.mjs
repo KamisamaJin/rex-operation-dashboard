@@ -62,6 +62,22 @@ try {
     assert.equal(await p.locator('[aria-current="page"]').count(), 1);
     await shot("desktop-" + page);
   }
+  const daily = p.locator("section").filter({ has: p.getByRole("heading", { name: "韩国市场每日采集" }) });
+  if (await daily.count()) {
+    assert.equal(await daily.locator("tbody tr").count(), 12);
+    for (const brand of ["GENTLE MONSTER", "J.ESTINA", "STAND OIL", "PICCASSO BRUSH"])
+      assert.equal(await daily.locator("tbody tr").filter({ hasText: brand }).count(), 3);
+    await go("posts");
+    for (const platform of ["Instagram", "TikTok"]) {
+      if (await p.locator(`#platform option[value="${platform}"]`).count()) {
+        await p.locator("#platform").selectOption(platform);
+        await has(".posthead", platform);
+        const source = await p.locator(".post h3 a").first().getAttribute("href");
+        assert.equal(new URL(source).hostname, platform === "TikTok" ? "www.tiktok.com" : "www.instagram.com");
+      }
+    }
+    ok("12 brand/source checks and live social post filters");
+  }
   await go("ads");
   await p.locator("#to").selectOption({ index: 0 });
   await has("table", "平台显示");
