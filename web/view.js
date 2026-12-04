@@ -307,7 +307,7 @@ function identityReview(c) {
   if (!brand?.identity_review || r?.identity) return "";
   const review = brand.identity_review;
   const automatic = r?.identity_note || (Number.isInteger(r?.directory_candidates)
-    ? "韩文账号检索核对了 " + r.directory_candidates + " 个候选，尚未确认韩国官号。复核时间 " + stamp(r.identity_checked_at, "Asia/Seoul") + "。"
+    ? "TikTok 韩文账号检索返回 " + r.directory_candidates + " 个候选" + (r.profiles_reviewed ? "，另核对 " + r.profiles_reviewed + " 个相关主页" : "") + "。尚未确认韩国官号。复核时间 " + stamp(r.identity_checked_at, "Asia/Seoul") + "。"
     : "");
   return '<div class="notice"><b>J.ESTINA 韩国 TikTok 官号尚未核实</b><p>' +
     e(review.date) + ' 人工复核：韩国官网列出 Instagram、Facebook 和 YouTube，两个近名 TikTok 账号均未获得品牌背书。另有可确认的越南市场推广。每日展示品牌提及及实际作者，每周复核官网和官方 Instagram。</p>' +

@@ -201,26 +201,40 @@ def discover_tiktok(ig, website):
             handles.add(m[1].casefold())
     directory = api("/v1/tiktok/search/users", query="제이에스티나", trim="true")
     hits = rows(directory, "users")
-    candidates = set()
+    candidates = {}
     for hit in hits:
         if not isinstance(hit, dict):
             continue
         user = hit.get("user_info") or hit.get("user") or hit
-        handle = user.get("unique_id") or user.get("uniqueId")
+        handle = str(user.get("unique_id") or user.get("uniqueId") or "").casefold()
         if handle:
-            candidates.add(str(handle).casefold())
+            candidates[handle] = str(user.get("nickname") or "")
     if hits and not candidates:
         raise SourceError("账号搜索结构变化，候选账号无法核实")
-    print(f"J.ESTINA Korea identity check: {len(candidates)} directory candidates, {len(handles)} declared profiles")
-    if len(handles) != 1:
-        return None, None, len(candidates)
-    handle = handles.pop()
-    profile = api("/v1/tiktok/profile", handle=handle).get("user") or {}
-    number = str(profile.get("id") or "")
-    if (not matches(profile.get("uniqueId"), handle) or not number.isdigit()
-            or re.search(r"(vietnam|thailand|indonesia|japan|[._](vn|tw|jp|th|id)$)", handle, flags=re.I)):
-        return None, None, len(candidates)
-    return handle, number, len(candidates)
+    plausible = [h for h, name in candidates.items()
+                 if re.search(r"j[._ -]?estina|제이에스티나", h + " " + name, re.I)]
+    plausible.sort(key=lambda h: (not bool(re.search(r"official|korea|공식|제이에스티나", h + candidates[h], re.I)),
+                                   candidates[h].casefold() not in ("j.estina", "제이에스티나")))
+    targets = sorted(handles) if handles else plausible[:3]
+    eligible = {}
+    for handle in targets:
+        profile = api("/v1/tiktok/profile", handle=handle).get("user") or {}
+        number = str(profile.get("id") or "")
+        if not matches(profile.get("uniqueId"), handle) or not number.isdigit():
+            continue
+        bio = str(profile.get("signature") or "") + " " + str(profile.get("nickname") or "")
+        if re.search(r"vietnam|việt nam|thailand|indonesia|japan|베트남|일본|[._](vn|tw|jp|th|id)$", bio + " " + handle, re.I):
+            continue
+        site = urlparse((profile.get("bioLink") or {}).get("link") or "")
+        kr_domain = any(site.hostname == d or (site.hostname or "").endswith("." + d) for d in ("jestina.co.kr", "jestina.com"))
+        korea_profile = profile.get("verified") is True and kr_domain and "제이에스티나" in bio
+        if handle in handles or korea_profile:
+            eligible[handle] = number
+    print(f"J.ESTINA Korea: directory={len(candidates)}, profiles reviewed={len(targets)}, verified={len(eligible)}", flush=True)
+    if len(eligible) == 1:
+        handle, uid = next(iter(eligible.items()))
+        return handle, uid, len(candidates), len(targets)
+    return None, None, len(candidates), len(targets)
 
 
 def find_advertiser(brand, ig):
@@ -293,13 +307,13 @@ def run():
             day = datetime.now(timezone(timedelta(hours=9))).date()
             checked_sample = "品牌提及" not in prior.get("method", "") or "examined" in prior
             same_day = prior.get("state") == "ok" and datetime.fromisoformat(prior["last_success"].replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=9))).date() == day
-            extended_review = platform == "TikTok" and entry.get("track_mentions") and "directory_candidates" not in prior
+            extended_review = platform == "TikTok" and entry.get("track_mentions") and "profiles_reviewed" not in prior
             if checked_sample and same_day and not extended_review:
                 checks.append(prior)
                 continue
             check = dict(brand=brand, platform=platform, attempted_at=now(),
                          last_success=prior.get("last_success"), identity=prior.get("identity"), identity_checked_at=prior.get("identity_checked_at"))
-            for key in ("directory_candidates", "identity_uid"):
+            for key in ("directory_candidates", "profiles_reviewed", "identity_uid"):
                 if key in prior:
                     check[key] = prior[key]
             try:
@@ -317,7 +331,7 @@ def run():
                         due = extended_review or not checked or datetime.now(timezone.utc) - datetime.fromisoformat(checked.replace("Z", "+00:00")) >= timedelta(days=7)
                         if due:
                             try:
-                                identity, found_uid, check["directory_candidates"] = discover_tiktok(ig, entry["website"])
+                                identity, found_uid, check["directory_candidates"], check["profiles_reviewed"] = discover_tiktok(ig, entry["website"])
                                 if identity:
                                     check["identity_uid"] = found_uid
                                 check["identity_checked_at"] = now()
