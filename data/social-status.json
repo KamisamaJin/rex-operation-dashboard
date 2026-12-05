@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-04T15:01:28.351Z",
+  "at": "2026-12-05T04:25:31.027Z",
   "mode": "free_first",
   "checks": [
     {
@@ -29,13 +29,14 @@
     {
       "brand": "GENTLE MONSTER",
       "platform": "Meta 广告",
-      "attempted_at": "2026-12-04T14:18:42.129Z",
-      "last_success": "2026-12-04T14:18:43.950Z",
+      "attempted_at": "2026-12-05T04:24:50.595Z",
+      "last_success": "2026-12-05T04:25:00.136Z",
       "identity": "290015664371811",
       "identity_checked_at": null,
       "state": "ok",
-      "samples": 11,
-      "method": "广告主主页首批素材"
+      "samples": 7,
+      "method": "广告主主页首批素材",
+      "provider": "ScrapeCreators"
     },
     {
       "brand": "J.ESTINA",
@@ -52,27 +53,29 @@
     {
       "brand": "J.ESTINA",
       "platform": "TikTok",
-      "attempted_at": "2026-12-04T14:37:47.145Z",
-      "last_success": "2026-12-04T14:22:36.286Z",
+      "attempted_at": "2026-12-05T04:25:00.138Z",
+      "last_success": "2026-12-05T04:25:02.926Z",
       "identity": null,
       "identity_checked_at": "2026-12-04T14:38:02.019Z",
-      "examined": 8,
+      "directory_candidates": 30,
+      "profiles_reviewed": 3,
+      "examined": 6,
       "state": "ok",
       "samples": 4,
       "method": "韩国品牌提及 · 官方账号待核实",
-      "directory_candidates": 30,
-      "profiles_reviewed": 3
+      "provider": "ScrapeCreators"
     },
     {
       "brand": "J.ESTINA",
       "platform": "Meta 广告",
-      "attempted_at": "2026-12-04T14:19:12.693Z",
-      "last_success": "2026-12-04T14:19:16.133Z",
+      "attempted_at": "2026-12-05T04:25:02.927Z",
+      "last_success": "2026-12-05T04:25:10.000Z",
       "identity": "454648791264759",
       "identity_checked_at": null,
       "state": "ok",
-      "samples": 24,
-      "method": "广告主主页首批素材"
+      "samples": 26,
+      "method": "广告主主页首批素材",
+      "provider": "ScrapeCreators"
     },
     {
       "brand": "STAND OIL",
@@ -101,11 +104,14 @@
     {
       "brand": "STAND OIL",
       "platform": "Meta 广告",
-      "attempted_at": "2026-12-04T14:14:58.971Z",
-      "last_success": "2026-12-04T14:15:05.729Z",
+      "attempted_at": "2026-12-05T04:25:10.001Z",
+      "last_success": "2026-12-05T04:25:12.542Z",
       "identity": "1640518122671871",
+      "identity_checked_at": null,
       "state": "ok",
-      "samples": 30
+      "samples": 30,
+      "method": "广告主主页首批素材",
+      "provider": "ScrapeCreators"
     },
     {
       "brand": "PICCASSO BRUSH",
@@ -134,13 +140,14 @@
     {
       "brand": "PICCASSO BRUSH",
       "platform": "Meta 广告",
-      "attempted_at": "2026-12-04T14:19:16.134Z",
-      "last_success": "2026-12-04T14:19:23.495Z",
+      "attempted_at": "2026-12-05T04:25:12.543Z",
+      "last_success": "2026-12-05T04:25:15.654Z",
       "identity": "937771446243835",
       "identity_checked_at": null,
       "state": "ok",
       "samples": 13,
-      "method": "广告主主页首批素材"
+      "method": "广告主主页首批素材",
+      "provider": "ScrapeCreators"
     },
     {
       "brand": "OSOI",
@@ -169,13 +176,14 @@
     {
       "brand": "OSOI",
       "platform": "Meta 广告",
-      "attempted_at": "2026-12-04T14:32:58.971Z",
-      "last_success": "2026-12-04T14:33:03.087Z",
+      "attempted_at": "2026-12-05T04:25:15.655Z",
+      "last_success": "2026-12-05T04:25:16.822Z",
       "identity": "1207169826111220",
       "identity_checked_at": null,
       "state": "ok",
       "samples": 0,
-      "method": "广告主主页首批素材"
+      "method": "广告主主页首批素材",
+      "provider": "ScrapeCreators"
     },
     {
       "brand": "BLUE ELEPHANT",
@@ -204,13 +212,14 @@
     {
       "brand": "BLUE ELEPHANT",
       "platform": "Meta 广告",
-      "attempted_at": "2026-12-04T14:33:14.743Z",
-      "last_success": "2026-12-04T14:33:18.759Z",
+      "attempted_at": "2026-12-05T04:25:16.823Z",
+      "last_success": "2026-12-05T04:25:21.105Z",
       "identity": "1285734381280956",
       "identity_checked_at": null,
       "state": "ok",
       "samples": 30,
-      "method": "广告主主页首批素材"
+      "method": "广告主主页首批素材",
+      "provider": "ScrapeCreators"
     },
     {
       "brand": "VODANA",
@@ -240,13 +249,14 @@
     {
       "brand": "VODANA",
       "platform": "Meta 广告",
-      "attempted_at": "2026-12-04T14:33:29.022Z",
-      "last_success": "2026-12-04T14:33:38.331Z",
+      "attempted_at": "2026-12-05T04:25:21.107Z",
+      "last_success": "2026-12-05T04:25:28.239Z",
       "identity": "268638753244589",
       "identity_checked_at": null,
       "state": "ok",
       "samples": 30,
-      "method": "广告主主页首批素材"
+      "method": "广告主主页首批素材",
+      "provider": "ScrapeCreators"
     },
     {
       "brand": "STONEHENgE",
@@ -263,13 +273,14 @@
     {
       "brand": "STONEHENgE",
       "platform": "Meta 广告",
-      "attempted_at": "2026-12-04T14:33:40.845Z",
-      "last_success": "2026-12-04T14:33:47.356Z",
+      "attempted_at": "2026-12-05T04:25:28.240Z",
+      "last_success": "2026-12-05T04:25:31.016Z",
       "identity": "104841332169090",
       "identity_checked_at": null,
       "state": "ok",
       "samples": 30,
-      "method": "广告主主页首批素材"
+      "method": "广告主主页首批素材",
+      "provider": "ScrapeCreators"
     }
   ]
 }

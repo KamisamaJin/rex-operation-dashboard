@@ -1,7 +1,7 @@
 {
   "source": "BrunchStory",
   "url": "https://brunch.co.kr/keyword/%EC%A3%BC%EC%96%BC%EB%A6%AC",
-  "period": "2026-11-26 至 2026-12-04",
+  "period": "2026-11-26 至 2026-12-05",
   "topics": [
     "가방",
     "주얼리",
@@ -11,27 +11,65 @@
   "attempted": 12,
   "articles": [
     {
-      "url": "https://brunch.co.kr/@201957443f2543a/90",
-      "title": "가방은 버렸어",
-      "published_at": "2026-12-04T22:00:02+09:00",
+      "url": "https://brunch.co.kr/@senalee/52",
+      "title": "내 아이패드의 직업",
+      "published_at": "2026-12-05T12:00:10.533000+09:00",
       "topics": [
         "가방"
       ],
       "tags": [
         "가방",
-        "신발장"
+        "아이패드"
       ]
     },
     {
-      "url": "https://brunch.co.kr/@lifelog1/21",
-      "title": "4. 너의 가방 속에는 뭐가 들어있니?",
-      "published_at": "2026-12-04T12:47:39+09:00",
+      "url": "https://brunch.co.kr/@4b43b5a26805487/54",
+      "title": "가방의 방정식",
+      "published_at": "2026-12-05T10:16:47+09:00",
       "topics": [
         "가방"
       ],
       "tags": [
         "가방",
-        "지갑"
+        "방정식"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@pamirae/20",
+      "title": "결혼 전에 한 번쯤",
+      "published_at": "2026-12-05T09:00:07+09:00",
+      "topics": [
+        "가방"
+      ],
+      "tags": [
+        "가방",
+        "엄마",
+        "토요일"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@8da7cdd3fa1b489/32",
+      "title": "고화질",
+      "published_at": "2026-12-05T05:42:55+09:00",
+      "topics": [
+        "안경"
+      ],
+      "tags": [
+        "고화질",
+        "안경"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@aljjalife/130",
+      "title": "흐릿하게 보기로 했다",
+      "published_at": "2026-12-05T00:24:42+09:00",
+      "topics": [
+        "안경"
+      ],
+      "tags": [
+        "시력",
+        "안경",
+        "풍경"
       ]
     },
     {
@@ -56,31 +94,6 @@
       "tags": [
         "갈비",
         "감기",
-        "안경"
-      ]
-    },
-    {
-      "url": "https://brunch.co.kr/@201957443f2543a/89",
-      "title": "오늘은 못 고친다고 적어 드렸다",
-      "published_at": "2026-12-03T22:00:01+09:00",
-      "topics": [
-        "가방"
-      ],
-      "tags": [
-        "가방",
-        "가죽"
-      ]
-    },
-    {
-      "url": "https://brunch.co.kr/@ewwe99/309",
-      "title": "AI 안경이 묻는다, 정답이 곧 배움인가?",
-      "published_at": "2026-12-03T21:48:33+09:00",
-      "topics": [
-        "안경"
-      ],
-      "tags": [
-        "AI",
-        "배움",
         "안경"
       ]
     },
@@ -113,7 +126,7 @@
     {
       "url": "https://brunch.co.kr/@karouseling/3",
       "title": "우리는 쉰 살까지 실패해도 된다",
-      "published_at": "2026-11-29T11:00:04+09:00",
+      "published_at": "2026-11-29T11:00:04.030000+09:00",
       "topics": [
         "주얼리"
       ],
@@ -151,14 +164,39 @@
   ],
   "entries": [
     {
-      "term": "신발장",
+      "term": "아이패드",
       "count": 1,
-      "url": "https://brunch.co.kr/@201957443f2543a/90"
+      "url": "https://brunch.co.kr/@senalee/52"
     },
     {
-      "term": "지갑",
+      "term": "방정식",
       "count": 1,
-      "url": "https://brunch.co.kr/@lifelog1/21"
+      "url": "https://brunch.co.kr/@4b43b5a26805487/54"
+    },
+    {
+      "term": "엄마",
+      "count": 1,
+      "url": "https://brunch.co.kr/@pamirae/20"
+    },
+    {
+      "term": "토요일",
+      "count": 1,
+      "url": "https://brunch.co.kr/@pamirae/20"
+    },
+    {
+      "term": "고화질",
+      "count": 1,
+      "url": "https://brunch.co.kr/@8da7cdd3fa1b489/32"
+    },
+    {
+      "term": "시력",
+      "count": 1,
+      "url": "https://brunch.co.kr/@aljjalife/130"
+    },
+    {
+      "term": "풍경",
+      "count": 1,
+      "url": "https://brunch.co.kr/@aljjalife/130"
     },
     {
       "term": "명품",
@@ -174,21 +212,6 @@
       "term": "감기",
       "count": 1,
       "url": "https://brunch.co.kr/@donko/2944"
-    },
-    {
-      "term": "가죽",
-      "count": 1,
-      "url": "https://brunch.co.kr/@201957443f2543a/89"
-    },
-    {
-      "term": "AI",
-      "count": 1,
-      "url": "https://brunch.co.kr/@ewwe99/309"
-    },
-    {
-      "term": "배움",
-      "count": 1,
-      "url": "https://brunch.co.kr/@ewwe99/309"
     },
     {
       "term": "덴마크",
@@ -236,5 +259,5 @@
       "url": "https://brunch.co.kr/@7c2c7bf206e14a0/529"
     }
   ],
-  "observed_at": "2026-12-04T15:01:50+00:00"
+  "observed_at": "2026-12-05T04:25:53+00:00"
 }
