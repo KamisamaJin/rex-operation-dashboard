@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "Meta 广告库 · 937771446243835",
+  "observed_at": "2026-12-06T03:58:36.088Z",
+  "provider": "ScrapeCreators",
+  "method": "广告主主页首批素材",
+  "posts": [],
+  "ads": [
+    {
+      "id": "2058618221500089",
+      "page_id": "937771446243835",
+      "account": "PICCASSO BRUSH",
+      "text": "메이크업이 유독 잘되는 날의 비밀!\n피카소가 추천하는 12월 필수템\n지금 네이버에서 만나보세요💙",
+      "url": "https://www.facebook.com/ads/library/?id=2058618221500089",
+      "status": "active",
+      "start": "2026-11-30",
+      "kind": "DPA"
+    },
+    {
+      "id": "1843961253581943",
+      "page_id": "937771446243835",
+      "account": "PICCASSO BRUSH",
+      "text": "네이버가 선택한 피카소 베스트 아이템💚\n지금 최대 35% 할인중💸\n네이버에서 만나보세요!",
+      "url": "https://www.facebook.com/ads/library/?id=1843961253581943",
+      "status": "active",
+      "start": "2026-12-03",
+      "kind": "DPA"
+    },
+    {
+      "id": "1097056733381475",
+      "page_id": "937771446243835",
+      "account": "PICCASSO BRUSH",
+      "text": "#EVENT\n2027년, 피카소에서 만나고 싶은 신제품은?\n\n올 한 해 많은 사랑을 받은 피카소의 베스트셀러.\n그 뒤를 이을 제품은 어떤 모습일까요?\n\n2027년 피카소의 새로운 시작을 함께할\n여러분의 특별한 아이디어를 기다립니다. ✨\n\n📌 이벤트 참여 방법\n1️⃣ @piccasso_official 팔로우 & 게시물 좋아요\n2️⃣ 프로필 내 네이버폼 링크를 통해 설문 작성\n3️⃣ 해당 게시물에 '참여완료' 댓글을 남기면 참여 완료!\n\n🗓 이벤트 기간 : 12/4(금) ~ 12/18(금)\n📢 당첨자 발표 : 12/28(월), 개별 DM 안내\n🎁 경품 : 피카소X로파서울 에디션 풀키트 (5명)",
+      "url": "https://www.facebook.com/ads/library/?id=1097056733381475",
+      "status": "active",
+      "start": "2026-12-03",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "2206890627378965",
+      "page_id": "937771446243835",
+      "account": "PICCASSO BRUSH",
+      "text": "12월, 메이크업의 완성도를 높여줄 아이템🖤\n피카소브러쉬가 제안하는 이달의 추천템💝\n지금 만나보세요!👏",
+      "url": "https://www.facebook.com/ads/library/?id=2206890627378965",
+      "status": "active",
+      "start": "2026-12-05",
+      "kind": "DPA"
+    }
+  ],
+  "ad_checks": [
+    {
+      "account": "PICCASSO BRUSH",
+      "page_id": "937771446243835",
+      "count": null,
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KR&view_all_page_id=937771446243835"
+    }
+  ],
+  "topics": []
+}

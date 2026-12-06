@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "Meta 广告库 · 454648791264759",
+  "observed_at": "2026-12-06T03:58:27.200Z",
+  "provider": "ScrapeCreators",
+  "method": "广告主主页首批素材",
+  "posts": [],
+  "ads": [],
+  "ad_checks": [
+    {
+      "account": "J.ESTINA",
+      "page_id": "454648791264759",
+      "count": null,
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KR&view_all_page_id=454648791264759"
+    }
+  ],
+  "topics": []
+}
