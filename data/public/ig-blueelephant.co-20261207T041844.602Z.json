@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "Instagram · BLUE ELEPHANT",
+  "observed_at": "2026-12-07T04:18:44.602Z",
+  "provider": "Instagram 公开主页",
+  "method": "免费主页展示的原帖",
+  "posts": [
+    {
+      "id": "ig:DgKK_QRxWnS",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/DgKK_QRxWnS/",
+      "text": "⠀\n\nFive colors in one frame.\nAnytime, Anywhere.\n\nBlue Elephant ACTIVE.",
+      "keywords": [],
+      "kind": "视频",
+      "published_at": "2026-11-25T09:08:33Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:DgHl17DRbSB",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/DgHl17DRbSB/",
+      "text": "⠀\n\nHere’s a closer look.",
+      "keywords": [],
+      "kind": "视频",
+      "published_at": "2026-11-24T09:06:25Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:DgFAYHuxzrk",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/DgFAYHuxzrk/",
+      "text": "⠀\n\nIntroducing today’s special line, \nBlue Elephant ACTIVE.",
+      "keywords": [],
+      "kind": "视频",
+      "published_at": "2026-11-23T09:01:35Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:Df1j_wNIJk3",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/Df1j_wNIJk3/",
+      "text": "I was just… oh, watermelon.\n\nMARNEL black\n\nI was just… oh, watermelon.\n\nTALI grey crystal\n\nI was just… oh, watermelon.\n\nTALI khaki\n\nI was just… oh, watermelon.\n\nDOBA silver\nTALI leopard\n\nI was just… oh, watermelon.\n\nTALI khaki",
+      "keywords": [],
+      "kind": "图文",
+      "published_at": "2026-11-17T09:02:12Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:Dfy_ckSoCU9",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/Dfy_ckSoCU9/",
+      "text": "Outfit pending.\n\nGAMER brown ivory\n\nOutfit pending.\n\nSAWA brown\n\nOutfit pending.\n\nSAWA brown\n\nOutfit pending.\n\nDOBA black\n\nOutfit pending.\n\nDOBA black",
+      "keywords": [
+        "穿搭"
+      ],
+      "kind": "图文",
+      "published_at": "2026-11-16T09:04:21Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:Dfwa-PEN116",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/Dfwa-PEN116/",
+      "text": "Want some milk?\n\nONYX black\nESSA leopard",
+      "keywords": [],
+      "kind": "图文",
+      "published_at": "2026-11-15T09:08:03Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    }
+  ],
+  "ads": [],
+  "ad_checks": [],
+  "topics": []
+}
