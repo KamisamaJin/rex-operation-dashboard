@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "TikTok · BLUE ELEPHANT",
+  "observed_at": "2026-12-08T08:15:08.863Z",
+  "provider": "TikTok 公开主页",
+  "method": "免费主页展示的视频",
+  "posts": [
+    {
+      "id": "tt:7712053320524827924",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7712053320524827924",
+      "text": "Five colors in one frame. Anytime, Anywhere. Blue Elephant ACTIVE.",
+      "keywords": [],
+      "kind": "视频",
+      "views": 506,
+      "published_at": "2026-11-25T10:25:43Z"
+    },
+    {
+      "id": "tt:7711682701748718868",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7711682701748718868",
+      "text": "Here’s a closer look.",
+      "keywords": [],
+      "kind": "视频",
+      "views": 1235,
+      "published_at": "2026-11-24T10:27:31Z"
+    },
+    {
+      "id": "tt:7711290872389766421",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7711290872389766421",
+      "text": "Introducing today’s special line,  Blue Elephant ACTIVE.",
+      "keywords": [],
+      "kind": "视频",
+      "views": 400,
+      "published_at": "2026-11-23T09:07:08Z"
+    },
+    {
+      "id": "tt:7709086593092554005",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7709086593092554005",
+      "text": "",
+      "keywords": [],
+      "kind": "视频",
+      "views": 1105,
+      "published_at": "2026-11-17T10:33:23Z"
+    },
+    {
+      "id": "tt:7708722433913605397",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7708722433913605397",
+      "text": "",
+      "keywords": [],
+      "kind": "视频",
+      "views": 677,
+      "published_at": "2026-11-16T11:00:10Z"
+    },
+    {
+      "id": "tt:7708401481719860501",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7708401481719860501",
+      "text": "",
+      "keywords": [],
+      "kind": "视频",
+      "views": 933,
+      "published_at": "2026-11-15T14:14:43Z"
+    },
+    {
+      "id": "tt:7707983230649224468",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7707983230649224468",
+      "text": "",
+      "keywords": [],
+      "kind": "视频",
+      "views": 1020,
+      "published_at": "2026-11-14T11:11:42Z"
+    },
+    {
+      "id": "tt:7707982644125977876",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7707982644125977876",
+      "text": "",
+      "keywords": [],
+      "kind": "视频",
+      "views": 1057,
+      "published_at": "2026-11-14T11:09:29Z"
+    },
+    {
+      "id": "tt:7707599405150457089",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7707599405150457089",
+      "text": "",
+      "keywords": [],
+      "kind": "视频",
+      "views": 933,
+      "published_at": "2026-11-13T10:22:16Z"
+    },
+    {
+      "id": "tt:7688325288320601365",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7688325288320601365",
+      "text": "Chasing nothing Winning everything in MINCO",
+      "keywords": [],
+      "kind": "视频",
+      "views": 1194,
+      "published_at": "2026-09-22T11:48:52Z"
+    }
+  ],
+  "ads": [],
+  "ad_checks": [],
+  "topics": []
+}
