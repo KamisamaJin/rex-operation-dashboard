@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "Meta 广告库 · 1285734381280956",
+  "observed_at": "2026-12-09T07:43:34.282Z",
+  "provider": "ScrapeCreators",
+  "method": "广告主主页首批素材",
+  "posts": [],
+  "ads": [
+    {
+      "id": "1496407009113520",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=1496407009113520",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "1187716000483984",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=1187716000483984",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "1972401474142009",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "컨템포러리 패션 아이웨어. \n블루엘리펀트 신상품을 무신사에서 만나보세요.",
+      "url": "https://www.facebook.com/ads/library/?id=1972401474142009",
+      "status": "active",
+      "start": "2026-12-03",
+      "kind": "DPA"
+    },
+    {
+      "id": "2201606100566844",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=2201606100566844",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "1787166265731764",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "Introducing today’s special line, Blue Elephant ACTIVE.",
+      "url": "https://www.facebook.com/ads/library/?id=1787166265731764",
+      "status": "active",
+      "start": "2026-11-25",
+      "kind": "VIDEO"
+    },
+    {
+      "id": "2176336816638204",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "새로운 시즌, 새로운 프레임. DOBA black을 지금 공식 스토어에서 확인해보세요.",
+      "url": "https://www.facebook.com/ads/library/?id=2176336816638204",
+      "status": "active",
+      "start": "2026-11-22",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "1454893500161149",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "새로운 시즌, 새로운 프레임. DOBA black을 지금 공식 스토어에서 확인해보세요.",
+      "url": "https://www.facebook.com/ads/library/?id=1454893500161149",
+      "status": "active",
+      "start": "2026-11-22",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "1103754262658555",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "Black isn't just a color. It's ESSA.\n\nSay goodbye to the morning.\n\nESSA black",
+      "url": "https://www.facebook.com/ads/library/?id=1103754262658555",
+      "status": "active",
+      "start": "2026-11-25",
+      "kind": "VIDEO"
+    },
+    {
+      "id": "1099068363115311",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "새로운 시즌, 새로운 프레임. ZAMA black을 지금 공식 스토어에서 확인해보세요.",
+      "url": "https://www.facebook.com/ads/library/?id=1099068363115311",
+      "status": "active",
+      "start": "2026-11-22",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "1159582833176880",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=1159582833176880",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "2437132603757499",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "That’s enough morning.\n\nESSA black\nCHANTEY-S gold\nDOBA silver",
+      "url": "https://www.facebook.com/ads/library/?id=2437132603757499",
+      "status": "active",
+      "start": "2026-12-02",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "1148424541436299",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "Introducing today’s special line, Blue Elephant ACTIVE.",
+      "url": "https://www.facebook.com/ads/library/?id=1148424541436299",
+      "status": "active",
+      "start": "2026-11-25",
+      "kind": "VIDEO"
+    },
+    {
+      "id": "2193452984540211",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "새로운 시즌, 새로운 프레임. GAMER brown ivory를 지금 공식 스토어에서 확인해보세요.",
+      "url": "https://www.facebook.com/ads/library/?id=2193452984540211",
+      "status": "active",
+      "start": "2026-11-22",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "2925173471188607",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=2925173471188607",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "2310337083155233",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=2310337083155233",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "1696216202515865",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=1696216202515865",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "1453044166290056",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=1453044166290056",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "2696134870816118",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "새로운 시즌, 새로운 프레임. ONYX black, ESSA leopard을 지금 공식 스토어에서 확인해보세요.",
+      "url": "https://www.facebook.com/ads/library/?id=2696134870816118",
+      "status": "active",
+      "start": "2026-11-26",
+      "kind": "DCO"
+    },
+    {
+      "id": "1585698383325040",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=1585698383325040",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "2538717039957697",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=2538717039957697",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "1451271983156570",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=1451271983156570",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "1141208628273477",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "새로운 시즌, 새로운 프레임. SAWA brown을 지금 공식 스토어에서 확인해보세요.",
+      "url": "https://www.facebook.com/ads/library/?id=1141208628273477",
+      "status": "active",
+      "start": "2026-11-22",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "1849087586292941",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "새로운 시즌, 새로운 프레임. MIKO wine red 지금 공식 스토어에서 확인해보세요.",
+      "url": "https://www.facebook.com/ads/library/?id=1849087586292941",
+      "status": "active",
+      "start": "2026-11-22",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "1691674449151542",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "새로운 시즌, 새로운 프레임. MIKO wine red 지금 공식 스토어에서 확인해보세요.",
+      "url": "https://www.facebook.com/ads/library/?id=1691674449151542",
+      "status": "active",
+      "start": "2026-11-22",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "1106506258870938",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=1106506258870938",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "1389501916409394",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "새로운 시즌, 새로운 프레임. DOBA Silver을 지금 공식 스토어에서 확인해보세요.",
+      "url": "https://www.facebook.com/ads/library/?id=1389501916409394",
+      "status": "active",
+      "start": "2026-11-22",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "1509652491029466",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "Black isn't just a color. It's ESSA.\n\nSay goodbye to the morning.\n\nESSA black",
+      "url": "https://www.facebook.com/ads/library/?id=1509652491029466",
+      "status": "active",
+      "start": "2026-12-02",
+      "kind": "DCO"
+    },
+    {
+      "id": "1737539928382039",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=1737539928382039",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "2228676661049086",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=2228676661049086",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "1627545841793450",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "새로운 시즌, 새로운 프레임. PLESIS leopard, MIKO red wine, BANI leopard을 지금 공식 스토어에서 확인해보세요.",
+      "url": "https://www.facebook.com/ads/library/?id=1627545841793450",
+      "status": "active",
+      "start": "2026-11-22",
+      "kind": "IMAGE"
+    }
+  ],
+  "ad_checks": [
+    {
+      "account": "BLUE ELEPHANT",
+      "page_id": "1285734381280956",
+      "count": null,
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KR&view_all_page_id=1285734381280956"
+    }
+  ],
+  "topics": []
+}

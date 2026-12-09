@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-08T08:14:40.391391+00:00",
+  "at": "2026-12-09T07:42:38.057141+00:00",
   "source": "YouTube",
-  "error": ""
+  "error": "Collection failed; existing snapshots were preserved. HTTP Error 503: Service Unavailable"
 }

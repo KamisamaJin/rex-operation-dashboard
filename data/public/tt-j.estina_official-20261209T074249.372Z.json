@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "TikTok 品牌提及 · J.ESTINA",
+  "observed_at": "2026-12-09T07:42:49.372Z",
+  "provider": "ScrapeCreators",
+  "method": "韩国品牌提及 · 官方账号待核实",
+  "posts": [
+    {
+      "id": "tt:7714674124999625991",
+      "platform": "TikTok",
+      "account": "@lovnz2",
+      "url": "https://www.tiktok.com/@lovnz2/video/7714674124999625991",
+      "text": "제이에스티나목걸이 팔아요!🙇‍♀️가격 7 로즈골드새상품입니다 #제이에스티나 #제이에스티나목걸이 #추천 ",
+      "published_at": "2026-12-02T11:55:51Z",
+      "keywords": [
+        "제이에스티나",
+        "제이에스티나목걸이",
+        "추천"
+      ],
+      "kind": "视频",
+      "views": 468,
+      "likes": 6,
+      "comments": 1,
+      "shares": 0,
+      "saves": 3
+    },
+    {
+      "id": "tt:7708774527047699718",
+      "platform": "TikTok",
+      "account": "@xesoeeie",
+      "url": "https://www.tiktok.com/@xesoeeie/video/7708774527047699718",
+      "text": "제이에스티나 eter heart 목걸이 배포 8.5❤️ 실물이 너무 예뻐요 실착 딱 1번했습니다! 로즈골드 색상! 급처예요 ㅠㅠ#추천 #제이에스티나 #목걸이 #원더재빈",
+      "published_at": "2026-11-16T14:22:36Z",
+      "keywords": [
+        "목걸이",
+        "원더재빈",
+        "제이에스티나"
+      ],
+      "kind": "视频",
+      "views": 841,
+      "likes": 17,
+      "comments": 0,
+      "shares": 1,
+      "saves": 2
+    },
+    {
+      "id": "tt:7707909922582826247",
+      "platform": "TikTok",
+      "account": "@faveshion",
+      "url": "https://www.tiktok.com/@faveshion/video/7707909922582826247",
+      "text": "움직일 때마다 반짝이는 목걸이 보셨나요? ✨ 제이에스티나 댄싱스톤 목걸이로 유명한 미오엘로부터 셀레스티아 컬렉션까지! 🤍 잠실 롯데월드몰 KEEP SHINING 팝업스토어에 다녀왔어요 직접 착용해 보니 실물이 훨씬 영롱하더라고요✨ ✔ 미오엘로 최대 20% 할인 ✔ 셀레스티아 10% 할인 ✔ 아이유 굿즈 증정 & 럭키볼 이벤트 📍 롯데월드몰 1층 애플 매장 맞은편 📅 11/10~11/16     #outfitideas #jewelry #jestina #iu #outfitcheck 💎❄️🤍",
+      "published_at": "2026-11-14T06:27:17Z",
+      "keywords": [
+        "iu",
+        "jestina",
+        "jewelry",
+        "outfitcheck",
+        "outfitideas",
+        "快闪店",
+        "系列"
+      ],
+      "kind": "视频",
+      "views": 280,
+      "likes": 8,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+    },
+    {
+      "id": "tt:7707706147377024263",
+      "platform": "TikTok",
+      "account": "@leepd829",
+      "url": "https://www.tiktok.com/@leepd829/video/7707706147377024263",
+      "text": "아이유,  J・ESTINA CF 아이유가 전하는 봄의 시작 BREEZE 주얼리 컬렉션. 2026년 2월 9일 #iu #uaena #jestina #breeze ",
+      "published_at": "2026-11-13T17:16:33Z",
+      "keywords": [
+        "breeze",
+        "iu",
+        "jestina",
+        "uaena",
+        "珠宝",
+        "系列"
+      ],
+      "kind": "视频",
+      "views": 437,
+      "likes": 57,
+      "comments": 2,
+      "shares": 2,
+      "saves": 4
+    }
+  ],
+  "ads": [],
+  "ad_checks": [],
+  "topics": [],
+  "tracked_brand": "J.ESTINA",
+  "examined": 9
+}

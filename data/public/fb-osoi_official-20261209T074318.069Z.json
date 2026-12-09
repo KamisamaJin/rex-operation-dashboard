@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "Meta 广告库 · 1207169826111220",
+  "observed_at": "2026-12-09T07:43:18.069Z",
+  "provider": "ScrapeCreators",
+  "method": "广告主主页首批素材",
+  "posts": [],
+  "ads": [],
+  "ad_checks": [
+    {
+      "account": "OSOI",
+      "page_id": "1207169826111220",
+      "count": null,
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KR&view_all_page_id=1207169826111220"
+    }
+  ],
+  "topics": []
+}
