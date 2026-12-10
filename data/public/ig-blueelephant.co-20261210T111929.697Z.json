@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "Instagram · BLUE ELEPHANT",
+  "observed_at": "2026-12-10T11:19:29.697Z",
+  "provider": "Instagram 公开主页",
+  "method": "免费主页展示的原帖",
+  "posts": [
+    {
+      "id": "ig:Dguh6CXBsPU",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/Dguh6CXBsPU/",
+      "text": "⠀ \nNew frames. \n\n‘LOOK AGAIN’\nDecember 10th",
+      "keywords": [],
+      "kind": "视频",
+      "published_at": "2026-12-09T12:00:05Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:DgtkCBvRRxf",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/DgtkCBvRRxf/",
+      "text": "⠀ \nPlease take your seats. \n\n‘LOOK AGAIN’\nDecember 10th",
+      "keywords": [],
+      "kind": "视频",
+      "published_at": "2026-12-09T03:00:37Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:DgtIqCFh7JZ",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/DgtIqCFh7JZ/",
+      "text": "⠀ \nA first look.\n\n‘LOOK AGAIN’\nDecember 10th",
+      "keywords": [],
+      "kind": "视频",
+      "published_at": "2026-12-08T23:00:04Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:DgKK_QRxWnS",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/DgKK_QRxWnS/",
+      "text": "⠀\n\nFive colors in one frame.\nAnytime, Anywhere.\n\nBlue Elephant ACTIVE.",
+      "keywords": [],
+      "kind": "视频",
+      "published_at": "2026-11-25T09:08:33Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:DgHl17DRbSB",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/DgHl17DRbSB/",
+      "text": "⠀\n\nHere’s a closer look.",
+      "keywords": [],
+      "kind": "视频",
+      "published_at": "2026-11-24T09:06:25Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:DgFAYHuxzrk",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/DgFAYHuxzrk/",
+      "text": "⠀\n\nIntroducing today’s special line, \nBlue Elephant ACTIVE.",
+      "keywords": [],
+      "kind": "视频",
+      "published_at": "2026-11-23T09:01:35Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    }
+  ],
+  "ads": [],
+  "ad_checks": [],
+  "topics": []
+}
