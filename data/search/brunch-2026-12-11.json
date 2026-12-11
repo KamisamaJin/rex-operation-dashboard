@@ -1,0 +1,275 @@
+{
+  "source": "BrunchStory",
+  "url": "https://brunch.co.kr/keyword/%EC%A3%BC%EC%96%BC%EB%A6%AC",
+  "period": "2026-11-27 至 2026-12-11",
+  "topics": [
+    "가방",
+    "주얼리",
+    "안경",
+    "헤어스타일"
+  ],
+  "attempted": 12,
+  "articles": [
+    {
+      "url": "https://brunch.co.kr/@3aa0d425355843c/12",
+      "title": "(시) 넉넉하고 쾌활한 놀이",
+      "published_at": "2026-12-11T19:11:27+09:00",
+      "topics": [
+        "안경"
+      ],
+      "tags": [
+        "놀이",
+        "세월",
+        "안경"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@mirutree/61",
+      "title": "트조 가방 집착에 대하여",
+      "published_at": "2026-12-11T15:00:03+09:00",
+      "topics": [
+        "가방"
+      ],
+      "tags": [
+        "가방",
+        "미국생활",
+        "집착"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@692e27c592d443b/225",
+      "title": "안경이 보여준 마음",
+      "published_at": "2026-12-11T13:00:09+09:00",
+      "topics": [
+        "안경"
+      ],
+      "tags": [
+        "마음",
+        "안경",
+        "약속"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@showpd/296",
+      "title": "AI 안경",
+      "published_at": "2026-12-11T07:22:04+09:00",
+      "topics": [
+        "안경"
+      ],
+      "tags": [
+        "AI",
+        "안경"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@d9329c33eb334a5/494",
+      "title": "26.12.10.목 조롱박은 어디에? 작은 손가방2예약",
+      "published_at": "2026-12-11T07:15:19+09:00",
+      "topics": [
+        "가방"
+      ],
+      "tags": [
+        "가방",
+        "만화책",
+        "박"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@727d29ef148f4d2/220",
+      "title": "내 무릎은 짐칸이 아닙니다.",
+      "published_at": "2026-12-10T17:36:49+09:00",
+      "topics": [
+        "가방"
+      ],
+      "tags": [
+        "가방",
+        "수술",
+        "퇴근길"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@tubetint/1214",
+      "title": " 20년대 진정한 뷰티 혁명가 콜린 무어",
+      "published_at": "2026-12-08T07:23:10+09:00",
+      "topics": [
+        "헤어스타일"
+      ],
+      "tags": [
+        "보브",
+        "헤어스타일"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@4ee2725c71714e2/1210",
+      "title": "落詩(낙서 또는 詩) - 276",
+      "published_at": "2026-12-04T10:32:28.638000+09:00",
+      "topics": [
+        "헤어스타일"
+      ],
+      "tags": [
+        "명품",
+        "헤어스타일"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@4922907/36",
+      "title": "작은 파우치 하나에서 시작된 취향의 비즈니스",
+      "published_at": "2026-12-02T14:42:19+09:00",
+      "topics": [
+        "주얼리"
+      ],
+      "tags": [
+        "덴마크",
+        "브랜드스토리",
+        "주얼리"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@imusecom/210",
+      "title": "[주얼리] 보이지 않는 기술, 피어나는 보석의 예술",
+      "published_at": "2026-11-30T04:07:21+09:00",
+      "topics": [
+        "주얼리"
+      ],
+      "tags": [
+        "보석",
+        "세팅",
+        "주얼리"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@karouseling/3",
+      "title": "우리는 쉰 살까지 실패해도 된다",
+      "published_at": "2026-11-29T11:00:04+09:00",
+      "topics": [
+        "주얼리"
+      ],
+      "tags": [
+        "순수",
+        "주얼리",
+        "창업"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@drillmasteer/9676",
+      "title": "소정이",
+      "published_at": "2026-11-27T20:00:05+09:00",
+      "topics": [
+        "헤어스타일"
+      ],
+      "tags": [
+        "식당",
+        "하루",
+        "헤어스타일"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "term": "놀이",
+      "count": 1,
+      "url": "https://brunch.co.kr/@3aa0d425355843c/12"
+    },
+    {
+      "term": "세월",
+      "count": 1,
+      "url": "https://brunch.co.kr/@3aa0d425355843c/12"
+    },
+    {
+      "term": "미국생활",
+      "count": 1,
+      "url": "https://brunch.co.kr/@mirutree/61"
+    },
+    {
+      "term": "집착",
+      "count": 1,
+      "url": "https://brunch.co.kr/@mirutree/61"
+    },
+    {
+      "term": "마음",
+      "count": 1,
+      "url": "https://brunch.co.kr/@692e27c592d443b/225"
+    },
+    {
+      "term": "약속",
+      "count": 1,
+      "url": "https://brunch.co.kr/@692e27c592d443b/225"
+    },
+    {
+      "term": "AI",
+      "count": 1,
+      "url": "https://brunch.co.kr/@showpd/296"
+    },
+    {
+      "term": "만화책",
+      "count": 1,
+      "url": "https://brunch.co.kr/@d9329c33eb334a5/494"
+    },
+    {
+      "term": "박",
+      "count": 1,
+      "url": "https://brunch.co.kr/@d9329c33eb334a5/494"
+    },
+    {
+      "term": "수술",
+      "count": 1,
+      "url": "https://brunch.co.kr/@727d29ef148f4d2/220"
+    },
+    {
+      "term": "퇴근길",
+      "count": 1,
+      "url": "https://brunch.co.kr/@727d29ef148f4d2/220"
+    },
+    {
+      "term": "보브",
+      "count": 1,
+      "url": "https://brunch.co.kr/@tubetint/1214"
+    },
+    {
+      "term": "명품",
+      "count": 1,
+      "url": "https://brunch.co.kr/@4ee2725c71714e2/1210"
+    },
+    {
+      "term": "덴마크",
+      "count": 1,
+      "url": "https://brunch.co.kr/@4922907/36"
+    },
+    {
+      "term": "브랜드스토리",
+      "count": 1,
+      "url": "https://brunch.co.kr/@4922907/36"
+    },
+    {
+      "term": "보석",
+      "count": 1,
+      "url": "https://brunch.co.kr/@imusecom/210"
+    },
+    {
+      "term": "세팅",
+      "count": 1,
+      "url": "https://brunch.co.kr/@imusecom/210"
+    },
+    {
+      "term": "순수",
+      "count": 1,
+      "url": "https://brunch.co.kr/@karouseling/3"
+    },
+    {
+      "term": "창업",
+      "count": 1,
+      "url": "https://brunch.co.kr/@karouseling/3"
+    },
+    {
+      "term": "식당",
+      "count": 1,
+      "url": "https://brunch.co.kr/@drillmasteer/9676"
+    },
+    {
+      "term": "하루",
+      "count": 1,
+      "url": "https://brunch.co.kr/@drillmasteer/9676"
+    }
+  ],
+  "observed_at": "2026-12-11T12:04:53+00:00"
+}

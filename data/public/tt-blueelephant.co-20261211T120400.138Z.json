@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "TikTok · BLUE ELEPHANT",
+  "observed_at": "2026-12-11T12:04:00.138Z",
+  "provider": "TikTok 公开主页 + ScrapeCreators",
+  "method": "免费主页展示，第三方补核新视频",
+  "posts": [
+    {
+      "id": "tt:7717276814770474260",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7717276814770474260",
+      "text": "New frames.  ‘LOOK AGAIN’ December 10th",
+      "keywords": [],
+      "kind": "视频",
+      "views": 73,
+      "published_at": "2026-12-09T12:15:33Z"
+    },
+    {
+      "id": "tt:7717147014844157204",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7717147014844157204",
+      "text": "Please take your seats.  ‘LOOK AGAIN’ December 10th",
+      "keywords": [],
+      "kind": "视频",
+      "views": 1024,
+      "published_at": "2026-12-09T03:51:55Z"
+    },
+    {
+      "id": "tt:7717073685521304852",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7717073685521304852",
+      "text": "A first look. ‘LOOK AGAIN’ December 10th",
+      "keywords": [],
+      "kind": "视频",
+      "views": 440,
+      "published_at": "2026-12-08T23:07:32Z"
+    },
+    {
+      "id": "tt:7712053320524827924",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7712053320524827924",
+      "text": "Five colors in one frame. Anytime, Anywhere. Blue Elephant ACTIVE.",
+      "keywords": [],
+      "kind": "视频",
+      "views": 543,
+      "published_at": "2026-11-25T10:25:43Z"
+    },
+    {
+      "id": "tt:7711682701748718868",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7711682701748718868",
+      "text": "Here’s a closer look.",
+      "keywords": [],
+      "kind": "视频",
+      "views": 1267,
+      "published_at": "2026-11-24T10:27:31Z"
+    },
+    {
+      "id": "tt:7711290872389766421",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7711290872389766421",
+      "text": "Introducing today’s special line,  Blue Elephant ACTIVE.",
+      "keywords": [],
+      "kind": "视频",
+      "views": 416,
+      "published_at": "2026-11-23T09:07:08Z"
+    },
+    {
+      "id": "tt:7709086593092554005",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7709086593092554005",
+      "text": "",
+      "keywords": [],
+      "kind": "视频",
+      "views": 1119,
+      "published_at": "2026-11-17T10:33:23Z"
+    },
+    {
+      "id": "tt:7708722433913605397",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7708722433913605397",
+      "text": "",
+      "keywords": [],
+      "kind": "视频",
+      "views": 698,
+      "published_at": "2026-11-16T11:00:10Z"
+    },
+    {
+      "id": "tt:7717885074947034388",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7717885074947034388",
+      "text": "BLUE ELEPHANT’s campaign ‘LOOK AGAIN’",
+      "published_at": "2026-12-11T03:35:57Z",
+      "keywords": [],
+      "kind": "视频",
+      "views": 188,
+      "likes": 3,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+    },
+    {
+      "id": "tt:7717651556480421140",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7717651556480421140",
+      "text": "BLUE ELEPHANT’s campaign ‘LOOK AGAIN’\n\nThe world moves, yet some stand still.\nThey carry on, seen or unseen.\nSomething about them makes you pause.\n\nAnd then, you Look Again.\n\nAvailable from December 10\non the official BLUE ELEPHANT online store\nand at select stores worldwide.\n\nBLUE ELEPHANT Beverly Hills, Los Angeles\nBLUE ELEPHANT Harajuku, Tokyo\nBLUE ELEPHANT Shinjuku, Tokyo\n\nBLUE ELEPHANT Space Seongsu, Seoul\nBLUE ELEPHANT Space Myeongdong, Seoul\nBLUE ELEPHANT Myeongdong Flagship, Seoul\n\nBLUE ELEPHANT Space Jeju\nBLUE ELEPHANT Aewol, Jeju\n\nBLUE ELEPHANT Gwangalli, Busan\nBLUE ELEPHANT Haeundae, Busan",
+      "published_at": "2026-12-10T12:29:49Z",
+      "keywords": [],
+      "kind": "视频",
+      "views": 675,
+      "likes": 23,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+    }
+  ],
+  "ads": [],
+  "ad_checks": [],
+  "topics": []
+}

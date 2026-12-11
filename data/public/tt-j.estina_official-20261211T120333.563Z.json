@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "TikTok 品牌提及 · J.ESTINA",
+  "observed_at": "2026-12-11T12:03:33.563Z",
+  "provider": "ScrapeCreators",
+  "method": "韩国品牌提及 · 官方账号待核实",
+  "posts": [
+    {
+      "id": "tt:7717552255519509761",
+      "platform": "TikTok",
+      "account": "@firstaena",
+      "url": "https://www.tiktok.com/@firstaena/video/7717552255519509761",
+      "text": "\"The Song of My Life\"🎹 2021.09.03 제이에스티나 X 아이유 가을 광고 캠페인 🍂🍁 #iu #uaena #제이에스티나 ",
+      "published_at": "2026-12-10T06:04:30Z",
+      "keywords": [
+        "iu",
+        "uaena",
+        "제이에스티나"
+      ],
+      "kind": "视频",
+      "views": 475,
+      "likes": 106,
+      "comments": 1,
+      "shares": 1,
+      "saves": 8
+    },
+    {
+      "id": "tt:7709760693188201746",
+      "platform": "TikTok",
+      "account": "@firstaena",
+      "url": "https://www.tiktok.com/@firstaena/video/7709760693188201746",
+      "text": "아이유, ETER 2026.04.03 #iu #uaena #제이에스티나 ",
+      "published_at": "2026-11-19T06:09:13Z",
+      "keywords": [
+        "iu",
+        "uaena",
+        "제이에스티나"
+      ],
+      "kind": "视频",
+      "views": 521,
+      "likes": 136,
+      "comments": 5,
+      "shares": 3,
+      "saves": 7
+    },
+    {
+      "id": "tt:7708774527047699718",
+      "platform": "TikTok",
+      "account": "@xesoeeie",
+      "url": "https://www.tiktok.com/@xesoeeie/video/7708774527047699718",
+      "text": "제이에스티나 eter heart 목걸이 배포 8.5❤️ 실물이 너무 예뻐요 실착 딱 1번했습니다! 로즈골드 색상! 급처예요 ㅠㅠ#추천 #제이에스티나 #목걸이 #원더재빈",
+      "published_at": "2026-11-16T14:22:36Z",
+      "keywords": [
+        "목걸이",
+        "원더재빈",
+        "제이에스티나"
+      ],
+      "kind": "视频",
+      "views": 899,
+      "likes": 17,
+      "comments": 0,
+      "shares": 1,
+      "saves": 2
+    }
+  ],
+  "ads": [],
+  "ad_checks": [],
+  "topics": [],
+  "tracked_brand": "J.ESTINA",
+  "examined": 15
+}

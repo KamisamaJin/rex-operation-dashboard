@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "Instagram · BLUE ELEPHANT",
+  "observed_at": "2026-12-11T12:03:54.561Z",
+  "provider": "Instagram 公开主页",
+  "method": "免费主页展示的原帖",
+  "posts": [
+    {
+      "id": "ig:Dgzrc7-EbTw",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/Dgzrc7-EbTw/",
+      "text": "Mind your gaze. \n\nFAYE khaki crystal\n\nMind your gaze. \n\nMAVE red wine\nSALO leopard \n\nMind your gaze.\n\nMind your gaze. \n\nBOND black\n\nMind your gaze. \n\nBOND taupe crystal\nSALO olive",
+      "keywords": [],
+      "kind": "图文",
+      "published_at": "2026-12-11T12:00:02Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:DgytqwtEerr",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/DgytqwtEerr/",
+      "text": "⠀ \nBLUE ELEPHANT’s campaign ‘LOOK AGAIN’",
+      "keywords": [],
+      "kind": "图文",
+      "published_at": "2026-12-11T03:00:01Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:DgxGsngBV1H",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/DgxGsngBV1H/",
+      "text": "⠀ \nBLUE ELEPHANT’s campaign ‘LOOK AGAIN’\n\nThe world moves, yet some stand still.\nThey carry on, seen or unseen.\nSomething about them makes you pause.\n\nAnd then, you Look Again.\n\nAvailable from December 10\non the official BLUE ELEPHANT online store\nand at select stores worldwide.\n\nBLUE ELEPHANT Beverly Hills, Los Angeles\nBLUE ELEPHANT Harajuku, Tokyo\nBLUE ELEPHANT Shinjuku, Tokyo\n\nBLUE ELEPHANT Space Seongsu, Seoul\nBLUE ELEPHANT Space Myeongdong, Seoul\nBLUE ELEPHANT Myeongdong Flagship, Seoul\n\nBLUE ELEPHANT Space Jeju\nBLUE ELEPHANT Aewol, Jeju\n\nBLUE ELEPHANT Gwangalli, Busan\nBLUE ELEPHANT Haeundae, Busan",
+      "keywords": [],
+      "kind": "视频",
+      "published_at": "2026-12-10T12:00:05Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:Dguh6CXBsPU",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/Dguh6CXBsPU/",
+      "text": "⠀ \nNew frames. \n\n‘LOOK AGAIN’\nDecember 10th",
+      "keywords": [],
+      "kind": "视频",
+      "published_at": "2026-12-09T12:00:05Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:DgtkCBvRRxf",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/DgtkCBvRRxf/",
+      "text": "⠀ \nPlease take your seats. \n\n‘LOOK AGAIN’\nDecember 10th",
+      "keywords": [],
+      "kind": "视频",
+      "published_at": "2026-12-09T03:00:37Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:DgtIqCFh7JZ",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/DgtIqCFh7JZ/",
+      "text": "⠀ \nA first look.\n\n‘LOOK AGAIN’\nDecember 10th",
+      "keywords": [],
+      "kind": "视频",
+      "published_at": "2026-12-08T23:00:04Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    }
+  ],
+  "ads": [],
+  "ad_checks": [],
+  "topics": []
+}
