@@ -119,10 +119,12 @@ try {
   if (await postsPage.count()) {
     assert.equal(await postsPage.locator(".post:visible").count(), 5);
     await postsPage.locator("[data-page-select]").selectOption("1");
+    assert.equal(await postsPage.getAttribute("data-current"), "1", "page selection");
     const longPost = postsPage.locator(".page-group:not([hidden]) .more-copy").first();
     if (await longPost.count()) await longPost.locator("summary").click();
+    assert.equal(await postsPage.getAttribute("data-current"), "1", "expanded post");
     await postsPage.locator(".page-group:not([hidden]) [data-basket]").first().click();
-    assert.equal(await postsPage.getAttribute("data-current"), "1");
+    assert.equal(await postsPage.getAttribute("data-current"), "1", "basket redraw");
     assert.equal(await p.locator(".briefitem").count(), 1);
     if (await longPost.count()) assert.equal(await longPost.getAttribute("open"), "");
     await p.locator(".briefitem [data-basket]").first().click();
