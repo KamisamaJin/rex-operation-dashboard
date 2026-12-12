@@ -30,6 +30,34 @@ const panel = (title, body, aside = "") =>
   `<section class="panel"><header class="panelhead"><h2>${title}</h2>${aside}</header>${body}</section>`;
 const table = (heads, rows) =>
   `<div class="tablewrap" tabindex="0" aria-label="数据表"><table><thead><tr>${heads.map((h) => "<th>" + e(h) + "</th>").join("")}</tr></thead><tbody>${rows.map((r) => "<tr>" + r.map((c) => "<td>" + c + "</td>").join("") + "</tr>").join("")}</tbody></table></div>`;
+function paged(items, key, label, size, ui, render) {
+  const total = items.length;
+  const pages = Math.ceil(total / size);
+  if (pages <= 1) return render(items, 0);
+  const requested = Number(ui[key] || 0);
+  const current = Number.isInteger(requested) ? Math.max(0, Math.min(requested, pages - 1)) : 0;
+  const groups = Array.from({ length: pages }, (_, i) => items.slice(i * size, (i + 1) * size));
+  return `<div class="paged-results" data-list="${e(key)}" data-current="${current}" data-size="${size}" data-count="${total}">
+    ${groups.map((group, i) => `<div class="page-group" data-index="${i}" tabindex="-1" ${i === current ? "" : "hidden"}>${render(group, i * size)}</div>`).join("")}
+    <nav class="page-controls interactive" aria-label="${e(label)}分页">
+      <span class="page-range" aria-live="polite">第 ${current * size + 1}–${Math.min((current + 1) * size, total)} 条，共 ${total} 条</span>
+      <div class="page-buttons"><button type="button" class="btn sm" data-page-step="-1" ${current === 0 ? "disabled" : ""}>上一页</button>
+      <label>第 <select data-page-select="${e(key)}" aria-label="${e(label)}页码">${groups.map((_, i) => opt(String(i), String(i + 1), String(current))).join("")}</select> / ${pages} 页</label>
+      <button type="button" class="btn sm" data-page-step="1" ${current === pages - 1 ? "disabled" : ""}>下一页</button></div>
+    </nav>
+    <details class="more-list no-ready-fallback"><summary>查看其余 ${total - size} 条</summary>${render(items.slice(size), size)}</details>
+  </div>`;
+}
+function excerpt(text, key, linkedUrl = "", limit = 180) {
+  const full = String(text || "");
+  const characters = Array.from(full);
+  const short = characters.length > limit ? characters.slice(0, limit).join("").trimEnd() + "…" : full;
+  const preview = linkedUrl ? `<h3>${link(linkedUrl, short)}</h3>` : `<p>${e(short)}</p>`;
+  return preview + (short === full ? "" : `<details class="more-list more-copy" data-preserve="${e(key)}"><summary><span class="when-closed">展开全文</span><span class="when-open">收起全文</span></summary><p class="copy-full">${e(full)}</p></details>`);
+}
+const tableText = (value, key) => Array.from(String(value || "")).length > 60
+  ? `<div class="table-excerpt">${excerpt(value, key, "", 60)}</div>`
+  : e(value);
 export function stamp(t, tz, precise = false) {
   return t
     ? new Intl.DateTimeFormat("zh-CN", {
@@ -468,7 +496,7 @@ function postsPage(c) {
   const undated = new Map();
   for (const snapshot of c.snaps) {
     for (const item of snapshot.undated_videos || []) {
-      if (!datedUrls.has(item.url)) undated.set(item.url, [e(snapshot.source), link(item.url, item.text || "查看视频"), fmt(item.views), e(stamp(snapshot.observed_at, c.tz))]);
+      if (!datedUrls.has(item.url)) undated.set(item.url, [e(snapshot.source), `<div class="table-excerpt">${excerpt(item.text || "查看视频", "undated:" + item.url, item.url, 90)}</div>`, fmt(item.views), e(stamp(snapshot.observed_at, c.tz))]);
     }
   }
   const mentionRows = within(history(mentions), c.cutoff, c.n, c.tz)
@@ -490,6 +518,8 @@ function postsPage(c) {
   const notes = c.local.notes || {};
   const noteFields = (p) =>
     `<div class="formgrid briefnotes"><label>开头手法<input data-note="hook" data-key="${e(p.key)}" value="${e(notes[p.key]?.hook || "")}"></label><label>本品牌改编方向<input data-note="angle" data-key="${e(p.key)}" value="${e(notes[p.key]?.angle || "")}"></label></div>`;
+  const renderPosts = (items) => `<div class="postlist">${items.map((p) => `<article class="post"><div class="posthead"><b>${e(p.account)}</b><span>${e(p.platform)} · ${e(localDay(p.published_at, c.tz))}</span></div><div class="postbody">${p.thumbnail ? '<img loading="lazy" referrerpolicy="no-referrer" alt="" src="' + e(p.thumbnail) + '">' : ""}<div>${excerpt(p.text || "查看原帖", "post:" + p.key, p.url)}<div class="tags">${p.keywords.map((k) => "<span># " + e(k) + "</span>").join("")}</div><p class="postnums">播放 <b>${fmt(p.views)}</b>　点赞 <b>${fmt(p.likes)}</b>　评论 <b>${fmt(p.comments)}</b>　收藏 <b>${fmt(p.saves)}</b>　转发 <b>${fmt(p.shares)}</b></p></div></div><footer><small>${p.speed != null ? "每小时新增播放 " + fmt(p.speed) : p.history.length === 1 ? "首次发现" : "暂无可比播放数"} · 观测 ${e(stamp(p.at, c.tz))}</small><button class="btn sm interactive" data-basket="${e(p.key)}" aria-pressed="${basket.has(p.key)}">${I("bookmark")}${basket.has(p.key) ? "移出选题篮" : "加入选题篮"}</button></footer></article>`).join("")}</div>`;
+  const renderPicked = (items) => items.map((p) => '<article class="briefitem">' + excerpt(p.text || p.account, "basket:" + p.key) + link(p.url, "查看原帖") + ' <button class="btn sm" data-basket="' + e(p.key) + '">移出</button>' + noteFields(p) + "</article>").join("");
   return (
     panel(
       "品牌账号内容",
@@ -504,18 +534,18 @@ function postsPage(c) {
         ],
         sort,
       )}</div><p class="meta">按发布时间筛选 · ${rows.length} 条 · 单条最高播放 ${fmt(rows.some((p) => p.views != null) ? Math.max(...rows.map((p) => p.views ?? 0)) : null)} · “—”表示来源未提供该指标</p>
- ${rows.length ? `<div class="postlist">${rows.map((p) => `<article class="post"><div class="posthead"><b>${e(p.account)}</b><span>${e(p.platform)} · ${e(localDay(p.published_at, c.tz))}</span></div><div class="postbody">${p.thumbnail ? '<img loading="lazy" referrerpolicy="no-referrer" alt="" src="' + e(p.thumbnail) + '">' : ""}<div><h3>${link(p.url, p.text || "查看原帖")}</h3><div class="tags">${p.keywords.map((k) => "<span># " + e(k) + "</span>").join("")}</div><p class="postnums">播放 <b>${fmt(p.views)}</b>　点赞 <b>${fmt(p.likes)}</b>　评论 <b>${fmt(p.comments)}</b>　收藏 <b>${fmt(p.saves)}</b>　转发 <b>${fmt(p.shares)}</b></p></div></div><footer><small>${p.speed != null ? "每小时新增播放 " + fmt(p.speed) : p.history.length === 1 ? "首次发现" : "暂无可比播放数"} · 观测 ${e(stamp(p.at, c.tz))}</small><button class="btn sm interactive" data-basket="${e(p.key)}" aria-pressed="${basket.has(p.key)}">${I("bookmark")}${basket.has(p.key) ? "移出选题篮" : "加入选题篮"}</button></footer></article>`).join("")}</div>` : empty("当前条件下没有内容", "可换用 30 天时间窗口，或调整关键词与平台。")}`,
+ ${rows.length ? paged(rows, "postPage", "品牌内容", 5, c.ui, renderPosts) : empty("当前条件下没有内容", "可换用 30 天时间窗口，或调整关键词与平台。")}`,
       timeTools(c),
     ) +
     (undated.size ? '<div id="undated-tiktok">' + panel("TikTok 发布日期待核", '<p>官方主页展示了这些视频。核实发布日期后，将计入相应日期的内容统计。</p>' +
-      table(["来源", "视频原帖", "播放", "最近观测"], [...undated.values()])) + '</div>' : "") +
+      paged([...undated.values()], "undatedPage", "发布日期待核", 5, c.ui, (items) => table(["来源", "视频原帖", "播放", "最近观测"], items))) + '</div>' : "") +
     (mentions.length ? panel("TikTok 品牌提及", identityReview(c) + '<p>使用韩国代理检索，按韩文品牌名核对文案。下表保留视频的实际作者，发布者和受众地区未经筛选。</p>' +
-      (mentionRows.length ? table(["品牌", "实际作者", "发布日期", "播放", "原帖"], mentionRows.map((p) => [
-        e(p.tracked_brand), e(p.account), e(localDay(p.published_at, c.tz)), fmt(p.views), link(p.url, p.text || "查看视频")
-      ])) : empty("本周期内没有收录的提及", "可切换观测周期或历史时间。"))) : "") +
+      (mentionRows.length ? paged(mentionRows, "mentionPage", "品牌提及", 5, c.ui, (items) => table(["品牌", "实际作者", "发布日期", "播放", "原帖"], items.map((p) => [
+        e(p.tracked_brand), e(p.account), e(localDay(p.published_at, c.tz)), fmt(p.views), `<div class="table-excerpt">${excerpt(p.text || "查看视频", "mention:" + p.key, p.url, 90)}</div>`
+      ]))) : empty("本周期内没有收录的提及", "可切换观测周期或历史时间。"))) : "") +
     panel(
       "选题篮",
-      `${picked.map((p) => '<article class="briefitem"><strong>' + e(p.text || p.account) + "</strong>" + ' <button class="btn sm" data-basket="' + e(p.key) + '">移出</button>' + noteFields(p) + "</article>").join("")}<p>已选 ${basket.size} 条。导出的 Markdown 含原帖、关键词、观测数据与可编辑的改编提纲。</p><button class="btn primary interactive" id="exportBrief" ${basket.size ? "" : "disabled"}>${I("download")}导出选题简报</button>`,
+      `${paged(picked, "basketPage", "选题篮", 5, c.ui, renderPicked)}<p>已选 ${basket.size} 条。导出的 Markdown 含原帖、关键词、观测数据与可编辑的改编提纲。</p><button class="btn primary interactive" id="exportBrief" ${basket.size ? "" : "disabled"}>${I("download")}导出选题简报</button>`,
     )
   );
 }
@@ -637,12 +667,9 @@ function adsPage(c) {
     panel(
       "广告创意变化",
       entries.length
-        ? entries
-            .map(
-              (a) =>
-                `<article class="ad"><span class="tag">${e(a.change)}</span> <b>${e(a.account)}</b>${a.thumbnail ? '<img loading="lazy" alt="广告创意" class="adthumb" src="' + e(a.thumbnail) + '">' : ""}<p>${e(a.text || "没有文案")}</p><small>${e(a.kind)} · ID ${e(a.id)} ${a.start ? "· 起投 " + e(a.start.length === 10 ? a.start : localDay(a.start, c.tz)) : ""}</small><p>${link(a.url, "素材来源")} ${a.landing ? link(a.landing, "落地页") : ""}</p></article>`,
-            )
-            .join("")
+        ? paged(entries, "adPage", "广告创意", 5, c.ui, (items) => items.map((a) =>
+            `<article class="ad"><span class="tag">${e(a.change)}</span> <b>${e(a.account)}</b>${a.thumbnail ? '<img loading="lazy" alt="广告创意" class="adthumb" src="' + e(a.thumbnail) + '">' : ""}${excerpt(a.text || "没有文案", "ad:" + a.page_id + ":" + a.id)}<small>${e(a.kind)} · ID ${e(a.id)} ${a.start ? "· 起投 " + e(a.start.length === 10 ? a.start : localDay(a.start, c.tz)) : ""}</small><p>${link(a.url, "素材来源")} ${a.landing ? link(a.landing, "落地页") : ""}</p></article>`,
+          ).join(""))
         : empty("暂无创意明细", "“本次未见”仅表示本次快照没有收录该广告。"),
       link(
         "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KR",
@@ -682,10 +709,13 @@ function kolPage(c) {
           "",
         )}</div><div class="formgrid"><label>结算币种<input required name="currency" value="${e(k.currency || c.cfg.currency)}"></label><label>观察窗口<input required name="window" value="${e(k.window || "发布后 7 天")}"></label></div><details><summary>调整指标权重</summary><div class="filters">${["播放", "点赞", "收藏", "转发"].map((t, i) => `<label>${t}（%）<input type="number" required min="0" max="100" step="any" name="w${i}" value="${(k.weights || [0.1, 0.2, 0.3, 0.4])[i] * 100}"></label>`).join("")}</div></details><button class="btn primary">确认并计算</button></form>`
     : "";
+  const mappingPanel = mapper && Array.isArray(k.result)
+    ? `<details class="more-list kol-mapping" data-preserve="kol-mapping"><summary><span class="when-closed">调整字段映射和计算参数</span><span class="when-open">收起字段映射和计算参数</span></summary>${mapper}</details>`
+    : mapper;
   return (
     panel(
       "合作表导入",
-      `<p>支持 CSV 和 XLSX。选择文件后确认列名、币种和观察窗口。报价仅在当前浏览器标签页处理。</p><div class="actions">${fileInput("kolFile", "选择合作表", ".csv,.xlsx")}<button class="btn interactive" id="kolTemplate">下载 CSV 模板</button></div>${mapper}`,
+      `<p>支持 CSV 和 XLSX。选择文件后确认列名、币种和观察窗口。报价仅在当前浏览器标签页处理。</p><div class="actions">${fileInput("kolFile", "选择合作表", ".csv,.xlsx")}<button class="btn interactive" id="kolTemplate">下载 CSV 模板</button></div>${mappingPanel}`,
     ) +
     (rows.length
       ? `<div class="stats">${stat("可比合作", ranked.length, "指标完整的已结案合作", "users")}${stat("可比总投入", fmt(ranked.reduce((a, r) => a + r.cost, 0)), k.currency, "bag", "sage")}${stat("合计播放", fmt(ranked.reduce((a, r) => a + (r.views || 0), 0)), "可比合作", "eye", "amber")}${stat("平均得分", ranked.length ? fmt(ranked.reduce((a, r) => a + r.score, 0) / ranked.length) : "—", "每单位成本", "chart", "blue")}</div>`
@@ -694,7 +724,7 @@ function kolPage(c) {
       "合作效率排名",
       `<p class="meta">加权互动分 =（播放 × ${(k.weights || [0.1, 0.2, 0.3, 0.4])[0]} + 点赞 × ${(k.weights || [0.1, 0.2, 0.3, 0.4])[1]} + 收藏 × ${(k.weights || [0.1, 0.2, 0.3, 0.4])[2]} + 转发 × ${(k.weights || [0.1, 0.2, 0.3, 0.4])[3]}）÷ 合作价格</p>${
         ranked.length
-          ? table(
+          ? paged(ranked, "kolRankPage", "合作效率排名", 10, c.ui, (items, offset) => table(
               [
                 "排名",
                 "账户 / 原始行",
@@ -707,8 +737,8 @@ function kolPage(c) {
                 "转发",
                 "得分",
               ],
-              ranked.map((r, i) => [
-                i < 3 ? '<span class="heat">' + (i + 1) + "</span>" : i + 1,
+              items.map((r, i) => [
+                i + offset < 3 ? '<span class="heat">' + (i + offset + 1) + "</span>" : i + offset + 1,
                 e(r.account) + " · " + r.row,
                 e(r.platform),
                 link(r.url, "查看"),
@@ -719,7 +749,7 @@ function kolPage(c) {
                 fmt(r.shares),
                 "<b>" + r.score.toFixed(2) + "</b>",
               ]),
-            )
+            ))
           : empty("等待可比合作", "已结案且成本、加权指标完整的合作进入排名。")
       }`,
     ) +
@@ -743,17 +773,17 @@ function kolPage(c) {
     (wait.length
       ? panel(
           "进行中及待补数据",
-          table(
+          paged(wait, "kolWaitPage", "待补合作数据", 5, c.ui, (items) => table(
             ["账户", "平台", "合作状态", "原始行", "原因", "备注"],
-            wait.map((r) => [
+            items.map((r) => [
               e(r.account),
               e(r.platform),
               e(r.status),
               r.row,
               e(r.reason),
-              e(r.note),
+              tableText(r.note, "kol-note:" + r.row),
             ]),
-          ),
+          )),
         )
       : "")
   );

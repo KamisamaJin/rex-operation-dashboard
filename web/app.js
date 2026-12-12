@@ -74,10 +74,32 @@ function setScope(v) {
   };
 }
 function draw(focusId = "") {
+  const expanded = new Set(
+    [...document.querySelectorAll("details[data-preserve][open]")].map((d) => d.dataset.preserve),
+  );
   const c = ctx();
   el("nav").innerHTML = sidebar(page, c);
   el("body").innerHTML = renderPage(page, c);
+  for (const detail of document.querySelectorAll("details[data-preserve]")) {
+    if (expanded.has(detail.dataset.preserve)) detail.open = true;
+  }
   if (focusId) el(focusId)?.focus({ preventScroll: true });
+}
+function changePage(container, requested) {
+  const groups = [...container.querySelectorAll(":scope > .page-group")];
+  if (!groups.length || !Number.isInteger(requested)) return;
+  const current = Math.max(0, Math.min(requested, groups.length - 1));
+  const size = Number(container.dataset.size), total = Number(container.dataset.count);
+  ui[container.dataset.list] = current;
+  container.dataset.current = String(current);
+  groups.forEach((group, i) => { group.hidden = i !== current; });
+  container.querySelector("[data-page-step='-1']").disabled = current === 0;
+  container.querySelector("[data-page-step='1']").disabled = current === groups.length - 1;
+  container.querySelector("[data-page-select]").value = String(current);
+  container.querySelector(".page-range").textContent =
+    `第 ${current * size + 1}–${Math.min((current + 1) * size, total)} 条，共 ${total} 条`;
+  groups[current].focus({ preventScroll: true });
+  groups[current].scrollIntoView({ block: "start" });
 }
 function noteError(err) {
   toast("操作未完成：" + err.message);
@@ -96,6 +118,8 @@ function download(name, content, type) {
 function saveKol(k) {
   sessionStorage.setItem(prefix + "kol", JSON.stringify(k));
   ui.kol = k;
+  ui.kolRankPage = 0;
+  ui.kolWaitPage = 0;
 }
 function selectSheet(sheets, n, importedAt = new Date().toISOString()) {
   const { rows } = sheets[n];
@@ -133,6 +157,10 @@ document.addEventListener("change", async (ev) => {
   const target = ev.target,
     id = target.id;
   try {
+    if (target.dataset.pageSelect) {
+      changePage(target.closest(".paged-results"), Number(target.value));
+      return;
+    }
     if (target.dataset.note) {
       data = state();
       const key = target.dataset.key;
@@ -157,6 +185,7 @@ document.addEventListener("change", async (ev) => {
     }
     if (id === "marketFilter") {
       ui.market = target.value;
+      ui.postPage = ui.undatedPage = ui.mentionPage = ui.adPage = 0;
       sessionStorage.setItem(
         prefix + "market." + scope,
         JSON.stringify(ui.market),
@@ -186,6 +215,10 @@ document.addEventListener("change", async (ev) => {
       id === "postKeyword"
     ) {
       ui[id === "postKeyword" ? "keyword" : id] = target.value;
+      if (["postKeyword", "platform", "sort", "cutoff"].includes(id)) {
+        ui.postPage = ui.undatedPage = ui.mentionPage = 0;
+      }
+      if (["group", "to", "from", "pageId", "cutoff"].includes(id)) ui.adPage = 0;
       if (id === "cutoff")
         sessionStorage.setItem(
           prefix + "cutoff." + scope,
@@ -251,6 +284,11 @@ document.addEventListener("click", async (ev) => {
     return;
   }
   try {
+    if (b.dataset.pageStep) {
+      const container = b.closest(".paged-results");
+      changePage(container, Number(container.dataset.current) + Number(b.dataset.pageStep));
+      return;
+    }
     if (b.id === "menu") {
       const on = document.body.classList.toggle("nav-open");
       b.setAttribute("aria-expanded", String(on));
@@ -258,6 +296,7 @@ document.addEventListener("click", async (ev) => {
     }
     if (b.dataset.period) {
       ui.period = Number(b.dataset.period);
+      ui.postPage = ui.undatedPage = ui.mentionPage = 0;
       localStorage.setItem(prefix + "period", JSON.stringify(ui.period));
       draw();
       document

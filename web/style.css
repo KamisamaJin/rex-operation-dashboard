@@ -592,6 +592,48 @@ details summary {
 .more-list[open] .when-open {
   display: inline;
 }
+.more-copy {
+  margin: 4px 0 10px;
+}
+.more-copy .copy-full {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.page-group[hidden] {
+  display: none;
+}
+html[data-ready="true"] .no-ready-fallback {
+  display: none;
+}
+.page-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.page-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.page-buttons select {
+  width: auto;
+  padding: 5px 30px 5px 8px;
+}
+.page-group:focus {
+  outline: none;
+}
+.page-group:focus-visible {
+  outline: 2px solid #ae557c;
+  outline-offset: 4px;
+}
 .more-changes .changelog:first-of-type {
   border-top: 1px solid var(--line);
   margin-top: 14px;
@@ -688,6 +730,20 @@ details summary {
 }
 .tablewrap td {
   font-variant-numeric: tabular-nums;
+}
+.table-excerpt {
+  width: 22rem;
+  max-width: 65vw;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.table-excerpt h3 {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0;
+}
+.table-excerpt p {
+  margin: 0;
 }
 .heat,
 .tag {

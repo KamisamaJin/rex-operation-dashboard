@@ -114,6 +114,23 @@ try {
     }
     ok("brand-by-platform coverage, five Korean keyword sources and live social post filters");
   }
+  await go("posts");
+  const postsPage = p.locator('[data-list="postPage"]');
+  if (await postsPage.count()) {
+    assert.equal(await postsPage.locator(".post:visible").count(), 5);
+    await postsPage.locator("[data-page-select]").selectOption("1");
+    const longPost = postsPage.locator(".page-group:not([hidden]) .more-copy").first();
+    if (await longPost.count()) await longPost.locator("summary").click();
+    await postsPage.locator(".page-group:not([hidden]) [data-basket]").first().click();
+    assert.equal(await postsPage.getAttribute("data-current"), "1");
+    assert.equal(await p.locator(".briefitem").count(), 1);
+    if (await longPost.count()) assert.equal(await longPost.getAttribute("open"), "");
+    await p.locator(".briefitem [data-basket]").first().click();
+    assert.equal(await postsPage.getAttribute("data-current"), "1");
+    await p.locator("#sort").selectOption("latest");
+    assert.equal(await postsPage.getAttribute("data-current"), "0");
+  }
+  ok("content pagination, expanded text and basket survive redraw");
   await go("ads");
   await p.locator("#to").selectOption({ index: 0 });
   await has("table", "平台显示");
@@ -122,6 +139,21 @@ try {
   await p.locator("#group").selectOption({ label: "J.ESTINA · 韩国" });
   await p.locator("#to").selectOption({ index: 0 });
   await has(".ad", "J Week");
+  if (adSources.includes("BLUE ELEPHANT · 韩国")) {
+    await p.locator("#group").selectOption({ label: "BLUE ELEPHANT · 韩国" });
+    const adsPage = p.locator('[data-list="adPage"]');
+    if (await adsPage.count()) {
+      assert.equal(await adsPage.locator(".ad:visible").count(), 5);
+      await adsPage.locator("[data-page-step='1']").click();
+      assert.match(await adsPage.locator(".page-range").innerText(), /6–10/);
+    }
+    await p.locator("#group").selectOption({ label: "J.ESTINA · 韩国" });
+  }
+  const longAd = p.locator(".ad:visible .more-copy").first();
+  if (await longAd.count()) {
+    await longAd.locator("summary").click();
+    assert.ok((await longAd.locator(".copy-full").innerText()).length > 180);
+  }
   await p.locator("#prompt").click();
   assert.match(
     await p.evaluate(() => navigator.clipboard.readText()),
@@ -180,7 +212,7 @@ try {
   assert.match(exported, /原帖：https:/);
   assert.match(exported, /开头手法：产品特写/);
   assert.match(exported, /本品牌改编方向：比较包内收纳/);
-  await p.locator("[data-basket][aria-pressed=true]").first().click();
+  await p.locator(".briefitem [data-basket]").first().click();
   assert.equal(await p.locator("#exportBrief").isDisabled(), true);
   ok("post filters, speed, persistent basket, brief export and removal");
   await go("data");
@@ -315,6 +347,7 @@ try {
   await p.locator("#quote button").click();
   await has("#quoteResult", "0.60");
   await shot("kol-populated");
+  await p.locator(".kol-mapping > summary").click();
   await p.locator("#kolMapping details summary").click();
   await p.locator("[name=w0]").fill("90");
   await p.locator("#kolMapping button").click();
@@ -334,8 +367,34 @@ try {
   await p.locator("#kolSheet").selectOption("1");
   await p.locator("#kolMapping button").click();
   await has("table", "乙表 · 3");
+  const largeKol = [
+    kolCsv.split("\r\n")[0],
+    ...Array.from({ length: 13 }, (_, i) => `可比${i + 1},IG,https://example.com/${i},100,1000,50,20,10,已结案,KRW,发布后 7 天,`),
+    ...Array.from({ length: 12 }, (_, i) => `待补${i + 1},IG,,100,,,,,进行中,KRW,,${"较长的合作备注".repeat(30)}`),
+  ].join("\r\n");
+  await p.locator("#kolFile").setInputFiles(file("many.csv", largeKol, "text/csv"));
+  await p.locator("#kolMapping button").click();
+  const rankPage = p.locator('[data-list="kolRankPage"]');
+  const waitPage = p.locator('[data-list="kolWaitPage"]');
+  assert.equal(await rankPage.locator("tbody tr:visible").count(), 10);
+  assert.equal(await waitPage.locator("tbody tr:visible").count(), 5);
+  await p.locator(".kol-mapping > summary").click();
+  await p.locator('#kolMapping [name="window"]').fill("尚未保存的窗口");
+  await rankPage.locator("[data-page-select]").selectOption("1");
+  assert.equal(await rankPage.locator("tbody tr:visible").first().locator("td").first().innerText(), "11");
+  assert.equal(await p.locator('#kolMapping [name="window"]').inputValue(), "尚未保存的窗口");
+  assert.equal(await p.locator("#quoteRow option").count(), 13);
+  await p.locator("#quoteRow").selectOption("14");
+  await p.locator("#quote [name=price]").fill("200");
+  await waitPage.locator("[data-page-step='1']").click();
+  assert.equal(await p.locator("#quote [name=price]").inputValue(), "200");
+  await p.locator("#quote button").click();
+  await has("#quoteResult", "0.60");
+  const longNote = waitPage.locator(".page-group:not([hidden]) .more-copy").first();
+  await longNote.locator("summary").click();
+  assert.equal(await longNote.getAttribute("open"), "");
   ok(
-    "CSV, multiline data model, XLSX multi-sheet import, raw rows, private ranking, weights, quote",
+    "CSV/XLSX import, paged ranking and pending rows, private mapping, weights and quote",
   );
   await p.locator("#scope").selectOption("public");
   await go("index");
@@ -378,6 +437,14 @@ try {
       if (await more.count()) {
         await more.locator("summary").click();
         assert.equal(await more.getAttribute("open"), "");
+      }
+    }
+    if (pg === "posts") {
+      const list = nojs.locator('[data-list="postPage"]');
+      if (await list.count()) {
+        assert.equal(await list.locator(".post:visible").count(), 5);
+        await list.locator(".no-ready-fallback > summary").click();
+        assert.ok((await list.locator(".post:visible").count()) > 5);
       }
     }
   }
