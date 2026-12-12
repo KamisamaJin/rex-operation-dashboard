@@ -30,23 +30,23 @@
     },
     {
       "rank": 6,
+      "term": "가디건",
+      "url": "https://display.wconcept.co.kr/search?keyword=%EA%B0%80%EB%94%94%EA%B1%B4&type=popular"
+    },
+    {
+      "rank": 7,
       "term": "브이넥니트",
       "url": "https://display.wconcept.co.kr/search?keyword=%EB%B8%8C%EC%9D%B4%EB%84%A5%EB%8B%88%ED%8A%B8&type=popular"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "term": "무스탕",
       "url": "https://display.wconcept.co.kr/search?keyword=%EB%AC%B4%EC%8A%A4%ED%83%95&type=popular"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "term": "하객룩",
       "url": "https://display.wconcept.co.kr/search?keyword=%ED%95%98%EA%B0%9D%EB%A3%A9&type=popular"
-    },
-    {
-      "rank": 9,
-      "term": "가디건",
-      "url": "https://display.wconcept.co.kr/search?keyword=%EA%B0%80%EB%94%94%EA%B1%B4&type=popular"
     },
     {
       "rank": 10,
@@ -54,5 +54,5 @@
       "url": "https://display.wconcept.co.kr/search?keyword=%EC%9B%90%ED%94%BC%EC%8A%A4&type=popular"
     }
   ],
-  "observed_at": "2026-12-12T00:58:25+00:00"
+  "observed_at": "2026-12-12T12:21:31+00:00"
 }

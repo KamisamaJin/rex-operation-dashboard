@@ -11,6 +11,18 @@
   "attempted": 12,
   "articles": [
     {
+      "url": "https://brunch.co.kr/@workingmombee/211",
+      "title": "70% 세일에 속지 말자!",
+      "published_at": "2026-12-12T11:37:22+09:00",
+      "topics": [
+        "가방"
+      ],
+      "tags": [
+        "가방",
+        "세일"
+      ]
+    },
+    {
       "url": "https://brunch.co.kr/@74cb812e4bf6400/11",
       "title": "휴대폰과 카드지갑, 미니백이 지키는 선",
       "published_at": "2026-12-12T09:37:19+09:00",
@@ -33,32 +45,6 @@
       "tags": [
         "가방",
         "재미"
-      ]
-    },
-    {
-      "url": "https://brunch.co.kr/@b3546268120f4d2/42",
-      "title": "(동시) 엉거주춤 고백",
-      "published_at": "2026-12-12T00:11:46+09:00",
-      "topics": [
-        "가방"
-      ],
-      "tags": [
-        "가방",
-        "고백",
-        "은행나무"
-      ]
-    },
-    {
-      "url": "https://brunch.co.kr/@3aa0d425355843c/12",
-      "title": "(시) 넉넉하고 쾌활한 놀이",
-      "published_at": "2026-12-11T19:11:27+09:00",
-      "topics": [
-        "안경"
-      ],
-      "tags": [
-        "놀이",
-        "세월",
-        "안경"
       ]
     },
     {
@@ -87,6 +73,19 @@
       ]
     },
     {
+      "url": "https://brunch.co.kr/@dove1219/39",
+      "title": "완판시킵니다, 정직하게",
+      "published_at": "2026-12-10T18:00:07+09:00",
+      "topics": [
+        "안경"
+      ],
+      "tags": [
+        "안경",
+        "엘리베이터",
+        "진실"
+      ]
+    },
+    {
       "url": "https://brunch.co.kr/@tubetint/1214",
       "title": " 20년대 진정한 뷰티 혁명가 콜린 무어",
       "published_at": "2026-12-08T07:23:10+09:00",
@@ -101,7 +100,7 @@
     {
       "url": "https://brunch.co.kr/@4ee2725c71714e2/1210",
       "title": "落詩(낙서 또는 詩) - 276",
-      "published_at": "2026-12-04T10:32:28+09:00",
+      "published_at": "2026-12-04T10:32:28.638000+09:00",
       "topics": [
         "헤어스타일"
       ],
@@ -165,6 +164,11 @@
   ],
   "entries": [
     {
+      "term": "세일",
+      "count": 1,
+      "url": "https://brunch.co.kr/@workingmombee/211"
+    },
+    {
       "term": "가죽",
       "count": 1,
       "url": "https://brunch.co.kr/@74cb812e4bf6400/11"
@@ -180,26 +184,6 @@
       "url": "https://brunch.co.kr/@yminsight/169"
     },
     {
-      "term": "고백",
-      "count": 1,
-      "url": "https://brunch.co.kr/@b3546268120f4d2/42"
-    },
-    {
-      "term": "은행나무",
-      "count": 1,
-      "url": "https://brunch.co.kr/@b3546268120f4d2/42"
-    },
-    {
-      "term": "놀이",
-      "count": 1,
-      "url": "https://brunch.co.kr/@3aa0d425355843c/12"
-    },
-    {
-      "term": "세월",
-      "count": 1,
-      "url": "https://brunch.co.kr/@3aa0d425355843c/12"
-    },
-    {
       "term": "마음",
       "count": 1,
       "url": "https://brunch.co.kr/@692e27c592d443b/225"
@@ -213,6 +197,16 @@
       "term": "AI",
       "count": 1,
       "url": "https://brunch.co.kr/@showpd/296"
+    },
+    {
+      "term": "엘리베이터",
+      "count": 1,
+      "url": "https://brunch.co.kr/@dove1219/39"
+    },
+    {
+      "term": "진실",
+      "count": 1,
+      "url": "https://brunch.co.kr/@dove1219/39"
     },
     {
       "term": "보브",
@@ -267,5 +261,5 @@
   ],
   "topic_failures": [],
   "article_failures": 0,
-  "observed_at": "2026-12-12T00:58:48+00:00"
+  "observed_at": "2026-12-12T12:21:55+00:00"
 }
