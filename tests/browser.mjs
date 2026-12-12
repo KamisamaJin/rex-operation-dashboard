@@ -118,14 +118,7 @@ try {
   const postsPage = p.locator('[data-list="postPage"]');
   if (await postsPage.count()) {
     assert.equal(await postsPage.locator(".post:visible").count(), 5);
-    await postsPage.locator("[data-page-select]").selectOption("1");
-    console.log("PAGE_SELECTION", await postsPage.evaluate((list) => ({
-      current: list.dataset.current,
-      value: list.querySelector("[data-page-select]").value,
-      ready: document.documentElement.dataset.ready,
-      toast: document.querySelector("#toast").textContent,
-      groups: [...list.querySelectorAll(":scope > .page-group")].filter((group) => !group.hidden).map((group) => group.dataset.index),
-    })), errors);
+    await postsPage.locator("[data-page-select]").selectOption({ value: "1" });
     assert.equal(await postsPage.getAttribute("data-current"), "1", "page selection");
     const longPost = postsPage.locator(".page-group:not([hidden]) .more-copy").first();
     if (await longPost.count()) await longPost.locator("summary").click();
@@ -389,7 +382,7 @@ try {
   assert.equal(await waitPage.locator("tbody tr:visible").count(), 5);
   await p.locator(".kol-mapping > summary").click();
   await p.locator('#kolMapping [name="window"]').fill("尚未保存的窗口");
-  await rankPage.locator("[data-page-select]").selectOption("1");
+  await rankPage.locator("[data-page-select]").selectOption({ value: "1" });
   assert.equal(await rankPage.locator("tbody tr:visible").first().locator("td").first().innerText(), "11");
   assert.equal(await p.locator('#kolMapping [name="window"]').inputValue(), "尚未保存的窗口");
   assert.equal(await p.locator("#quoteRow option").count(), 13);
