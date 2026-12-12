@@ -1,49 +1,49 @@
 {
-  "at": "2026-12-12T02:05:56.257197+00:00",
+  "at": "2026-12-12T02:29:06.431439+00:00",
   "source": "YouTube",
   "error": "",
   "checks": [
     {
       "brand": "GENTLE MONSTER",
       "id": "UCzsa6G23UA7EzsZJWiucwBw",
-      "at": "2026-12-12T02:05:52+00:00",
+      "at": "2026-12-12T02:29:05+00:00",
       "ok": true,
-      "last_success": "2026-12-12T02:05:56.253Z"
+      "last_success": "2026-12-12T02:29:06.428Z"
     },
     {
       "brand": "J.ESTINA",
       "id": "UC7e-MHte0nu3HkFxJfsTGZQ",
-      "at": "2026-12-12T02:05:53+00:00",
+      "at": "2026-12-12T02:29:05+00:00",
       "ok": true,
-      "last_success": "2026-12-12T02:05:56.253Z"
+      "last_success": "2026-12-12T02:29:06.428Z"
     },
     {
       "brand": "STAND OIL",
       "id": "UCAkLbLYYdIbW49uw5bmVUlg",
-      "at": "2026-12-12T02:05:53+00:00",
+      "at": "2026-12-12T02:29:05+00:00",
       "ok": true,
-      "last_success": "2026-12-12T02:05:56.253Z"
+      "last_success": "2026-12-12T02:29:06.428Z"
     },
     {
       "brand": "PICCASSO BRUSH",
       "id": "UC4_-vbeZN3B3W5EfTzz-9sA",
-      "at": "2026-12-12T02:05:54+00:00",
+      "at": "2026-12-12T02:29:06+00:00",
       "ok": true,
-      "last_success": "2026-12-12T02:05:56.253Z"
+      "last_success": "2026-12-12T02:29:06.428Z"
     },
     {
       "brand": "VODANA",
       "id": "UCUfgUzQDy7fTWd_64OMiXwA",
-      "at": "2026-12-12T02:05:54+00:00",
+      "at": "2026-12-12T02:29:06+00:00",
       "ok": true,
-      "last_success": "2026-12-12T02:05:56.253Z"
+      "last_success": "2026-12-12T02:29:06.428Z"
     },
     {
       "brand": "STONEHENgE",
       "id": "UC6HxuvGkgRPQxi9be95ldfg",
-      "at": "2026-12-12T02:05:55+00:00",
+      "at": "2026-12-12T02:29:06+00:00",
       "ok": true,
-      "last_success": "2026-12-12T02:05:56.253Z"
+      "last_success": "2026-12-12T02:29:06.428Z"
     }
   ]
 }
