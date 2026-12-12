@@ -119,6 +119,13 @@ try {
   if (await postsPage.count()) {
     assert.equal(await postsPage.locator(".post:visible").count(), 5);
     await postsPage.locator("[data-page-select]").selectOption("1");
+    console.log("PAGE_SELECTION", await postsPage.evaluate((list) => ({
+      current: list.dataset.current,
+      value: list.querySelector("[data-page-select]").value,
+      ready: document.documentElement.dataset.ready,
+      toast: document.querySelector("#toast").textContent,
+      groups: [...list.querySelectorAll(":scope > .page-group")].filter((group) => !group.hidden).map((group) => group.dataset.index),
+    })), errors);
     assert.equal(await postsPage.getAttribute("data-current"), "1", "page selection");
     const longPost = postsPage.locator(".page-group:not([hidden]) .more-copy").first();
     if (await longPost.count()) await longPost.locator("summary").click();
