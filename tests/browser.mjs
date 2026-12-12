@@ -21,7 +21,12 @@ const ctx = await browser.newContext({
 const p = await ctx.newPage();
 p.setDefaultTimeout(6500);
 const errors = [];
+const requestedModules = [];
 p.on("pageerror", (e) => errors.push(e.message));
+p.on("request", (request) => {
+  const u = new URL(request.url());
+  if (u.pathname.endsWith(".js")) requestedModules.push(u);
+});
 const files = ["index", "topics", "posts", "ads", "kol", "data"];
 const shots = "output/playwright";
 await mkdir(shots, { recursive: true });
@@ -60,6 +65,16 @@ try {
     assert.equal(await p.locator("h1").count(), 1);
     assert.ok((await textOf("h1")).length);
     assert.equal(await p.locator('[aria-current="page"]').count(), 1);
+    if (page === "index") {
+      const script = new URL(await p.locator('script[type="module"]').getAttribute("src"), base);
+      const style = new URL(await p.locator('link[rel="stylesheet"]').getAttribute("href"), base);
+      const version = script.searchParams.get("v");
+      assert.match(version || "", /^[a-f0-9]{12}$/);
+      assert.equal(style.searchParams.get("v"), version);
+      for (const name of ["app.js", "view.js", "model.js", "icons.js", "files.js"]) {
+        assert.ok(requestedModules.some(u => u.pathname.endsWith("/" + name) && u.searchParams.get("v") === version));
+      }
+    }
     await shot("desktop-" + page);
   }
   const daily = p.locator("section").filter({ has: p.getByRole("heading", { name: "韩国市场每日采集" }) });

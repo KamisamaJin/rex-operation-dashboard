@@ -2,9 +2,9 @@ import {
   readFile,
   readdir,
   mkdir,
-  copyFile,
   writeFile,
 } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { resolve, join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -18,6 +18,16 @@ import { logo } from "../web/icons.js";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "dist");
 await mkdir(out, { recursive: true });
+const assets = await Promise.all((await readdir(join(root, "web"))).sort().map(async (name) => ({
+  name, content: await readFile(join(root, "web", name)),
+})));
+const hash = createHash("sha256");
+for (const asset of assets) {
+  hash.update(asset.name);
+  hash.update("\0");
+  hash.update(asset.content);
+}
+const assetVersion = hash.digest("hex").slice(0, 12);
 let snapshots = [];
 const raw = [];
 for (const name of (await readdir(join(root, "data/public")))
@@ -80,9 +90,16 @@ const seed = {
 };
 await writeFile(join(out, "observations.json"), JSON.stringify(seed));
 for (const page of Object.keys(pages))
-  await writeFile(join(out, page + ".html"), shell(page, seed));
-for (const f of await readdir(join(root, "web")))
-  await copyFile(join(root, "web", f), join(out, f));
+  await writeFile(join(out, page + ".html"), shell(page, seed, assetVersion));
+for (const asset of assets) {
+  const content = asset.name.endsWith(".js")
+    ? asset.content.toString("utf8").replace(
+        /(from\s+["'])(\.\/[^"']+\.js)(["'])/g,
+        (_, prefix, path, suffix) => prefix + path + "?v=" + assetVersion + suffix,
+      )
+    : asset.content;
+  await writeFile(join(out, asset.name), content);
+}
 await writeFile(
   join(out, "mark.svg"),
   logo.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" '),
