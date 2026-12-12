@@ -43,6 +43,11 @@ const last =
     .filter((s) => s.accounts?.length)
     .sort((a, b) => a.observed_at.localeCompare(b.observed_at))
     .at(-1) || {};
+const accountHistory = new Map();
+for (const snapshot of raw.filter((s) => s.accounts?.length).sort((a, b) => a.observed_at.localeCompare(b.observed_at))) {
+  for (const account of snapshot.accounts)
+    accountHistory.set(account.id, { ...account, last_success: snapshot.observed_at });
+}
 let status = {};
 try {
   status = JSON.parse(
@@ -69,7 +74,7 @@ const seed = {
     competitors: brands.map((a) => a.name).join("、"),
     keywords: last.terms?.join("、") || "",
   },
-  accounts: last.accounts || [],
+  accounts: [...accountHistory.values()],
   coverage: last.coverage || "",
   prompts,
 };

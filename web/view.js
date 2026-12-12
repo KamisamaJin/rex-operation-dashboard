@@ -238,7 +238,8 @@ function spotlight(c) {
 function health(c) {
   if (c.scope === "public" && !c.ui.cutoff && c.seed.social?.checks?.length) {
     const checks = c.seed.social.checks;
-    const youtube = c.seed.status?.error ? "更新失败" : "已有观测";
+    const channels = c.seed.status?.checks || [];
+    const youtube = channels.length ? channels.filter(r => r.ok).length + " / " + channels.length + " 频道已更新" : (c.seed.status?.error ? "更新失败" : "已有观测");
     const row = (platform, label, ok) => `<div><span class="point ${ok ? "ok" : ""}"></span><b>${e(platform)}</b><small>${e(label)}</small></div>`;
     return '<div class="healthlist">' + row("YouTube", youtube, !c.seed.status?.error)
       + ["Instagram", "TikTok", "Meta 广告"].map((p) => {
@@ -247,7 +248,7 @@ function health(c) {
         const count = current.length;
         const mentions = current.filter(r => r.method?.includes("品牌提及")).length;
         return row(p, mentions ? `${count - mentions} 个官号 · ${mentions} 个品牌提及` : `${count} / ${group.length} 品牌已更新`, count === group.length);
-      }).join("") + "</div>" + (c.seed.status?.error ? '<p class="notice">YouTube 最近采集失败 · ' + e(c.seed.status.error) + "</p>" : "");
+      }).join("") + "</div>" + (c.seed.status?.error ? '<p class="notice">YouTube · ' + e(c.seed.status.error) + "</p>" : "") + freshness(c);
   }
   const sources = [
     ...new Set(c.snaps.flatMap((s) => s.posts.map((p) => p.platform))),
@@ -265,19 +266,44 @@ function health(c) {
     )
     .join(
       "",
-    )}<div><span class="point ${c.snaps.some((s) => s.ad_checks.length || s.ads.length) ? "ok" : ""}"></span><b>Meta 广告</b><small>${c.snaps.some((s) => s.ad_checks.length || s.ads.length) ? "已有快照" : "待导入"}</small></div></div>${c.scope === "public" && c.seed.status?.error ? `<p class="notice">最近采集失败 · ${e(stamp(c.seed.status.at, c.tz))} · ${e(c.seed.status.error)}</p>` : ""}`;
+    )}<div><span class="point ${c.snaps.some((s) => s.ad_checks.length || s.ads.length) ? "ok" : ""}"></span><b>Meta 广告</b><small>${c.snaps.some((s) => s.ad_checks.length || s.ads.length) ? "已有快照" : "待导入"}</small></div></div>${c.scope === "public" && c.seed.status?.error ? `<p class="notice">最近采集失败 · ${e(stamp(c.seed.status.at, c.tz))} · ${e(c.seed.status.error)}</p>` : ""}${freshness(c)}`;
+}
+function freshness(c) {
+  if (c.scope !== "public" || c.ui.cutoff) return "";
+  const sources = [["YouTube", c.seed.status?.at], ["社媒", c.seed.social?.at],
+    ...Object.entries(c.seed.searchStatus || {}).map(([name, value]) => [name, value.at])];
+  const now = Date.now();
+  const today = localDay(new Date(now).toISOString(), "Asia/Seoul");
+  const deadline = Date.parse(today + "T09:17:00+09:00");
+  const overdue = sources.filter(([, at]) => {
+    if (!at) return now >= deadline;
+    const observed = Date.parse(at);
+    return !Number.isFinite(observed) || now - observed > 26 * 3600000 ||
+      (now >= deadline && localDay(at, "Asia/Seoul") !== today);
+  });
+  return overdue.length ? '<p class="notice">计划更新延迟或超过 26 小时未采集 · ' +
+    overdue.map(([name, at]) => e(name) + "（" + e(at && Number.isFinite(Date.parse(at)) ? stamp(at, "Asia/Seoul") : "尚无有效记录") + "）").join("、") + "</p>" : "";
+}
+function youtubeCoverage(c) {
+  const checks = c.seed.status?.checks;
+  if (c.scope !== "public" || !checks?.length) return "";
+  return panel("YouTube 频道采集", table(["品牌", "本轮结果", "最近成功（韩国时间）"], checks.map(r => [
+    e(r.brand), e(r.ok ? "已更新" : r.reason), e(stamp(r.last_success, "Asia/Seoul")),
+  ])), '<span class="meta">采集 ' + e(stamp(c.seed.status.at, "Asia/Seoul")) + "</span>");
 }
 function socialCoverage(c) {
   if (c.scope !== "public" || !c.seed.social?.checks?.length) return "";
   const mode = c.seed.social.mode === "free" ? "仅免费来源" : "免费来源优先，缺失时可使用已配置的 ScrapeCreators 额度";
-  return panel("韩国市场每日采集", identityReview(c) + '<p>每日韩国时间 08:17 调度。' + (c.seed.social.mode ? e(mode) + "。" : "") + '互动指标为公开累计值。广告筛选投放国家 KR 和在投状态。数量缺失时保留空值。</p>' +
+  return panel("韩国市场每日采集", identityReview(c) + '<p>计划每日韩国时间 08:17 采集，实际时间受调度影响。' + (c.seed.social.mode ? e(mode) + "。" : "") + '互动指标为公开累计值。广告筛选投放国家 KR 和在投状态。数量缺失时保留空值。</p>' +
     table(["品牌", "平台", "核查对象", "本轮结果", "最近成功（韩国时间）"], c.seed.social.checks.map((r) => {
       const id = r.identity;
       const target = !id ? "待确认" : r.platform === "Meta 广告" ? link(metaLibraryUrl(id), id) :
         link(r.platform === "Instagram" ? "https://www.instagram.com/" + encodeURIComponent(id) + "/" : "https://www.tiktok.com/@" + encodeURIComponent(id), "@" + id);
       const result = r.examined == null ? r.samples + " 条" : "检查 " + r.examined + " 条，命中 " + r.samples + " 条";
       const earlier = r.last_success && localDay(r.last_success, "Asia/Seoul") !== localDay(c.seed.social.at, "Asia/Seoul");
-      const label = r.state === "ok" ? (earlier ? "沿用上次 · " : "") + (r.provider || "ScrapeCreators") + " · " + (r.method || "已采样") + " · " + result : r.reason;
+      const rejected = Object.values(r.diagnostics?.rejected || {}).reduce((sum, count) => sum + count, 0);
+      const label = (r.state === "ok" ? (earlier ? "沿用上次 · " : "") + (r.provider || "ScrapeCreators") + " · " + (r.method || "已采样") + " · " + result : (r.state === "unverified" ? "待核实 · " : "") + r.reason) +
+        (rejected && r.state === "ok" ? " · 待核 " + rejected + " 条" : "");
       return [e(r.brand), e(r.platform), target, e(label) + (r.undated_count ? ' · <a href="posts.html#undated-tiktok">' + e(r.undated_count) + " 条待核发布日期</a>" : ""), e(stamp(r.last_success, "Asia/Seoul"))];
     })) + '<p class="meta">本轮结束 ' + e(stamp(c.seed.social.at, "Asia/Seoul")) + "</p>");
 }
@@ -296,7 +322,7 @@ function portalBoards(c, compact = false) {
   const cards = sources.filter(([key]) => !compact || ["naver", "daum"].includes(key)).map(([key, source, title, explanation]) => {
     const board = boards.find((b) => b.source === source);
     const status = c.seed.searchStatus?.[key];
-    const notice = !cutoff && status?.ok === false ? '<p class="notice">本轮读取失败 · ' + e(stamp(status.at, c.tz)) + '</p>' : "";
+    const notice = !cutoff && status?.ok === false ? '<p class="notice">' + (status.partial ? "本轮部分更新" : "本轮读取失败") + ' · ' + e(stamp(status.at, c.tz)) + (status.reason ? " · " + e(status.reason) : "") + '</p>' : "";
     if (!board) return panel(source + " · " + title, notice + empty("此时间尚无观测", "可切换到最新观测。"));
     const when = source === "Daum" ? board.period.replace("오늘 ", "当日 ").replace(" 기준", "（韩国时间）") : board.period;
     const entries = compact ? board.entries.slice(0, 3) : board.entries;
@@ -474,7 +500,7 @@ function postsPage(c) {
     ) +
     (undated.size ? '<div id="undated-tiktok">' + panel("TikTok 发布日期待核", '<p>官方主页展示了这些视频。核实发布日期后，将计入相应日期的内容统计。</p>' +
       table(["来源", "视频原帖", "播放", "最近观测"], [...undated.values()])) + '</div>' : "") +
-    (mentions.length ? panel("TikTok 品牌提及", identityReview(c) + '<p>韩国地区检索，按韩文品牌名核对文案。下表保留视频的实际作者。</p>' +
+    (mentions.length ? panel("TikTok 品牌提及", identityReview(c) + '<p>使用韩国代理检索，按韩文品牌名核对文案。下表保留视频的实际作者，发布者和受众地区未经筛选。</p>' +
       (mentionRows.length ? table(["品牌", "实际作者", "发布日期", "播放", "原帖"], mentionRows.map((p) => [
         e(p.tracked_brand), e(p.account), e(localDay(p.published_at, c.tz)), fmt(p.views), link(p.url, p.text || "查看视频")
       ])) : empty("本周期内没有收录的提及", "可切换观测周期或历史时间。"))) : "") +
@@ -768,7 +794,7 @@ function dataPage(c) {
         )
         .join("")}</div><button class="btn primary">保存配置</button></form>`,
     ) +
-    panel("数据接入状态", health(c)) + socialCoverage(c) +
+    panel("数据接入状态", health(c)) + youtubeCoverage(c) + socialCoverage(c) +
     (c.scope === "public"
       ? panel(
           "观测品牌与选样依据",

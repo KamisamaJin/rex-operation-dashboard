@@ -54,6 +54,7 @@ jobs:
         run: python3 scripts/collect_search.py
       - name: Test and build the verified dashboard
         run: |
+          python3 -m unittest discover -s tests -p 'test_*.py'
           npm test
           npm run build
       - name: Verify desktop, mobile and static reports
@@ -104,8 +105,24 @@ jobs:
       - name: Publish verified report
         id: publish
         uses: actions/deploy-pages@v4
-      - name: Surface an upstream collection failure
-        if: needs.build.outputs.collection == 'failure' || needs.build.outputs.social == 'failure' || needs.build.outputs.search == 'failure'
+  source-health:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report each data source
+        env:
+          YOUTUBE: ${{ needs.build.outputs.collection }}
+          SOCIAL: ${{ needs.build.outputs.social }}
+          SEARCH: ${{ needs.build.outputs.search }}
         run: |
-          echo '::error::The verified previous observations were published with a source failure notice.'
-          exit 1
+          failed=0
+          for source in YOUTUBE SOCIAL SEARCH; do
+            result="${!source}"
+            echo "$source: $result"
+            if [ "$result" = "failure" ]; then
+              echo "::error::$source collection needs attention. See the build job for details."
+              failed=1
+            fi
+          done
+          exit "$failed"

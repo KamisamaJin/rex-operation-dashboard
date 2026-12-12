@@ -6,12 +6,11 @@ import os
 import re
 import sys
 import tempfile
-import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.request import Request
 from xml.etree import ElementTree
+from public_http import read_public
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,19 +51,10 @@ def request_feed(channel_id):
     feed_url = "https://www.youtube.com/feeds/videos.xml?channel_id=" + channel_id
     request = Request(feed_url, headers={"User-Agent": "operation-dashboard-public-observer/1",
                                         "Accept": "application/atom+xml, application/xml"})
-    for attempt in range(3):
-        try:
-            with urlopen(request, timeout=25) as response:
-                feed = ElementTree.parse(response).getroot()
-            if feed.tag != f"{{{NS['atom']}}}feed":
-                raise ValueError(f"{channel_id}: response was not an Atom feed")
-            return feed, feed_url
-        except (HTTPError, URLError, TimeoutError) as exc:
-            if isinstance(exc, HTTPError) and exc.code not in (408, 429, 500, 502, 503, 504):
-                raise
-            if attempt == 2:
-                raise
-            time.sleep(2 ** attempt)
+    feed = ElementTree.fromstring(read_public(request))
+    if feed.tag != f"{{{NS['atom']}}}feed":
+        raise ValueError(f"{channel_id}: response was not an Atom feed")
+    return feed, feed_url
 
 
 def keywords(caption):
@@ -99,27 +89,37 @@ def video(entry, channel):
     }
 
 
-def collect(channels, region):
+def collect(channels, region, checks=None):
     accounts, posts = [], {}
     channel_ids = [c["id"] for c in channels]
     if not channel_ids or len(set(channel_ids)) != len(channel_ids):
         raise ValueError("Provide a nonempty list of unique channels")
-    for channel in channels:
-        channel_id = channel["id"]
+    for channel_id in channel_ids:
         if not re.fullmatch(r"UC[A-Za-z0-9_-]{22}", channel_id):
             raise ValueError(f"Invalid YouTube channel ID: {channel_id}")
-        feed, url = request_feed(channel_id)
-        profile_url = "https://www.youtube.com/channel/" + channel_id
-        if feed.findtext("atom:author/atom:uri", namespaces=NS) != profile_url:
-            raise ValueError(f"{channel_id}: feed did not match verified channel")
-        entries = feed.findall("atom:entry", NS)
-        if not entries:
-            raise ValueError(f"{channel_id}: empty feed, unable to confirm current coverage")
-        for entry in entries:
-            row = video(entry, channel)
+    for channel in channels:
+        channel_id = channel["id"]
+        attempted = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        try:
+            feed, url = request_feed(channel_id)
+            profile_url = "https://www.youtube.com/channel/" + channel_id
+            if feed.findtext("atom:author/atom:uri", namespaces=NS) != profile_url:
+                raise ValueError(f"{channel_id}: feed did not match verified channel")
+            entries = feed.findall("atom:entry", NS)
+            if not entries:
+                raise ValueError(f"{channel_id}: empty feed, unable to confirm current coverage")
+            channel_posts = [video(entry, channel) for entry in entries]
+        except (OSError, ValueError, KeyError, TypeError, ElementTree.ParseError) as exc:
+            if checks is None:
+                raise
+            checks.append(dict(brand=channel["name"], id=channel_id, at=attempted, ok=False, reason=str(exc)[:160]))
+            continue
+        for row in channel_posts:
             posts[row["id"]] = row
         accounts.append({**channel, "handle": channel["name"], "source_url": url,
                          "profile_url": profile_url, "sample_count": len(entries)})
+        if checks is not None:
+            checks.append(dict(brand=channel["name"], id=channel_id, at=attempted, ok=True))
     observed_at = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
     return {
         "version": 1, "observed_at": observed_at, "source": "YouTube", "region": region,

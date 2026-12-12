@@ -11,7 +11,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import parse_qs, quote, unquote, urlparse
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from public_http import read_public
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 SEOUL = timezone(timedelta(hours=9))
@@ -24,8 +25,7 @@ BRUNCH_TOPICS = ("가방", "주얼리", "안경", "헤어스타일")
 
 
 def fetch(url, headers=None):
-    with urlopen(Request(url, headers=headers or {}), timeout=25) as response:
-        return response.read(5000000).decode("utf-8")
+    return read_public(Request(url, headers=headers or {})).decode("utf-8")
 
 
 def text(raw):
@@ -172,16 +172,35 @@ def brunch_article(article):
     return dict(**article, tags=sorted(set(filter(None, tags.tags))))
 
 
+def brunch_topic_attempt(topic):
+    try:
+        return topic, brunch_topic(topic), None
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return topic, [], (type(exc).__name__ + ": " + str(exc))[:120]
+
+
+def brunch_article_attempt(article):
+    try:
+        return brunch_article(article), None
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return None, (type(exc).__name__ + ": " + str(exc))[:120]
+
+
 def brunch():
     candidates = {}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        for topic, articles in zip(BRUNCH_TOPICS, pool.map(brunch_topic, BRUNCH_TOPICS)):
+        topic_failures = []
+        for topic, articles, error in pool.map(brunch_topic_attempt, BRUNCH_TOPICS):
+            if error:
+                topic_failures.append(dict(topic=topic, reason=error))
             for article in articles:
                 candidates.setdefault(article["url"], dict(**article, topics=[]))["topics"].append(topic)
-        articles = sorted(filter(None, pool.map(brunch_article, candidates.values())), key=lambda a: a["published_at"], reverse=True)
+        results = list(pool.map(brunch_article_attempt, candidates.values()))
+    article_failures = sum(error is not None for _, error in results)
+    articles = sorted((article for article, _ in results if article), key=lambda a: a["published_at"], reverse=True)
     covered = {topic for a in articles for topic in a["topics"] if topic in a["tags"]}
     if len(covered) < 2 or len(articles) < 3:
-        raise ValueError("BrunchStory 可核对的文章或话题不足")
+        raise ValueError(f"BrunchStory 仅核实 {len(articles)} 篇、{len(covered)} 个话题，话题请求失败 {len(topic_failures)} 次，文章请求失败 {article_failures} 次")
     matches = defaultdict(list)
     for article in articles:
         for tag in article["tags"]:
@@ -191,7 +210,8 @@ def brunch():
     entries.sort(key=lambda item: -item["count"])
     return dict(source="BrunchStory", url=BRUNCH + "/keyword/" + quote("주얼리"),
                 period=articles[-1]["published_at"][:10] + " 至 " + articles[0]["published_at"][:10],
-                topics=BRUNCH_TOPICS, attempted=len(candidates), articles=articles, entries=entries)
+                topics=BRUNCH_TOPICS, attempted=len(candidates), articles=articles, entries=entries,
+                topic_failures=topic_failures, article_failures=article_failures)
 
 
 def write_json(path, obj):
@@ -212,7 +232,13 @@ def main():
             record = collect()
             record["observed_at"] = observed.isoformat(timespec="seconds")
             write_json(path, record)
-            checks[key] = dict(at=record["observed_at"], ok=True)
+            topic_failures = len(record.get("topic_failures", []))
+            article_failures = record.get("article_failures", 0)
+            partial = bool(topic_failures or article_failures)
+            checks[key] = dict(at=record["observed_at"], ok=not partial)
+            if partial:
+                checks[key].update(partial=True, reason=f"话题请求失败 {topic_failures} 次，文章请求失败 {article_failures} 次")
+                print(key, "partial:", checks[key]["reason"], file=sys.stderr)
             print(key, record["period"], len(record["entries"]), "verified terms")
         except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
             checks[key] = dict(at=observed.isoformat(timespec="seconds"), ok=False, reason=str(exc)[:160])

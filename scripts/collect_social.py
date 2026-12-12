@@ -3,6 +3,7 @@ import json
 import os
 import re
 import sys
+from collections import Counter
 from functools import lru_cache
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
@@ -32,6 +33,10 @@ class SourceError(ValueError):
 
 
 class PaidUnavailable(SourceError):
+    pass
+
+
+class UnverifiedMention(SourceError):
     pass
 
 
@@ -162,6 +167,8 @@ def tiktok_embed(brand, handle, uid):
             continue
         url = f"https://www.tiktok.com/@{handle}/video/{video}"
         caption = item.get("desc") or ""
+        if not isinstance(caption, str):
+            raise SourceError("平台返回无效的视频文案")
         views = integer(item, "playCount")
         published = unixtime(item["createTime"]) if item.get("createTime") else archived_tiktok_dates().get((brand, url))
         if published:
@@ -197,47 +204,84 @@ def instagram(brand, handle):
     return list(posts.values())
 
 
-def tiktok_posts(items, brand, handle=None, uid=None, mention=None):
+def tiktok_posts(items, brand, handle=None, uid=None, mention=None, diagnostics=None):
     posts = {}
     matching = 0
+    rejected = Counter()
     for item in items:
         if not isinstance(item, dict):
             if mention:
                 continue
             raise SourceError("平台未返回有效的视频记录")
         caption = item.get("desc") or ""
+        if not isinstance(caption, str):
+            if mention:
+                rejected["文案结构无效"] += 1
+                continue
+            raise SourceError("平台返回无效的视频文案")
         if mention and not any(term in caption.casefold() for term in (mention, "j.estina", "jestina")):
             continue
         matching += 1
         author = item.get("author") or {}
+        if not isinstance(author, dict):
+            if mention:
+                rejected["缺少有效作者"] += 1
+                continue
+            raise SourceError("平台返回无效的视频作者")
         owner = str(author.get("unique_id") or "")
         video = str(item.get("aweme_id") or "")
         if mention:
             # The keyword endpoint may include creator cards and removed videos.
             raw_url = item.get("url")
             if raw_url:
+                if not isinstance(raw_url, str):
+                    rejected["链接不符"] += 1
+                    continue
                 u = urlparse(raw_url)
                 path = re.fullmatch(r"/@([\w.]+)/video/(\d+)/?", unquote(u.path))
                 if u.hostname not in ("www.tiktok.com", "tiktok.com") or not path or video != path[2]:
+                    rejected["链接不符"] += 1
                     continue
                 if owner and not matches(owner, path[1]):
+                    rejected["作者不符"] += 1
                     continue
                 owner = path[1]
-            if not re.fullmatch(r"[\w.]+", owner) or not video.isdigit() or not item.get("create_time"):
+            if not re.fullmatch(r"[\w.]+", owner):
+                rejected["缺少有效作者"] += 1
+                continue
+            if not video.isdigit():
+                rejected["视频编号无效"] += 1
+                continue
+            if not item.get("create_time"):
+                rejected["缺少发布时间"] += 1
                 continue
         elif not matches(owner, handle) or (uid and str(author.get("uid")) != uid):
             raise SourceError("返回的 TikTok 作者与观测配置不符")
         if not video.isdigit():
             raise SourceError("缺少有效 TikTok 视频编号")
         stats = item.get("statistics") or {}
-        posts[video] = dict(id="tt:" + video, platform="TikTok", account=("@" + owner if mention else brand),
-                            url=f"https://www.tiktok.com/@{owner}/video/{video}", text=caption,
-                            published_at=unixtime(item.get("create_time")), keywords=keywords(caption), kind="视频",
-                            views=integer(stats, "play_count"), likes=integer(stats, "digg_count"),
-                            comments=integer(stats, "comment_count"), shares=integer(stats, "share_count"),
-                            saves=integer(stats, "collect_count"))
+        if not isinstance(stats, dict):
+            if mention:
+                rejected["指标结构无效"] += 1
+                continue
+            raise SourceError("平台返回无效的视频指标")
+        try:
+            posts[video] = dict(id="tt:" + video, platform="TikTok", account=("@" + owner if mention else brand),
+                                url=f"https://www.tiktok.com/@{owner}/video/{video}", text=caption,
+                                published_at=unixtime(item.get("create_time")), keywords=keywords(caption), kind="视频",
+                                views=integer(stats, "play_count"), likes=integer(stats, "digg_count"),
+                                comments=integer(stats, "comment_count"), shares=integer(stats, "share_count"),
+                                saves=integer(stats, "collect_count"))
+        except SourceError:
+            if not mention:
+                raise
+            rejected["时间或指标无效"] += 1
+    if diagnostics is not None:
+        diagnostics.update(matched=matching, rejected=dict(rejected))
     if not posts and (not mention or matching):
-        raise SourceError("本次未返回可核验的公开视频")
+        detail = "，".join(f"{reason} {count}" for reason, count in rejected.items())
+        error = UnverifiedMention if mention else SourceError
+        raise error("本次未返回可核验的公开视频" + (" · " + detail if detail else ""))
     return list(posts.values())
 
 
@@ -246,7 +290,7 @@ def tiktok(brand, handle, uid=None):
     return tiktok_posts(rows(result, "aweme_list"), brand, handle, uid)
 
 
-def mentions(brand):
+def mentions(brand, diagnostics=None):
     term = "제이에스티나"
     result = api("/v1/tiktok/search/keyword", query=term, region="KR", date_posted="this-month", sort_by="date-posted", trim="true")
     hits = rows(result, "search_item_list")
@@ -257,10 +301,12 @@ def mentions(brand):
         item = hit.get("aweme_info") or hit.get("aweme") or hit
         if isinstance(item, dict) and item.get("aweme_id") and isinstance(item.get("desc"), str):
             videos.append(item)
+    if diagnostics is not None:
+        diagnostics.update(search_results=len(hits), videos=len(videos))
     if hits and not videos:
-        print("Search result shape:", sorted(hits[0])[:20] if isinstance(hits[0], dict) else type(hits[0]).__name__)
+        print("Search results did not contain videos with the expected ID and caption fields.")
         raise SourceError("检索结果结构变动，无法核查视频文案")
-    return tiktok_posts(videos, brand, mention=term), len(videos)
+    return tiktok_posts(videos, brand, mention=term, diagnostics=diagnostics), len(videos)
 
 
 class ProfileLinks(HTMLParser):
@@ -478,7 +524,8 @@ def run():
                         if same_day and checked_sample:
                             checks.append({**prior, **check})
                             continue
-                        posts, check["examined"] = mentions(brand)
+                        check["diagnostics"] = {}
+                        posts, check["examined"] = mentions(brand, diagnostics=check["diagnostics"])
                         method = "韩国品牌提及 · 官方账号待核实"
                         source = "TikTok 品牌提及 · " + brand
                 else:
@@ -501,13 +548,20 @@ def run():
                 check.update(state="paused", reason=str(exc))
             except (ValueError, KeyError, TypeError, AttributeError, OSError) as exc:
                 reason = str(exc) if isinstance(exc, SourceError) else "来源结构或快照校验异常"
-                check.update(state="unverified" if reason.startswith("尚未核实") or reason.startswith("尚未从品牌") else "failed", reason=reason)
+                unverified = isinstance(exc, UnverifiedMention) or reason.startswith("尚未核实") or reason.startswith("尚未从品牌")
+                check.update(state="unverified" if unverified else "failed", reason=reason)
             checks.append(check)
             print(f'{brand} / {platform}: {check.get("reason", str(check.get("samples")) + " samples")}', flush=True)
     tmp = STATUS.with_suffix(".tmp")
     tmp.write_text(json.dumps(dict(at=now(), mode="free" if FREE_ONLY else "free_first", checks=checks), ensure_ascii=False, indent=2) + "\n")
     tmp.replace(STATUS)
-    return 1 if any(c["state"] == "failed" for c in checks) else 0
+    incomplete = any(
+        c["state"] == "failed"
+        or (c["state"] == "unverified" and c.get("diagnostics", {}).get("matched", 0))
+        or (c["state"] == "paused" and not (FREE_ONLY or CHECK_PUBLIC))
+        for c in checks
+    )
+    return 1 if incomplete else 0
 
 
 if __name__ == "__main__":

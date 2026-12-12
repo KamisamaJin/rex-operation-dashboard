@@ -14,9 +14,11 @@ import {
   brief,
   esc,
   url,
+  initialConfig,
 } from "../web/model.js";
 import { csv } from "../web/files.js";
 import { sample, times, kolCsv } from "./fixtures.mjs";
+import { context, renderPage } from "../web/view.js";
 const a = validateSnapshot(sample(0)),
   b = validateSnapshot(sample(1));
 test("imports are chronological, idempotent and reject conflicting observations", () => {
@@ -45,6 +47,46 @@ test("snapshot validation distinguishes unknown and zero and rejects incomplete 
     const x = sample(0);
     mutate(x);
     assert.throws(() => validateSnapshot(x));
+  }
+});
+test("source failures and overdue observations remain visible", () => {
+  const at = "2025-01-01T00:00:00Z";
+  const seed = {
+    config: initialConfig, snapshots: [b], built_at: at, brands: [],
+    status: { at, error: "1 / 2 个频道未更新", checks: [
+      { brand: "A", ok: true, last_success: at },
+      { brand: "B", ok: false, last_success: at, reason: "HTTP Error 503" },
+    ] },
+    social: { at, mode: "free", checks: [
+      { brand: "A", platform: "Instagram", state: "failed", reason: "暂不可读", last_success: at },
+    ] },
+    searchStatus: { brunch: { at, ok: false, partial: true, reason: "文章请求失败 1 次" } },
+    searchBoards: [],
+  };
+  const data = renderPage("data", context(seed, {}, { page: "data", scope: "public" }));
+  assert.match(data, /YouTube 频道采集/);
+  assert.match(data, /HTTP Error 503/);
+  assert.match(data, /超过 26 小时未采集/);
+  const topics = renderPage("topics", context(seed, {}, { page: "topics", scope: "public" }));
+  assert.match(topics, /本轮部分更新/);
+  assert.match(topics, /文章请求失败 1 次/);
+});
+test("the dashboard flags a delayed daily observation after the grace period", () => {
+  const before = Date.now;
+  const last = "2026-12-11T12:03:00Z";
+  const seed = {
+    config: initialConfig, snapshots: [b], built_at: last, brands: [],
+    status: { at: last, error: "" },
+    social: { at: last, checks: [{ brand: "A", platform: "Instagram", state: "ok", last_success: last, samples: 1 }] },
+    searchStatus: { naver: { at: last, ok: true } }, searchBoards: [],
+  };
+  try {
+    Date.now = () => Date.parse("2026-12-11T23:30:00Z");
+    assert.doesNotMatch(renderPage("data", context(seed, {}, { page: "data", scope: "public" })), /计划更新延迟/);
+    Date.now = () => Date.parse("2026-12-12T00:30:00Z");
+    assert.match(renderPage("data", context(seed, {}, { page: "data", scope: "public" })), /计划更新延迟/);
+  } finally {
+    Date.now = before;
   }
 });
 test("periods use publication day in market time; one video may match two keywords", () => {
