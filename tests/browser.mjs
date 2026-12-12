@@ -79,6 +79,14 @@ try {
         if (await rows.count()) assert.match(await rows.first().innerText(), /篇/);
         else assert.match(await board.innerText(), /仅含采样话题/);
       } else assert.equal(await rows.count(), 10);
+      if (await rows.count() > 5) {
+        assert.equal(await board.locator("tbody tr:visible").count(), 5);
+        const more = board.locator(".more-keywords");
+        await more.locator("summary").click();
+        assert.equal(await board.locator("tbody tr:visible").count(), await rows.count());
+        await more.locator("summary").click();
+        assert.equal(await board.locator("tbody tr:visible").count(), 5);
+      }
     }
     await go("posts");
     for (const platform of ["Instagram", "TikTok"]) {
@@ -105,6 +113,16 @@ try {
     /广告监控|广告投放/,
   );
   await go("index");
+  const changes = p.locator("section").filter({ has: p.getByRole("heading", { name: "观测变化" }) });
+  const moreChanges = changes.locator(".more-changes");
+  if (await moreChanges.count()) {
+    const total = await changes.locator(".changelog").count();
+    assert.equal(await changes.locator(".changelog:visible").count(), 3);
+    await moreChanges.locator("summary").click();
+    assert.equal(await changes.locator(".changelog:visible").count(), total);
+    await moreChanges.locator("summary").click();
+    assert.equal(await changes.locator(".changelog:visible").count(), 3);
+  }
   await p.locator('[data-period="7"]').click();
   await has(".chart-key", "按发布日期");
   assert.equal(
@@ -340,6 +358,13 @@ try {
     assert.equal(r.status(), 200);
     assert.ok(await nojs.locator("main h1").isVisible());
     assert.ok((await nojs.locator("main section").count()) > 0);
+    if (pg === "index" || pg === "topics") {
+      const more = nojs.locator(pg === "index" ? ".more-changes" : ".more-keywords").first();
+      if (await more.count()) {
+        await more.locator("summary").click();
+        assert.equal(await more.getAttribute("open"), "");
+      }
+    }
   }
   await raw.close();
   assert.deepEqual(errors, []);

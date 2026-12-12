@@ -172,7 +172,7 @@ function chart(c) {
 function changes(c) {
   const latest = new Map();
   for (const s of c.snaps) latest.set(JSON.stringify([s.source, s.region]), s);
-  return [...latest.values()]
+  const rows = [...latest.values()]
     .sort((a, b) => b.observed_at.localeCompare(a.observed_at))
     .map((s) => {
       const prev = c.snaps
@@ -209,8 +209,12 @@ function changes(c) {
           ? check.account + " · Meta 广告库"
           : s.source;
       return `<div class="changelog"><div><b>${e(name)}</b><small>${e(s.region)} · ${e(stamp(s.observed_at, c.tz))}</small></div><p>${prev ? `对比 ${e(stamp(prev.observed_at, c.tz))}：新增 ${added.length} 条内容，${rise.length} 条播放上升${(s.ads.length || s.ads_reviewed) && (prev.ads.length || prev.ads_reviewed) ? "，" + adChanges.length + " 条广告变化" : ""}。` : `首次观测，记录 ${s.posts.length} 条内容${s.ads.length || s.ad_checks.length ? "、" + s.ads.length + " 条广告素材" : ""}。`}</p>${growth.map(({ p, old }) => '<div class="growth">' + link(p.url, p.text || p.account) + "<small>播放 " + fmt(old) + " → " + fmt(p.views) + "（+" + fmt(p.views - old) + "）</small></div>").join("")}${added[0] ? link(added[0].url, "查看新增原帖") : ""}${check ? link(check.url, check.reported_count || (check.count != null ? "在投 " + fmt(check.count) + " 条 · 核查来源" : "核查广告主")) : ""}${adChanges[0] ? link(adChanges[0].url, "查看广告") : ""}</div>`;
-    })
-    .join("");
+    });
+  const visible = rows.slice(0, 3).join("");
+  const remaining = rows.slice(3);
+  return visible + (remaining.length
+    ? `<details class="more-list more-changes"><summary><span class="when-closed">查看其余 ${remaining.length} 条观测</span><span class="when-open">收起其余观测</span></summary>${remaining.join("")}</details>`
+    : "");
 }
 function overview(c) {
   const accounts = new Set(c.posts.map((p) => p.account));
@@ -231,7 +235,7 @@ function spotlight(c) {
   if (!chosen.length) return "";
   return panel(
     "品牌最新内容",
-    `<div class="spotgrid">${chosen.map((p) => `<a class="spot" href="${e(p.url)}" target="_blank" rel="noreferrer">${p.thumbnail ? `<img alt="" loading="lazy" src="${e(p.thumbnail)}">` : ""}<div><small>${e(p.account)} · ${e(localDay(p.published_at, c.tz))}</small><b>${e(p.text || "查看原帖")}</b></div></a>`).join("")}</div>`,
+    `<div class="spotgrid">${chosen.map((p) => `<a class="spot" href="${e(p.url)}" target="_blank" rel="noreferrer" title="${e(p.text || "查看原帖")}">${p.thumbnail ? `<img alt="" loading="lazy" src="${e(p.thumbnail)}">` : ""}<div><small>${e(p.account)} · ${e(localDay(p.published_at, c.tz))}</small><b>${e(p.text || "查看原帖")}</b></div></a>`).join("")}</div>`,
     '<a href="posts.html">查看内容列表</a>',
   );
 }
@@ -325,7 +329,7 @@ function portalBoards(c, compact = false) {
     const notice = !cutoff && status?.ok === false ? '<p class="notice">' + (status.partial ? "本轮部分更新" : "本轮读取失败") + ' · ' + e(stamp(status.at, c.tz)) + (status.reason ? " · " + e(status.reason) : "") + '</p>' : "";
     if (!board) return panel(source + " · " + title, notice + empty("此时间尚无观测", "可切换到最新观测。"));
     const when = source === "Daum" ? board.period.replace("오늘 ", "当日 ").replace(" 기준", "（韩国时间）") : board.period;
-    const entries = compact ? board.entries.slice(0, 3) : board.entries;
+    const entries = board.entries;
     let period = "榜期 " + when;
     let sourceLabel = "平台原榜";
     let metric = "名次";
@@ -346,15 +350,20 @@ function portalBoards(c, compact = false) {
     }
     const headers = ["韩文原词", metric];
     if (key === "brunch") headers.push("来源话题");
-    const evidence = entries.length
-      ? table(headers, entries.map((r) => {
-          const cells = [link(r.url, r.term), e(metricValue(r))];
-          if (key === "brunch") {
-            const topics = board.articles.filter((a) => a.tags.includes(r.term)).flatMap((a) => a.topics.filter((t) => a.tags.includes(t)));
-            cells.push(e([...new Set(topics)].join("、")));
-          }
-          return cells;
-        }))
+    const rows = entries.map((r) => {
+      const cells = [link(r.url, r.term), e(metricValue(r))];
+      if (key === "brunch") {
+        const topics = board.articles.filter((a) => a.tags.includes(r.term)).flatMap((a) => a.topics.filter((t) => a.tags.includes(t)));
+        cells.push(e([...new Set(topics)].join("、")));
+      }
+      return cells;
+    });
+    const initial = rows.slice(0, compact ? 3 : 5);
+    const remaining = compact ? [] : rows.slice(5);
+    const evidence = rows.length
+      ? table(headers, initial) + (remaining.length
+        ? `<details class="more-list more-keywords"><summary><span class="when-closed">查看其余 ${remaining.length} 个词</span><span class="when-open">收起其余词</span></summary>${table(headers, remaining)}</details>`
+        : "")
       : '<p class="meta">这批文章仅含采样话题本身的标签。</p>';
     return panel(source + " · " + title, '<p class="meta">' + e(explanation) + '</p>' +
       '<p class="meta">' + (period ? e(period) + ' · ' : '') + '采集（韩国时间） ' + e(stamp(board.observed_at, "Asia/Seoul")) + '</p>' + notice + evidence,

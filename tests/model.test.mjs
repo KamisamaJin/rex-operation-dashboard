@@ -89,6 +89,35 @@ test("the dashboard flags a delayed daily observation after the grace period", (
     Date.now = before;
   }
 });
+test("long dashboard lists keep all entries behind an expandable summary", () => {
+  const snapshots = Array.from({ length: 7 }, (_, i) =>
+    validateSnapshot({ ...sample(1), source: "来源" + i }));
+  const seed = {
+    config: initialConfig, snapshots, built_at: times[1], brands: [],
+    status: {}, searchStatus: {}, searchBoards: [],
+  };
+  const overview = renderPage("index", context(seed, {}, { page: "index", scope: "public" }));
+  const [preview, rest] = overview.split('<details class="more-list more-changes">');
+  assert.equal((preview.match(/class="changelog"/g) || []).length, 3);
+  assert.equal((rest.match(/class="changelog"/g) || []).length, 4);
+  assert.match(rest, /查看其余 4 条观测/);
+
+  const entries = Array.from({ length: 8 }, (_, i) => ({
+    term: "词" + i, count: 1, url: "https://brunch.co.kr/@writer/" + i,
+  }));
+  seed.searchBoards = [{
+    source: "BrunchStory", observed_at: times[1], period: "2026-11-03",
+    url: "https://brunch.co.kr/keyword/test", attempted: 1,
+    articles: [{ tags: entries.map(r => r.term), topics: [] }], entries,
+  }];
+  const topics = renderPage("topics", context(seed, {}, { page: "topics", scope: "public" }));
+  const [first, extra] = topics.split('<details class="more-list more-keywords">');
+  assert.match(first, /词4/);
+  assert.doesNotMatch(first, /词5/);
+  assert.match(extra, /查看其余 3 个词/);
+  assert.match(extra, /词7/);
+  assert.match(extra, /brunch.co.kr\/@writer\/7/);
+});
 test("periods use publication day in market time; one video may match two keywords", () => {
   const rows = history([a, b]);
   assert.equal(rows.length, 2);

@@ -392,6 +392,18 @@ p.meta,
   grid-template-columns: minmax(0, 1.72fr) minmax(230px, 1fr);
   gap: 17px;
 }
+.dashboard-grid.lower,
+#korean-search {
+  align-items: start;
+}
+#korean-search {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#korean-search th,
+#korean-search td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 .panel {
   padding: 20px 23px;
   margin-bottom: 17px;
@@ -560,6 +572,33 @@ details summary {
   font-size: 15px;
   line-height: 1.65;
   margin: 7px 0 13px;
+}
+.more-list {
+  margin-top: 12px;
+}
+.more-list summary {
+  cursor: pointer;
+  color: var(--wine);
+  font-size: 14px;
+  font-weight: 600;
+}
+.more-list summary:hover {
+  text-decoration: underline;
+}
+.more-list .when-open,
+.more-list[open] .when-closed {
+  display: none;
+}
+.more-list[open] .when-open {
+  display: inline;
+}
+.more-changes .changelog:first-of-type {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 14px;
+}
+.more-keywords .tablewrap {
+  margin-top: 10px;
 }
 .source {
   display: inline;
@@ -823,6 +862,11 @@ h3 {
   #body {
     margin-left: 175px;
   }
+  .navitem {
+    gap: 8px;
+    padding: 11px 10px;
+    font-size: 14px;
+  }
   .stats {
     gap: 9px;
   }
@@ -831,6 +875,9 @@ h3 {
   }
   .dashboard-grid {
     grid-template-columns: minmax(0, 1.4fr) minmax(210px, 1fr);
+  }
+  #korean-search {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .panel {
     padding: 17px;
@@ -998,8 +1045,14 @@ h3 {
 }
 .spot b {
   font-size: 14px;
-  display: block;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
   margin-top: 4px;
+}
+.spot div {
+  min-width: 0;
 }
 .postbody > div {
   min-width: 0;
@@ -1057,6 +1110,10 @@ h3 {
   padding: 7px 0;
 }
 .growth a {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
   font-size: 14px;
 }
 .growth small {
