@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "Meta 广告库 · 290015664371811",
+  "observed_at": "2026-12-14T10:47:06.495Z",
+  "provider": "ScrapeCreators",
+  "method": "广告主主页首批素材",
+  "posts": [],
+  "ads": [
+    {
+      "id": "1611389030759113",
+      "page_id": "290015664371811",
+      "account": "GENTLE MONSTER",
+      "text": "Experience Gentle Monster’s Intelligent Eyewear at the Las Vegas store now.\n\nCreated in collaboration with Google and Samsung, the collection brings together Gentle Monster’s design vision, Gemini, and Samsung’s hardware expertise.\n\nExplore new ways to connect with real-time translation and discover customizable lens options, including prescription lenses.\n\nReserve an in-store demo at gentlemonster.com. Reservations are available on a first-come, first-served basis. Visits without a reservation are also welcome, subject to demo availability.",
+      "url": "https://www.facebook.com/ads/library/?id=1611389030759113",
+      "status": "active",
+      "start": "2026-12-10",
+      "kind": "IMAGE"
+    }
+  ],
+  "ad_checks": [
+    {
+      "account": "GENTLE MONSTER",
+      "page_id": "290015664371811",
+      "count": null,
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KR&view_all_page_id=290015664371811"
+    }
+  ],
+  "topics": []
+}

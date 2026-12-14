@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "Meta 广告库 · 1207169826111220",
+  "observed_at": "2026-12-14T10:47:54.767Z",
+  "provider": "ScrapeCreators",
+  "method": "广告主主页首批素材",
+  "posts": [],
+  "ads": [
+    {
+      "id": "1903885614190947",
+      "page_id": "1207169826111220",
+      "account": "OSOI",
+      "text": "OSOI SHANGHAI STORE OPEN 🇨🇳\n\nFind OSOI in Shanghai now! Don’t miss our special limited-time event.\n\nOSOI SHANGHAI\n📍 Room F110, F111, 195 Guangfu Road, Jing‘an District, Shanghai\n📍上海市静安区光复路195号 F110、F111室\n🕐 11:00-21:00\n\n#osoi #오소이 #osoicn",
+      "url": "https://www.facebook.com/ads/library/?id=1903885614190947",
+      "status": "active",
+      "start": "2026-12-09",
+      "kind": "CAROUSEL"
+    }
+  ],
+  "ad_checks": [
+    {
+      "account": "OSOI",
+      "page_id": "1207169826111220",
+      "count": null,
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KR&view_all_page_id=1207169826111220"
+    }
+  ],
+  "topics": []
+}
