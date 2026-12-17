@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "Meta 广告库 · 1207169826111220",
+  "observed_at": "2026-12-17T03:17:21.880Z",
+  "provider": "ScrapeCreators",
+  "method": "广告主主页首批素材",
+  "posts": [],
+  "ads": [
+    {
+      "id": "2378274902745541",
+      "page_id": "1207169826111220",
+      "account": "OSOI",
+      "text": "OSOI HOLIDAY WEEK\n\n연말을 맞아 오소이 홀리데이 위크가 시작됩니다!\n최대 60% 할인 혜택과 스토어 한정 특별한 선물을 만나보세요.\n\n📌 EVENT\n* 최대 60% 할인\n* 50만 원 이상 구매 시 HEART SHEARING GLOVE 증정 (스토어 단독, 한정 수량)\n* UP TO 60% OFF\n* Free HEART SHEARING GLOVE for purchases over KRW 500,000 (Store only, limited stock)\n\n📌 PERIOD\n* 12/18(금) - 12/27(일)\n* 18 Dec(Fri) - 27 Dec(Sun)\n\n* 해당 이벤트는 공식 홈페이지 및 스토어에서 단독 진행됩니다.\n* 행사 기간 내 적립금 사용 가능합니다.\n* This event is ONLY available at the offline store and on the online store.\n* Existing reward points can be used for purchases during the event period.",
+      "url": "https://www.facebook.com/ads/library/?id=2378274902745541",
+      "status": "active",
+      "start": "2026-12-15",
+      "kind": "VIDEO"
+    }
+  ],
+  "ad_checks": [
+    {
+      "account": "OSOI",
+      "page_id": "1207169826111220",
+      "count": null,
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KR&view_all_page_id=1207169826111220"
+    }
+  ],
+  "topics": []
+}
