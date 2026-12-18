@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "Meta 广告库 · 290015664371811",
+  "observed_at": "2026-12-18T02:22:48.368Z",
+  "provider": "ScrapeCreators",
+  "method": "广告主主页首批素材",
+  "posts": [],
+  "ads": [
+    {
+      "id": "1940821036905338",
+      "page_id": "290015664371811",
+      "account": "GENTLE MONSTER",
+      "text": "Experience Gentle Monster’s Intelligent Eyewear in person now at the LA store and pop-up.\n\nCreated in collaboration with Google and Samsung, the collection brings together Gentle Monster’s design vision, Gemini, and Samsung’s hardware expertise.\n\nExplore new ways to connect with real-time translation and discover customizable lens options, including prescription lenses.\n\nReserve an in-store demo at gentlemonster.com. Reservations are available on a first-come, first-served basis. Visits without a reservation are also welcome, subject to demo availability.",
+      "url": "https://www.facebook.com/ads/library/?id=1940821036905338",
+      "status": "active",
+      "start": "2026-12-10",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "1611389030759113",
+      "page_id": "290015664371811",
+      "account": "GENTLE MONSTER",
+      "text": "Experience Gentle Monster’s Intelligent Eyewear at the Las Vegas store now.\n\nCreated in collaboration with Google and Samsung, the collection brings together Gentle Monster’s design vision, Gemini, and Samsung’s hardware expertise.\n\nExplore new ways to connect with real-time translation and discover customizable lens options, including prescription lenses.\n\nReserve an in-store demo at gentlemonster.com. Reservations are available on a first-come, first-served basis. Visits without a reservation are also welcome, subject to demo availability.",
+      "url": "https://www.facebook.com/ads/library/?id=1611389030759113",
+      "status": "active",
+      "start": "2026-12-10",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "2195067561087482",
+      "page_id": "290015664371811",
+      "account": "GENTLE MONSTER",
+      "text": "Try on Gentle Monster’s Intelligent Eyewear at Gentle Monster LA Popup now.\n\nCreated in collaboration with Google and Samsung, Intelligent Eyewear brings together Gentle Monster’s design, Gemini, and Samsung’s hardware expertise. Try real-time translation and explore customizable lens options, including prescription lenses.\n\nReserve an in-store demo at gentlemonster.com. Reservations are first come, first served. Walk-ins are welcome, subject to demo availability.",
+      "url": "https://www.facebook.com/ads/library/?id=2195067561087482",
+      "status": "active",
+      "start": "2026-12-10",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "1017997784702190",
+      "page_id": "290015664371811",
+      "account": "GENTLE MONSTER",
+      "text": "Refined silhouettes with everyday intelligence.\n⠀\nGentle Monster Intelligent Eyewear with @GoogleGemini built in is now available in the US and Korea. Created in partnership with Google and Samsung.\n⠀\nOrder now at gentlemonster.com\n⠀\n#GentleMonster #Google #Samsung #IntelligentEyewear",
+      "url": "https://www.facebook.com/ads/library/?id=1017997784702190",
+      "status": "active",
+      "start": "2026-12-16",
+      "kind": "CAROUSEL"
+    }
+  ],
+  "ad_checks": [
+    {
+      "account": "GENTLE MONSTER",
+      "page_id": "290015664371811",
+      "count": null,
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KR&view_all_page_id=290015664371811"
+    }
+  ],
+  "topics": []
+}

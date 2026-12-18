@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "TikTok · BLUE ELEPHANT",
+  "observed_at": "2026-12-18T02:23:08.923Z",
+  "provider": "TikTok 公开主页",
+  "method": "免费主页展示的视频",
+  "posts": [
+    {
+      "id": "tt:7718760737774062868",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7718760737774062868",
+      "text": "Between takes on our new campaign, ‘LOOK AGAIN’.",
+      "keywords": [],
+      "kind": "视频",
+      "views": 732,
+      "published_at": "2026-12-13T12:13:58Z"
+    },
+    {
+      "id": "tt:7718618847317642517",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7718618847317642517",
+      "text": "Available at the official BLUE ELEPHANT online store and at select stores worldwide. BLUE ELEPHANT Beverly Hills, Los Angeles BLUE ELEPHANT Harajuku, Tokyo BLUE ELEPHANT Shinjuku, Tokyo BLUE ELEPHANT Space Seongsu, Seoul BLUE ELEPHANT Space Myeongdong, Seoul BLUE ELEPHANT Myeongdong Flagship, Seoul BLUE ELEPHANT Space Jeju BLUE ELEPHANT Aewol, Jeju BLUE ELEPHANT Gwangalli, Busan BLUE ELEPHANT Haeundae, Busan",
+      "keywords": [],
+      "kind": "视频",
+      "views": 105,
+      "published_at": "2026-12-13T03:03:20Z"
+    },
+    {
+      "id": "tt:7718589350451088660",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7718589350451088660",
+      "text": "DONOR ash brown DONOR grey DONOR black",
+      "keywords": [],
+      "kind": "视频",
+      "views": 372,
+      "published_at": "2026-12-13T01:08:56Z"
+    },
+    {
+      "id": "tt:7718391846287772948",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7718391846287772948",
+      "text": "GALE black ASTER black FAYE black MAVE black ASTER coffee crystal",
+      "keywords": [],
+      "kind": "视频",
+      "views": 151,
+      "published_at": "2026-12-12T12:22:30Z"
+    },
+    {
+      "id": "tt:7718255863030369557",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7718255863030369557",
+      "text": "GOIL taupe crystal FAYE black FAYE leopard MYRON red wine SHILO black",
+      "keywords": [],
+      "kind": "视频",
+      "views": 836,
+      "published_at": "2026-12-12T03:34:49Z"
+    },
+    {
+      "id": "tt:7718217169296772358",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7718217169296772358",
+      "text": "SAGE black SHILO nude beige MYRON black CADE jelly beige GALE taupe crystal",
+      "keywords": [],
+      "kind": "视频",
+      "views": 304,
+      "published_at": "2026-12-12T01:04:45Z"
+    },
+    {
+      "id": "tt:7718015724857347348",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7718015724857347348",
+      "text": "FAYE khaki crystal MAVE red wine SALO leopard BOND black BOND taupe crystal SALO olive",
+      "keywords": [],
+      "kind": "视频",
+      "views": 815,
+      "published_at": "2026-12-11T12:02:52Z"
+    },
+    {
+      "id": "tt:7717885074947034388",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7717885074947034388",
+      "text": "BLUE ELEPHANT’s campaign ‘LOOK AGAIN’",
+      "keywords": [],
+      "kind": "视频",
+      "views": 416,
+      "published_at": "2026-12-11T03:35:57Z"
+    },
+    {
+      "id": "tt:7717651556480421140",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7717651556480421140",
+      "text": "BLUE ELEPHANT’s campaign ‘LOOK AGAIN’ The world moves, yet some stand still. They carry on, seen or unseen. Something about them makes you pause. And then, you Look Again. Available from December 10 on the official BLUE ELEPHANT online store and at select stores worldwide. BLUE ELEPHANT Beverly Hills, Los Angeles BLUE ELEPHANT Harajuku, Tokyo BLUE ELEPHANT Shinjuku, Tokyo BLUE ELEPHANT Space Seongsu, Seoul BLUE ELEPHANT Space Myeongdong, Seoul BLUE ELEPHANT Myeongdong Flagship, Seoul BLUE ELEPHANT Space Jeju BLUE ELEPHANT Aewol, Jeju BLUE ELEPHANT Gwangalli, Busan BLUE ELEPHANT Haeundae, Busan",
+      "keywords": [],
+      "kind": "视频",
+      "views": 722,
+      "published_at": "2026-12-10T12:29:49Z"
+    },
+    {
+      "id": "tt:7717276814770474260",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7717276814770474260",
+      "text": "New frames.  ‘LOOK AGAIN’ December 10th",
+      "keywords": [],
+      "kind": "视频",
+      "views": 112,
+      "published_at": "2026-12-09T12:15:33Z"
+    }
+  ],
+  "ads": [],
+  "ad_checks": [],
+  "topics": []
+}
