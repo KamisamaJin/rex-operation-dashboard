@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "observed_at": "2026-12-22T03:57:09.849Z",
+  "source": "YouTube",
+  "region": "韩国",
+  "source_url": "https://developers.google.com/youtube/data/guides/push_notifications",
+  "coverage": "韩国是目标观察市场。数据为各品牌官方频道订阅源所列视频；播放量为全球累计，未按观众所在地筛选。",
+  "keyword_method": "提取原视频标题和简介中的 hashtag，以及匹配中、英、韩主题词表的词。词频为样本视频数。",
+  "terms": [
+    "眼镜",
+    "珠宝",
+    "包袋",
+    "化妆刷",
+    "美妆海绵",
+    "粉扑",
+    "化妆包",
+    "冬季",
+    "节日",
+    "快闪店",
+    "系列",
+    "合作",
+    "穿搭",
+    "幕后"
+  ],
+  "accounts": [
+    {
+      "name": "STONEHENgE",
+      "id": "UC6HxuvGkgRPQxi9be95ldfg",
+      "website": "https://www.stonehenge.co.kr/",
+      "category": "珠宝饰品",
+      "verification_url": "https://www.stonehenge.co.kr/",
+      "handle": "STONEHENgE",
+      "source_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6HxuvGkgRPQxi9be95ldfg",
+      "profile_url": "https://www.youtube.com/channel/UC6HxuvGkgRPQxi9be95ldfg",
+      "sample_count": 15
+    }
+  ],
+  "posts": [
+    {
+      "id": "yt:video:dabRjkpV6Dc",
+      "platform": "YouTube",
+      "account": "STONEHENgE",
+      "url": "https://www.youtube.com/watch?v=dabRjkpV6Dc",
+      "published_at": "2026-12-01T01:17:16.000Z",
+      "text": "The Lost Stones | Ep. 2 여정의 끝, 새로운 시작",
+      "keywords": [],
+      "views": 2385906,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i1.ytimg.com/vi/dabRjkpV6Dc/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:zMopYMPcpzI",
+      "platform": "YouTube",
+      "account": "STONEHENgE",
+      "url": "https://www.youtube.com/watch?v=zMopYMPcpzI",
+      "published_at": "2026-12-01T01:14:05.000Z",
+      "text": "The Lost Stones | Ep. 2 여정의 끝, 새로운 시작",
+      "keywords": [],
+      "views": 3319095,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/zMopYMPcpzI/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:HOLRL3N1kvs",
+      "platform": "YouTube",
+      "account": "STONEHENgE",
+      "url": "https://www.youtube.com/watch?v=HOLRL3N1kvs",
+      "published_at": "2026-11-12T03:44:54.000Z",
+      "text": "스톤헨지 홀리데이 한정 기프트 '안나폭스 캔들 🦊' 𝑃𝑎𝑟𝑡.𝟹",
+      "keywords": [
+        "节日"
+      ],
+      "views": 151,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i1.ytimg.com/vi/HOLRL3N1kvs/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:D0FpTH2UQ2o",
+      "platform": "YouTube",
+      "account": "STONEHENgE",
+      "url": "https://www.youtube.com/watch?v=D0FpTH2UQ2o",
+      "published_at": "2026-11-12T03:43:16.000Z",
+      "text": "스톤헨지 홀리데이 한정 기프트 '안나폭스 캔들 🦊' 𝑃𝑎𝑟𝑡.𝟸",
+      "keywords": [
+        "节日"
+      ],
+      "views": 165,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i1.ytimg.com/vi/D0FpTH2UQ2o/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:6GWrY3L2uQ0",
+      "platform": "YouTube",
+      "account": "STONEHENgE",
+      "url": "https://www.youtube.com/watch?v=6GWrY3L2uQ0",
+      "published_at": "2026-11-12T03:31:16.000Z",
+      "text": "스톤헨지 홀리데이 한정 기프트 '안나폭스 캔들 🦊' 𝑃𝑎𝑟𝑡.𝟷",
+      "keywords": [
+        "节日"
+      ],
+      "views": 158,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/6GWrY3L2uQ0/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:rzQAhl6Rroo",
+      "platform": "YouTube",
+      "account": "STONEHENgE",
+      "url": "https://www.youtube.com/watch?v=rzQAhl6Rroo",
+      "published_at": "2026-11-12T01:29:24.000Z",
+      "text": "스톤헨지 26 HOLIDAY : Vela Collection",
+      "keywords": [
+        "系列",
+        "节日"
+      ],
+      "views": 997010,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/rzQAhl6Rroo/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:5dxzlnL7Huc",
+      "platform": "YouTube",
+      "account": "STONEHENgE",
+      "url": "https://www.youtube.com/watch?v=5dxzlnL7Huc",
+      "published_at": "2026-11-12T01:29:21.000Z",
+      "text": "스톤헨지 26 HOLIDAY : Crossing Collection",
+      "keywords": [
+        "系列",
+        "节日"
+      ],
+      "views": 1087144,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/5dxzlnL7Huc/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:kZZ1AnRWfNc",
+      "platform": "YouTube",
+      "account": "STONEHENgE",
+      "url": "https://www.youtube.com/watch?v=kZZ1AnRWfNc",
+      "published_at": "2026-11-12T01:29:08.000Z",
+      "text": "[스톤헨지 26 Holiday] Vela Collection",
+      "keywords": [
+        "系列",
+        "节日"
+      ],
+      "views": 142454,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/kZZ1AnRWfNc/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:ef46OMqWHHQ",
+      "platform": "YouTube",
+      "account": "STONEHENgE",
+      "url": "https://www.youtube.com/watch?v=ef46OMqWHHQ",
+      "published_at": "2026-11-12T01:28:26.000Z",
+      "text": "[스톤헨지 26 Holiday] Crossing Collection",
+      "keywords": [
+        "系列",
+        "节日"
+      ],
+      "views": 5710,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/ef46OMqWHHQ/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:jBKprta1cgo",
+      "platform": "YouTube",
+      "account": "STONEHENgE",
+      "url": "https://www.youtube.com/watch?v=jBKprta1cgo",
+      "published_at": "2026-11-12T01:26:22.000Z",
+      "text": "스톤헨지 26 HOLIDAY : 𝐵𝑒𝑎𝑢𝑡𝑖𝑓𝑢𝑙 𝑀𝑜𝑚𝑒𝑛𝑡𝑠 (Main)",
+      "keywords": [
+        "节日"
+      ],
+      "views": 892777,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/jBKprta1cgo/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:S_8cD1NaZn0",
+      "platform": "YouTube",
+      "account": "STONEHENgE",
+      "url": "https://www.youtube.com/watch?v=S_8cD1NaZn0",
+      "published_at": "2026-11-12T00:51:03.000Z",
+      "text": "[스톤헨지 26 Holiday] Beautiful Moments (Main)",
+      "keywords": [
+        "节日"
+      ],
+      "views": 14724,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/S_8cD1NaZn0/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:d5NZsj18RQA",
+      "platform": "YouTube",
+      "account": "STONEHENgE",
+      "url": "https://www.youtube.com/watch?v=d5NZsj18RQA",
+      "published_at": "2026-08-06T03:47:26.000Z",
+      "text": "스톤헨지 26 FALL : Beautiful Moments (Main)",
+      "keywords": [],
+      "views": 2502343,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i1.ytimg.com/vi/d5NZsj18RQA/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:Z4qbBYGMutE",
+      "platform": "YouTube",
+      "account": "STONEHENgE",
+      "url": "https://www.youtube.com/watch?v=Z4qbBYGMutE",
+      "published_at": "2026-08-06T03:43:35.000Z",
+      "text": "스톤헨지 26 FALL : Beautiful Moments (Main)",
+      "keywords": [],
+      "views": 350296,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/Z4qbBYGMutE/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:zxaZGdpNV8k",
+      "platform": "YouTube",
+      "account": "STONEHENgE",
+      "url": "https://www.youtube.com/watch?v=zxaZGdpNV8k",
+      "published_at": "2026-08-06T02:37:10.000Z",
+      "text": "스톤헨지 26 FALL : 𝐵𝑒𝑎𝑢𝑡𝑖𝑓𝑢𝑙 𝑀𝑜𝑚𝑒𝑛𝑡𝑠",
+      "keywords": [],
+      "views": 3041551,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/zxaZGdpNV8k/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:SgVl8ZoBN_I",
+      "platform": "YouTube",
+      "account": "STONEHENgE",
+      "url": "https://www.youtube.com/watch?v=SgVl8ZoBN_I",
+      "published_at": "2026-08-06T02:33:34.000Z",
+      "text": "스톤헨지 26 FALL : Beautiful Moments",
+      "keywords": [],
+      "views": 513425,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/SgVl8ZoBN_I/hqdefault.jpg"
+    }
+  ],
+  "ads": [],
+  "topics": []
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "Meta 广告库 · 1207169826111220",
+  "observed_at": "2026-12-22T03:57:38.853Z",
+  "provider": "ScrapeCreators",
+  "method": "广告主主页首批素材",
+  "posts": [],
+  "ads": [
+    {
+      "id": "1482976983332500",
+      "page_id": "1207169826111220",
+      "account": "OSOI",
+      "text": "OSOI HOLIDAY WEEK\n\n연말을 맞아 오소이 홀리데이 위크가 시작됩니다!\n최대 60% 할인 혜택과 스토어 한정 특별한 선물을 만나보세요.\n\n📌 EVENT\n* 최대 60% 할인\n* 50만 원 이상 구매 시 HEART SHEARING GLOVE 증정 (스토어 단독, 한정 수량)\n* UP TO 60% OFF\n* Free HEART SHEARING GLOVE for purchases over KRW 500,000 (Store only, limited stock)\n\n📌 PERIOD\n* 12/18(금) - 12/27(일)\n* 18 Dec(Fri) - 27 Dec(Sun)\n\n* 해당 이벤트는 공식 홈페이지 및 스토어에서 단독 진행됩니다.\n* 행사 기간 내 적립금 사용 가능합니다.\n* This event is ONLY available at the offline store and on the online store.\n* Existing reward points can be used for purchases during the event period.",
+      "url": "https://www.facebook.com/ads/library/?id=1482976983332500",
+      "status": "active",
+      "start": "2026-12-16",
+      "kind": "VIDEO"
+    },
+    {
+      "id": "4220267268104367",
+      "page_id": "1207169826111220",
+      "account": "OSOI",
+      "text": "OSOI HOLIDAY WEEK 🎄\n\nMake room for your holiday favorites!\n\n홀리데이를 맞아 오소이 홀리데이 위크가 시작되었습니다.\n\n27SS DUET COLLECTION부터 인기 가방과 슈즈, 겨울 시즌 아이템까지. \n열흘간의 특별한 할인 혜택과 스토어 한정 홀리데이 기프트까지 만나보세요!\n\n📌 EVENT\n- 최대 60% 할인\n- 전 상품 및 DUET 라인 15% 할인\n- 인기 슈즈 품목 최대 30% 할인\n- TONI 라인 및 TOTE BROCLE 라인 30-40% 특별 할인\n- 스토어 한정 GWP : 50만 원 이상 구매 시 HEART SHEARING GLOVE 증정\n\n- UP TO 60% OFF\n- 15% OFF All products, including the DUET COLLECTION\n- Up to 30% OFF Bestselling footwear styles\n- Up to 40% OFF the TONI and TOTE BROCLE lines\n- Free HEART SHEARING GLOVE for purchases over KRW 500,000 (Store only, limited stock)\n\n📌 PERIOD\n- 12/18(금) - 12/27(일)\n- 18 Dec(Fri) - 27 Dec(Sun)\n\n- 해당 이벤트는 공식 홈페이지 및 스토어에서 단독 진행됩니다.\n- 행사 기간 내 적립금 사용 가능합니다.\n- This event is ONLY available at the offline store and on the online store.\n- Existing reward points can be used for purchases during the event period. \n\n#osoi #오소이 #holidayweek",
+      "url": "https://www.facebook.com/ads/library/?id=4220267268104367",
+      "status": "active",
+      "start": "2026-12-17",
+      "kind": "CAROUSEL"
+    }
+  ],
+  "ad_checks": [
+    {
+      "account": "OSOI",
+      "page_id": "1207169826111220",
+      "count": null,
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KR&view_all_page_id=1207169826111220"
+    }
+  ],
+  "topics": []
+}
