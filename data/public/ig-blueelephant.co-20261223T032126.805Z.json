@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "Instagram · BLUE ELEPHANT",
+  "observed_at": "2026-12-23T03:21:26.805Z",
+  "provider": "Instagram 公开主页",
+  "method": "免费主页展示的原帖",
+  "posts": [
+    {
+      "id": "ig:DhRgWzsBXWW",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/DhRgWzsBXWW/",
+      "text": "⠀ \nCoffee for Two.\n\nSAGE khaki crystal\nSAGE black",
+      "keywords": [],
+      "kind": "视频",
+      "published_at": "2026-12-23T02:00:05Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:DhO7icdhNzo",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/DhO7icdhNzo/",
+      "text": "⠀ \nWhistling in Paris.\n\nMYRON red wine\nSHILO nude beige",
+      "keywords": [],
+      "kind": "视频",
+      "published_at": "2026-12-22T02:00:03Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:Dg41Gz2BFhB",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/Dg41Gz2BFhB/",
+      "text": "⠀ \nBetween takes on our new campaign,\n‘LOOK AGAIN’.",
+      "keywords": [],
+      "kind": "视频",
+      "published_at": "2026-12-13T12:00:04Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:Dg33Sm7EYjY",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/Dg33Sm7EYjY/",
+      "text": "⠀ \nMASA green\n\nAvailable at the official BLUE ELEPHANT online store\nand at select stores worldwide.\n\nBLUE ELEPHANT Beverly Hills, Los Angeles\nBLUE ELEPHANT Harajuku, Tokyo\nBLUE ELEPHANT Shinjuku, Tokyo\n\nBLUE ELEPHANT Space Seongsu, Seoul\nBLUE ELEPHANT Space Myeongdong, Seoul\nBLUE ELEPHANT Myeongdong Flagship, Seoul\n\nBLUE ELEPHANT Space Jeju\nBLUE ELEPHANT Aewol, Jeju\n\nBLUE ELEPHANT Gwangalli, Busan\nBLUE ELEPHANT Haeundae, Busan\n\n⠀ \nMASA plum\n\nAvailable at the official BLUE ELEPHANT online store\nand at select stores worldwide.\n\nBLUE ELEPHANT Beverly Hills, Los Angeles\nBLUE ELEPHANT Harajuku, Tokyo\nBLUE ELEPHANT Shinjuku, Tokyo\n\nBLUE ELEPHANT Space Seongsu, Seoul\nBLUE ELEPHANT Space Myeongdong, Seoul\nBLUE ELEPHANT Myeongdong Flagship, Seoul\n\nBLUE ELEPHANT Space Jeju\nBLUE ELEPHANT Aewol, Jeju\n\nBLUE ELEPHANT Gwangalli, Busan\nBLUE ELEPHANT Haeundae, Busan",
+      "keywords": [],
+      "kind": "图文",
+      "published_at": "2026-12-13T03:00:03Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    },
+    {
+      "id": "ig:Dg3pjWjo2st",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/Dg3pjWjo2st/",
+      "text": "⠀ \nSame script, different cast.\n\nDONOR ash brown\nDONOR grey\n\n⠀ \nSame script, different cast.\n\nDONOR black",
+      "keywords": [],
+      "kind": "图文",
+      "published_at": "2026-12-13T01:00:01Z",
+      "views": null,
+      "likes": null,
+      "comments": 52
+    },
+    {
+      "id": "ig:Dg2QTOHkRIC",
+      "platform": "Instagram",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.instagram.com/p/Dg2QTOHkRIC/",
+      "text": "⠀ \nLet them talk.\n\nGALE black\n\n⠀ \nLet them talk.\n\nASTER black\nFAYE black\nMAVE black\n\n⠀ \nLet them talk.\n\nASTER coffee crystal",
+      "keywords": [],
+      "kind": "图文",
+      "published_at": "2026-12-12T12:00:01Z",
+      "views": null,
+      "likes": null,
+      "comments": 0
+    }
+  ],
+  "ads": [],
+  "ad_checks": [],
+  "topics": []
+}

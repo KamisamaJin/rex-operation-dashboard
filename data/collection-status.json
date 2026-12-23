@@ -1,54 +1,49 @@
 {
-  "at": "2026-12-22T03:57:09.851720+00:00",
+  "at": "2026-12-23T03:20:56.877099+00:00",
   "source": "YouTube",
-  "error": "5 / 6 个频道未更新",
+  "error": "",
   "checks": [
     {
       "brand": "GENTLE MONSTER",
       "id": "UCzsa6G23UA7EzsZJWiucwBw",
-      "at": "2026-12-22T03:56:35+00:00",
-      "ok": false,
-      "reason": "HTTP Error 503: Service Unavailable",
-      "last_success": "2026-12-21T02:09:39.199Z"
+      "at": "2026-12-23T03:20:55+00:00",
+      "ok": true,
+      "last_success": "2026-12-23T03:20:56.714Z"
     },
     {
       "brand": "J.ESTINA",
       "id": "UC7e-MHte0nu3HkFxJfsTGZQ",
-      "at": "2026-12-22T03:56:42+00:00",
-      "ok": false,
-      "reason": "HTTP Error 503: Service Unavailable",
-      "last_success": "2026-12-21T02:09:39.199Z"
+      "at": "2026-12-23T03:20:55+00:00",
+      "ok": true,
+      "last_success": "2026-12-23T03:20:56.714Z"
     },
     {
       "brand": "STAND OIL",
       "id": "UCAkLbLYYdIbW49uw5bmVUlg",
-      "at": "2026-12-22T03:56:49+00:00",
-      "ok": false,
-      "reason": "HTTP Error 503: Service Unavailable",
-      "last_success": "2026-12-21T02:09:39.199Z"
+      "at": "2026-12-23T03:20:55+00:00",
+      "ok": true,
+      "last_success": "2026-12-23T03:20:56.714Z"
     },
     {
       "brand": "PICCASSO BRUSH",
       "id": "UC4_-vbeZN3B3W5EfTzz-9sA",
-      "at": "2026-12-22T03:56:55+00:00",
-      "ok": false,
-      "reason": "HTTP Error 503: Service Unavailable",
-      "last_success": "2026-12-21T02:09:39.199Z"
+      "at": "2026-12-23T03:20:55+00:00",
+      "ok": true,
+      "last_success": "2026-12-23T03:20:56.714Z"
     },
     {
       "brand": "VODANA",
       "id": "UCUfgUzQDy7fTWd_64OMiXwA",
-      "at": "2026-12-22T03:57:02+00:00",
-      "ok": false,
-      "reason": "HTTP Error 503: Service Unavailable",
-      "last_success": "2026-12-21T02:09:39.199Z"
+      "at": "2026-12-23T03:20:56+00:00",
+      "ok": true,
+      "last_success": "2026-12-23T03:20:56.714Z"
     },
     {
       "brand": "STONEHENgE",
       "id": "UC6HxuvGkgRPQxi9be95ldfg",
-      "at": "2026-12-22T03:57:09+00:00",
+      "at": "2026-12-23T03:20:56+00:00",
       "ok": true,
-      "last_success": "2026-12-22T03:57:09.849Z"
+      "last_success": "2026-12-23T03:20:56.714Z"
     }
   ]
 }

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "TikTok 品牌提及 · J.ESTINA",
+  "observed_at": "2026-12-23T03:21:05.849Z",
+  "provider": "ScrapeCreators",
+  "method": "韩国品牌提及 · 官方账号待核实",
+  "posts": [
+    {
+      "id": "tt:7719894565251058962",
+      "platform": "TikTok",
+      "account": "@rqwll3",
+      "url": "https://www.tiktok.com/@rqwll3/video/7719894565251058962",
+      "text": "정품 제이에스티나 지갑 판매♡ #제이에스티나 #카드지갑 #지갑추천 #잡동사니 #나눔",
+      "published_at": "2026-12-16T13:33:51Z",
+      "keywords": [
+        "나눔",
+        "잡동사니",
+        "제이에스티나",
+        "지갑추천",
+        "카드지갑"
+      ],
+      "kind": "视频",
+      "views": 312,
+      "likes": 5,
+      "comments": 3,
+      "shares": 1,
+      "saves": 1
+    },
+    {
+      "id": "tt:7719827017088126230",
+      "platform": "TikTok",
+      "account": "@user2981174303222",
+      "url": "https://www.tiktok.com/@user2981174303222/video/7719827017088126230",
+      "text": "제이에스티나 잠실 팝업에 나타난 아이유(IU)",
+      "published_at": "2026-12-16T09:11:40Z",
+      "keywords": [
+        "快闪店"
+      ],
+      "kind": "视频",
+      "views": 99,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+    },
+    {
+      "id": "tt:7719826250574957846",
+      "platform": "TikTok",
+      "account": "@user4554210766007",
+      "url": "https://www.tiktok.com/@user4554210766007/video/7719826250574957846",
+      "text": "제이에스티나 잠실 팝업에 나타난 아이유(IU)-1",
+      "published_at": "2026-12-16T09:08:42Z",
+      "keywords": [
+        "快闪店"
+      ],
+      "kind": "视频",
+      "views": 130,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+    }
+  ],
+  "ads": [],
+  "ad_checks": [],
+  "topics": [],
+  "tracked_brand": "J.ESTINA",
+  "examined": 10
+}

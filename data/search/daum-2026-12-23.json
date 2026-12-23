@@ -1,0 +1,58 @@
+{
+  "source": "Daum",
+  "url": "https://m.daum.net/",
+  "period": "오늘 12:10 기준",
+  "entries": [
+    {
+      "rank": 1,
+      "term": "신지원 탄핵규탄 대학생 응원",
+      "url": "https://m.search.daum.net/search?w=tot&DA=RT1&rtmaxcoll=AIO,NNS,DNS&q=%EC%8B%A0%EC%A7%80%EC%9B%90+%ED%83%84%ED%95%B5%EA%B7%9C%ED%83%84+%EB%8C%80%ED%95%99%EC%83%9D+%EC%9D%91%EC%9B%90"
+    },
+    {
+      "rank": 2,
+      "term": "차경은 결혼식 공개",
+      "url": "https://m.search.daum.net/search?w=tot&DA=RT1&rtmaxcoll=AIO,NNS,DNS&q=%EC%B0%A8%EA%B2%BD%EC%9D%80+%EA%B2%B0%ED%98%BC%EC%8B%9D+%EA%B3%B5%EA%B0%9C"
+    },
+    {
+      "rank": 3,
+      "term": "서천 지진",
+      "url": "https://m.search.daum.net/search?w=tot&DA=RT1&rtmaxcoll=AIO,NNS,DNS&q=%EC%84%9C%EC%B2%9C+%EC%A7%80%EC%A7%84"
+    },
+    {
+      "rank": 4,
+      "term": "박지현 조희대 탄핵소추 철회 요구",
+      "url": "https://m.search.daum.net/search?w=tot&DA=RT1&rtmaxcoll=AIO,NNS,DNS&q=%EB%B0%95%EC%A7%80%ED%98%84+%EC%A1%B0%ED%9D%AC%EB%8C%80+%ED%83%84%ED%95%B5%EC%86%8C%EC%B6%94+%EC%B2%A0%ED%9A%8C+%EC%9A%94%EA%B5%AC"
+    },
+    {
+      "rank": 5,
+      "term": "이재명 침묵",
+      "url": "https://m.search.daum.net/search?w=tot&DA=RT1&rtmaxcoll=AIO,NNS,DNS&q=%EC%9D%B4%EC%9E%AC%EB%AA%85+%EC%B9%A8%EB%AC%B5"
+    },
+    {
+      "rank": 6,
+      "term": "곽상언 서울대 결의 평가",
+      "url": "https://m.search.daum.net/search?w=tot&DA=RT1&rtmaxcoll=AIO,NNS,DNS&q=%EA%B3%BD%EC%83%81%EC%96%B8+%EC%84%9C%EC%9A%B8%EB%8C%80+%EA%B2%B0%EC%9D%98+%ED%8F%89%EA%B0%80"
+    },
+    {
+      "rank": 7,
+      "term": "엠디에스 코리아",
+      "url": "https://m.search.daum.net/search?w=tot&DA=RT1&rtmaxcoll=AIO,NNS,DNS&q=%EC%97%A0%EB%94%94%EC%97%90%EC%8A%A4+%EC%BD%94%EB%A6%AC%EC%95%84"
+    },
+    {
+      "rank": 8,
+      "term": "대학생 분노",
+      "url": "https://m.search.daum.net/search?w=tot&DA=RT1&rtmaxcoll=AIO,NNS,DNS&q=%EB%8C%80%ED%95%99%EC%83%9D+%EB%B6%84%EB%85%B8"
+    },
+    {
+      "rank": 9,
+      "term": "클린트 이스트우드 별세",
+      "url": "https://m.search.daum.net/search?w=tot&DA=RT1&rtmaxcoll=AIO,NNS,DNS&q=%ED%81%B4%EB%A6%B0%ED%8A%B8+%EC%9D%B4%EC%8A%A4%ED%8A%B8%EC%9A%B0%EB%93%9C+%EB%B3%84%EC%84%B8"
+    },
+    {
+      "rank": 10,
+      "term": "증권사들 코스피 전망",
+      "url": "https://m.search.daum.net/search?w=tot&DA=RT1&rtmaxcoll=AIO,NNS,DNS&q=%EC%A6%9D%EA%B6%8C%EC%82%AC%EB%93%A4+%EC%BD%94%EC%8A%A4%ED%94%BC+%EC%A0%84%EB%A7%9D"
+    }
+  ],
+  "observed_at": "2026-12-23T03:21:56+00:00"
+}
