@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "TikTok · BLUE ELEPHANT",
+  "observed_at": "2026-12-24T03:19:25.417Z",
+  "provider": "TikTok 公开主页 + ScrapeCreators",
+  "method": "免费主页展示，第三方补核新视频",
+  "posts": [
+    {
+      "id": "tt:7722322393280056594",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7722322393280056594",
+      "text": "Coffee for Two. SAGE khaki crystal SAGE black",
+      "keywords": [],
+      "kind": "视频",
+      "views": 111,
+      "published_at": "2026-12-23T02:35:04Z"
+    },
+    {
+      "id": "tt:7722308659279105298",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7722308659279105298",
+      "text": "Whistling in Paris. MYRON red wine SHILO nude beige",
+      "keywords": [],
+      "kind": "视频",
+      "views": 663,
+      "published_at": "2026-12-23T01:41:45Z"
+    },
+    {
+      "id": "tt:7718760737774062868",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7718760737774062868",
+      "text": "Between takes on our new campaign, ‘LOOK AGAIN’.",
+      "keywords": [],
+      "kind": "视频",
+      "views": 819,
+      "published_at": "2026-12-13T12:13:58Z"
+    },
+    {
+      "id": "tt:7718618847317642517",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7718618847317642517",
+      "text": "Available at the official BLUE ELEPHANT online store and at select stores worldwide. BLUE ELEPHANT Beverly Hills, Los Angeles BLUE ELEPHANT Harajuku, Tokyo BLUE ELEPHANT Shinjuku, Tokyo BLUE ELEPHANT Space Seongsu, Seoul BLUE ELEPHANT Space Myeongdong, Seoul BLUE ELEPHANT Myeongdong Flagship, Seoul BLUE ELEPHANT Space Jeju BLUE ELEPHANT Aewol, Jeju BLUE ELEPHANT Gwangalli, Busan BLUE ELEPHANT Haeundae, Busan",
+      "keywords": [],
+      "kind": "视频",
+      "views": 179,
+      "published_at": "2026-12-13T03:03:20Z"
+    },
+    {
+      "id": "tt:7718589350451088660",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7718589350451088660",
+      "text": "DONOR ash brown DONOR grey DONOR black",
+      "keywords": [],
+      "kind": "视频",
+      "views": 441,
+      "published_at": "2026-12-13T01:08:56Z"
+    },
+    {
+      "id": "tt:7718391846287772948",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7718391846287772948",
+      "text": "GALE black ASTER black FAYE black MAVE black ASTER coffee crystal",
+      "keywords": [],
+      "kind": "视频",
+      "views": 201,
+      "published_at": "2026-12-12T12:22:30Z"
+    },
+    {
+      "id": "tt:7718255863030369557",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7718255863030369557",
+      "text": "GOIL taupe crystal FAYE black FAYE leopard MYRON red wine SHILO black",
+      "keywords": [],
+      "kind": "视频",
+      "views": 884,
+      "published_at": "2026-12-12T03:34:49Z"
+    },
+    {
+      "id": "tt:7718217169296772358",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7718217169296772358",
+      "text": "SAGE black SHILO nude beige MYRON black CADE jelly beige GALE taupe crystal",
+      "keywords": [],
+      "kind": "视频",
+      "views": 347,
+      "published_at": "2026-12-12T01:04:45Z"
+    },
+    {
+      "id": "tt:7718015724857347348",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7718015724857347348",
+      "text": "FAYE khaki crystal MAVE red wine SALO leopard BOND black BOND taupe crystal SALO olive",
+      "keywords": [],
+      "kind": "视频",
+      "views": 852,
+      "published_at": "2026-12-11T12:02:52Z"
+    },
+    {
+      "id": "tt:7722684518607424776",
+      "platform": "TikTok",
+      "account": "BLUE ELEPHANT",
+      "url": "https://www.tiktok.com/@blueelephant_official/video/7722684518607424776",
+      "text": "One, two, almost.\n\nMYRON-S leopard\nSHILO-S black",
+      "published_at": "2026-12-24T02:00:34Z",
+      "keywords": [],
+      "kind": "视频",
+      "views": 30,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+    }
+  ],
+  "ads": [],
+  "ad_checks": [],
+  "topics": []
+}
