@@ -1,0 +1,266 @@
+{
+  "source": "BrunchStory",
+  "url": "https://brunch.co.kr/keyword/%EC%A3%BC%EC%96%BC%EB%A6%AC",
+  "period": "2026-11-30 至 2026-12-25",
+  "topics": [
+    "가방",
+    "주얼리",
+    "안경",
+    "헤어스타일"
+  ],
+  "attempted": 12,
+  "articles": [
+    {
+      "url": "https://brunch.co.kr/@introvert-life/482",
+      "title": "28. 흔적",
+      "published_at": "2026-12-25T12:00:22+09:00",
+      "topics": [
+        "가방"
+      ],
+      "tags": [
+        "가방",
+        "그림자"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@tonysungsik/95",
+      "title": "AI 안경을 쓰지 않은 사람들",
+      "published_at": "2026-12-25T10:27:56+09:00",
+      "topics": [
+        "안경"
+      ],
+      "tags": [
+        "AI",
+        "UX",
+        "안경"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@supims/1153",
+      "title": "안경을 쓰는 내가 AI 안경을 선택하지 않으려는 이유",
+      "published_at": "2026-12-25T09:32:22+09:00",
+      "topics": [
+        "안경"
+      ],
+      "tags": [
+        "AI",
+        "건강",
+        "안경"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@1110b8f3ed5d456/326",
+      "title": "잃어버린카키색가바에 수첩에 이름들이 ...",
+      "published_at": "2026-12-25T08:24:50+09:00",
+      "topics": [
+        "가방"
+      ],
+      "tags": [
+        "가방",
+        "수첩"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@eunparang/4009",
+      "title": "가방을 내려놓은 자리",
+      "published_at": "2026-12-25T00:00:22+09:00",
+      "topics": [
+        "가방"
+      ],
+      "tags": [
+        "가방",
+        "길이",
+        "카네기"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@834df4158dfe470/11",
+      "title": "2화. 제미나이가 안경 카메라를 못 본다고?",
+      "published_at": "2026-12-24T19:44:50+09:00",
+      "topics": [
+        "안경"
+      ],
+      "tags": [
+        "개발",
+        "안경",
+        "카메라"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@fae71a11f52349e/3038",
+      "title": "대항해시대의 스페인인 헤어스타일은 대머리에 가까웠다",
+      "published_at": "2026-12-16T23:20:48+09:00",
+      "topics": [
+        "헤어스타일"
+      ],
+      "tags": [
+        "대머리",
+        "스페인",
+        "헤어스타일"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@yeirene/1917",
+      "title": "장면",
+      "published_at": "2026-12-14T20:24:55+09:00",
+      "topics": [
+        "주얼리"
+      ],
+      "tags": [
+        "아빠",
+        "일기",
+        "주얼리"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@tubetint/1214",
+      "title": " 20년대 진정한 뷰티 혁명가 콜린 무어",
+      "published_at": "2026-12-08T07:23:10+09:00",
+      "topics": [
+        "헤어스타일"
+      ],
+      "tags": [
+        "보브",
+        "헤어스타일"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@4ee2725c71714e2/1210",
+      "title": "落詩(낙서 또는 詩) - 276",
+      "published_at": "2026-12-04T10:32:28+09:00",
+      "topics": [
+        "헤어스타일"
+      ],
+      "tags": [
+        "명품",
+        "헤어스타일"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@yunsiljang/36",
+      "title": "작은 파우치 하나에서 시작된 취향의 비즈니스",
+      "published_at": "2026-12-02T14:42:19+09:00",
+      "topics": [
+        "주얼리"
+      ],
+      "tags": [
+        "덴마크",
+        "브랜드스토리",
+        "주얼리"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@imusecom/210",
+      "title": "[주얼리] 보이지 않는 기술, 피어나는 보석의 예술",
+      "published_at": "2026-11-30T04:07:21+09:00",
+      "topics": [
+        "주얼리"
+      ],
+      "tags": [
+        "보석",
+        "세팅",
+        "주얼리"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "term": "AI",
+      "count": 2,
+      "url": "https://brunch.co.kr/@tonysungsik/95"
+    },
+    {
+      "term": "그림자",
+      "count": 1,
+      "url": "https://brunch.co.kr/@introvert-life/482"
+    },
+    {
+      "term": "UX",
+      "count": 1,
+      "url": "https://brunch.co.kr/@tonysungsik/95"
+    },
+    {
+      "term": "건강",
+      "count": 1,
+      "url": "https://brunch.co.kr/@supims/1153"
+    },
+    {
+      "term": "수첩",
+      "count": 1,
+      "url": "https://brunch.co.kr/@1110b8f3ed5d456/326"
+    },
+    {
+      "term": "길이",
+      "count": 1,
+      "url": "https://brunch.co.kr/@eunparang/4009"
+    },
+    {
+      "term": "카네기",
+      "count": 1,
+      "url": "https://brunch.co.kr/@eunparang/4009"
+    },
+    {
+      "term": "개발",
+      "count": 1,
+      "url": "https://brunch.co.kr/@834df4158dfe470/11"
+    },
+    {
+      "term": "카메라",
+      "count": 1,
+      "url": "https://brunch.co.kr/@834df4158dfe470/11"
+    },
+    {
+      "term": "대머리",
+      "count": 1,
+      "url": "https://brunch.co.kr/@fae71a11f52349e/3038"
+    },
+    {
+      "term": "스페인",
+      "count": 1,
+      "url": "https://brunch.co.kr/@fae71a11f52349e/3038"
+    },
+    {
+      "term": "아빠",
+      "count": 1,
+      "url": "https://brunch.co.kr/@yeirene/1917"
+    },
+    {
+      "term": "일기",
+      "count": 1,
+      "url": "https://brunch.co.kr/@yeirene/1917"
+    },
+    {
+      "term": "보브",
+      "count": 1,
+      "url": "https://brunch.co.kr/@tubetint/1214"
+    },
+    {
+      "term": "명품",
+      "count": 1,
+      "url": "https://brunch.co.kr/@4ee2725c71714e2/1210"
+    },
+    {
+      "term": "덴마크",
+      "count": 1,
+      "url": "https://brunch.co.kr/@yunsiljang/36"
+    },
+    {
+      "term": "브랜드스토리",
+      "count": 1,
+      "url": "https://brunch.co.kr/@yunsiljang/36"
+    },
+    {
+      "term": "보석",
+      "count": 1,
+      "url": "https://brunch.co.kr/@imusecom/210"
+    },
+    {
+      "term": "세팅",
+      "count": 1,
+      "url": "https://brunch.co.kr/@imusecom/210"
+    }
+  ],
+  "topic_failures": [],
+  "article_failures": 0,
+  "observed_at": "2026-12-25T03:12:00+00:00"
+}
