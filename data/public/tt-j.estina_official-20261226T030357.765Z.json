@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "TikTok 品牌提及 · J.ESTINA",
+  "observed_at": "2026-12-26T03:03:57.765Z",
+  "provider": "ScrapeCreators",
+  "method": "韩国品牌提及 · 官方账号待核实",
+  "posts": [
+    {
+      "id": "tt:7722054120613448978",
+      "platform": "TikTok",
+      "account": "@review_komo",
+      "url": "https://www.tiktok.com/@review_komo/video/7722054120613448978",
+      "text": "[#15] 쇼핑백+메시지카드까지 다 주는 제이에스티나 더블 하트 목걸이(49,000원 · 54% 할인)입니다. 925 실버 로즈골드 도금에 과하지 않은 하트 펜던트라 크리스마스·연말 선물로 추천드립니다. 제품 링크는 프로필 링크에서 [#15]로 확인해 주세요! #쿠팡꿀템 #쿠팡추천템 #제이에스티나 #목걸이추천 #크리스마스선물 #여자친구선물 #연말선물 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+      "published_at": "2026-12-22T09:14:11Z",
+      "keywords": [
+        "15",
+        "节日",
+        "목걸이추천",
+        "여자친구선물",
+        "연말선물",
+        "제이에스티나",
+        "쿠팡꿀템",
+        "쿠팡추천템",
+        "크리스마스선물"
+      ],
+      "kind": "视频",
+      "views": 126,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+    },
+    {
+      "id": "tt:7719827326355213590",
+      "platform": "TikTok",
+      "account": "@user2981174303222",
+      "url": "https://www.tiktok.com/@user2981174303222/video/7719827326355213590",
+      "text": "제이에스티나 팬싸 입장하는 아이유 #IU",
+      "published_at": "2026-12-16T09:12:56Z",
+      "keywords": [
+        "iu"
+      ],
+      "kind": "视频",
+      "views": 595,
+      "likes": 22,
+      "comments": 1,
+      "shares": 0,
+      "saves": 2
+    },
+    {
+      "id": "tt:7719826250574957846",
+      "platform": "TikTok",
+      "account": "@user4554210766007",
+      "url": "https://www.tiktok.com/@user4554210766007/video/7719826250574957846",
+      "text": "제이에스티나 잠실 팝업에 나타난 아이유(IU)-1",
+      "published_at": "2026-12-16T09:08:42Z",
+      "keywords": [
+        "快闪店"
+      ],
+      "kind": "视频",
+      "views": 132,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+    },
+    {
+      "id": "tt:7719305407130373382",
+      "platform": "TikTok",
+      "account": "@lysusu0987",
+      "url": "https://www.tiktok.com/@lysusu0987/video/7719305407130373382",
+      "text": "연말 선물 고민 끝! 10만 원대 제이에스티나 목걸이+귀걸이 세트 🎁 정가 168,000원 → 20% 특가 134,400원 ✨ 프로필 링크에서 바로 확인해 보세요! #제이에스티나 #목걸이귀걸이세트 #연말선물 #여자친구선물 #10만원대선물 #가성비선물 #아이유목걸이",
+      "published_at": "2026-12-14T23:27:58Z",
+      "keywords": [
+        "10만원대선물",
+        "가성비선물",
+        "목걸이귀걸이세트",
+        "아이유목걸이",
+        "여자친구선물",
+        "연말선물",
+        "제이에스티나"
+      ],
+      "kind": "视频",
+      "views": 190,
+      "likes": 10,
+      "comments": 0,
+      "shares": 2,
+      "saves": 0
+    },
+    {
+      "id": "tt:7716025835878173958",
+      "platform": "TikTok",
+      "account": "@anikapaulasboutique",
+      "url": "https://www.tiktok.com/@anikapaulasboutique/video/7716025835878173958",
+      "text": "J.estina slim long wallet  Color blush pink PHP 1600 FREE DUST BAG FREE SHIPPING DISCLAIMER: We are not associated with any of the brand featured. All trademarks and copyrights reserved to the original brand holders. #Prelovedbags #Prelovedbagsph #Prelovedbagsjapan #Prelovedbagskorea #vintagebag ",
+      "published_at": "2026-12-06T03:21:09Z",
+      "keywords": [
+        "prelovedbags",
+        "prelovedbagsjapan",
+        "prelovedbagskorea",
+        "prelovedbagsph",
+        "vintagebag",
+        "包袋"
+      ],
+      "kind": "视频",
+      "views": 103,
+      "likes": 2,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0
+    }
+  ],
+  "ads": [],
+  "ad_checks": [],
+  "topics": [],
+  "tracked_brand": "J.ESTINA",
+  "examined": 6
+}

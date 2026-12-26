@@ -1,50 +1,49 @@
 {
-  "at": "2026-12-25T03:10:43.925526+00:00",
+  "at": "2026-12-26T03:03:50.897585+00:00",
   "source": "YouTube",
-  "error": "1 / 6 个频道未更新",
+  "error": "",
   "checks": [
     {
       "brand": "GENTLE MONSTER",
       "id": "UCzsa6G23UA7EzsZJWiucwBw",
-      "at": "2026-12-25T03:10:15+00:00",
+      "at": "2026-12-26T03:03:50+00:00",
       "ok": true,
-      "last_success": "2026-12-25T03:10:43.922Z"
+      "last_success": "2026-12-26T03:03:50.856Z"
     },
     {
       "brand": "J.ESTINA",
       "id": "UC7e-MHte0nu3HkFxJfsTGZQ",
-      "at": "2026-12-25T03:10:18+00:00",
+      "at": "2026-12-26T03:03:50+00:00",
       "ok": true,
-      "last_success": "2026-12-25T03:10:43.922Z"
+      "last_success": "2026-12-26T03:03:50.856Z"
     },
     {
       "brand": "STAND OIL",
       "id": "UCAkLbLYYdIbW49uw5bmVUlg",
-      "at": "2026-12-25T03:10:26+00:00",
+      "at": "2026-12-26T03:03:50+00:00",
       "ok": true,
-      "last_success": "2026-12-25T03:10:43.922Z"
+      "last_success": "2026-12-26T03:03:50.856Z"
     },
     {
       "brand": "PICCASSO BRUSH",
       "id": "UC4_-vbeZN3B3W5EfTzz-9sA",
-      "at": "2026-12-25T03:10:35+00:00",
+      "at": "2026-12-26T03:03:50+00:00",
       "ok": true,
-      "last_success": "2026-12-25T03:10:43.922Z"
+      "last_success": "2026-12-26T03:03:50.856Z"
     },
     {
       "brand": "VODANA",
       "id": "UCUfgUzQDy7fTWd_64OMiXwA",
-      "at": "2026-12-25T03:10:36+00:00",
-      "ok": false,
-      "reason": "HTTP Error 503: Service Unavailable",
-      "last_success": "2026-12-23T03:20:56.714Z"
+      "at": "2026-12-26T03:03:50+00:00",
+      "ok": true,
+      "last_success": "2026-12-26T03:03:50.856Z"
     },
     {
       "brand": "STONEHENgE",
       "id": "UC6HxuvGkgRPQxi9be95ldfg",
-      "at": "2026-12-25T03:10:43+00:00",
+      "at": "2026-12-26T03:03:50+00:00",
       "ok": true,
-      "last_success": "2026-12-25T03:10:43.922Z"
+      "last_success": "2026-12-26T03:03:50.856Z"
     }
   ]
 }

@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "Meta 广告库 · 1285734381280956",
+  "observed_at": "2026-12-26T03:04:18.258Z",
+  "provider": "ScrapeCreators",
+  "method": "广告主主页首批素材",
+  "posts": [],
+  "ads": [
+    {
+      "id": "1972401474142009",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "컨템포러리 패션 아이웨어. \n블루엘리펀트 신상품을 무신사에서 만나보세요.",
+      "url": "https://www.facebook.com/ads/library/?id=1972401474142009",
+      "status": "active",
+      "start": "2026-12-03",
+      "kind": "DPA"
+    },
+    {
+      "id": "1187716000483984",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=1187716000483984",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "1496407009113520",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=1496407009113520",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "2201606100566844",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=2201606100566844",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "1638333097441448",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "다시 바라보게 되는 순간, LOOK AGAIN",
+      "url": "https://www.facebook.com/ads/library/?id=1638333097441448",
+      "status": "active",
+      "start": "2026-12-10",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "2180335320020291",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "다시 바라보게 되는 순간, LOOK AGAIN",
+      "url": "https://www.facebook.com/ads/library/?id=2180335320020291",
+      "status": "active",
+      "start": "2026-12-10",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "1517588224768988",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=1517588224768988",
+      "status": "active",
+      "start": "2026-12-15",
+      "kind": "DPA"
+    },
+    {
+      "id": "4234739210157434",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=4234739210157434",
+      "status": "active",
+      "start": "2026-12-15",
+      "kind": "DPA"
+    },
+    {
+      "id": "1023266347517359",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "다시 바라보게 되는 순간, LOOK AGAIN",
+      "url": "https://www.facebook.com/ads/library/?id=1023266347517359",
+      "status": "active",
+      "start": "2026-12-10",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "2538717039957697",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=2538717039957697",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "1709335503874669",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "지금 공식몰에서 만나보세요",
+      "url": "https://www.facebook.com/ads/library/?id=1709335503874669",
+      "status": "active",
+      "start": "2026-12-17",
+      "kind": "DPA"
+    },
+    {
+      "id": "2180653899326543",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=2180653899326543",
+      "status": "active",
+      "start": "2026-12-20",
+      "kind": "DPA"
+    },
+    {
+      "id": "3652542501573583",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "다시 바라보게 되는 순간, LOOK AGAIN",
+      "url": "https://www.facebook.com/ads/library/?id=3652542501573583",
+      "status": "active",
+      "start": "2026-12-10",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "2310337083155233",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=2310337083155233",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "1518751590201715",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "다시 바라보게 되는 순간, LOOK AGAIN",
+      "url": "https://www.facebook.com/ads/library/?id=1518751590201715",
+      "status": "active",
+      "start": "2026-12-10",
+      "kind": "DCO"
+    },
+    {
+      "id": "1737539928382039",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=1737539928382039",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "2228676661049086",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=2228676661049086",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "1106506258870938",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=1106506258870938",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "1453044166290056",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "",
+      "url": "https://www.facebook.com/ads/library/?id=1453044166290056",
+      "status": "active",
+      "start": "2026-11-19",
+      "kind": "DPA"
+    },
+    {
+      "id": "1751257769762119",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "지금 공식몰에서 만나보세요",
+      "url": "https://www.facebook.com/ads/library/?id=1751257769762119",
+      "status": "active",
+      "start": "2026-12-17",
+      "kind": "DPA"
+    },
+    {
+      "id": "1867556751340096",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "다시 바라보게 되는 순간, LOOK AGAIN",
+      "url": "https://www.facebook.com/ads/library/?id=1867556751340096",
+      "status": "active",
+      "start": "2026-12-14",
+      "kind": "DCO"
+    },
+    {
+      "id": "2467296653802349",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "⠀ \nWhistling in Paris.\n\nMYRON red wine\nSHILO nude beige",
+      "url": "https://www.facebook.com/ads/library/?id=2467296653802349",
+      "status": "active",
+      "start": "2026-12-23",
+      "kind": "VIDEO"
+    },
+    {
+      "id": "1503889301934819",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "다시 바라보게 되는 순간, LOOK AGAIN",
+      "url": "https://www.facebook.com/ads/library/?id=1503889301934819",
+      "status": "active",
+      "start": "2026-12-14",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "2175992426641065",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "다시 바라보게 되는 순간, LOOK AGAIN",
+      "url": "https://www.facebook.com/ads/library/?id=2175992426641065",
+      "status": "active",
+      "start": "2026-12-10",
+      "kind": "DCO"
+    },
+    {
+      "id": "1150607711097593",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "⠀ \nCoffee for Two.\n\nSAGE khaki crystal\nSAGE black",
+      "url": "https://www.facebook.com/ads/library/?id=1150607711097593",
+      "status": "active",
+      "start": "2026-12-24",
+      "kind": "VIDEO"
+    },
+    {
+      "id": "1205279371847472",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "따뜻한 홀리데이 스타일의 완성. \n블루 엘리펀트 아이웨어로 감각적인 무드를 더하세요.",
+      "url": "https://www.facebook.com/ads/library/?id=1205279371847472",
+      "status": "active",
+      "start": "2026-12-23",
+      "kind": "VIDEO"
+    },
+    {
+      "id": "1149627174454476",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "다시 바라보게 되는 순간, LOOK AGAIN",
+      "url": "https://www.facebook.com/ads/library/?id=1149627174454476",
+      "status": "active",
+      "start": "2026-12-10",
+      "kind": "DCO"
+    },
+    {
+      "id": "4091778324297079",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "⠀ \nOne, two, almost.\n\nMYRON-S leopard\nSHILO-S black",
+      "url": "https://www.facebook.com/ads/library/?id=4091778324297079",
+      "status": "active",
+      "start": "2026-12-24",
+      "kind": "VIDEO"
+    },
+    {
+      "id": "2062182434474272",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "다시 바라보게 되는 순간, LOOK AGAIN",
+      "url": "https://www.facebook.com/ads/library/?id=2062182434474272",
+      "status": "active",
+      "start": "2026-12-10",
+      "kind": "VIDEO"
+    },
+    {
+      "id": "1842875929940687",
+      "page_id": "1285734381280956",
+      "account": "BLUE ELEPHANT",
+      "text": "다시 바라보게 되는 순간, LOOK AGAIN",
+      "url": "https://www.facebook.com/ads/library/?id=1842875929940687",
+      "status": "active",
+      "start": "2026-12-10",
+      "kind": "DCO"
+    }
+  ],
+  "ad_checks": [
+    {
+      "account": "BLUE ELEPHANT",
+      "page_id": "1285734381280956",
+      "count": null,
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KR&view_all_page_id=1285734381280956"
+    }
+  ],
+  "topics": []
+}
