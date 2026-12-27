@@ -1,0 +1,271 @@
+{
+  "source": "BrunchStory",
+  "url": "https://brunch.co.kr/keyword/%EC%A3%BC%EC%96%BC%EB%A6%AC",
+  "period": "2026-11-30 至 2026-12-27",
+  "topics": [
+    "가방",
+    "주얼리",
+    "안경",
+    "헤어스타일"
+  ],
+  "attempted": 12,
+  "articles": [
+    {
+      "url": "https://brunch.co.kr/@umm-dealicious/59",
+      "title": "가방 속 물건 4. 테이프",
+      "published_at": "2026-12-27T09:00:11+09:00",
+      "topics": [
+        "가방"
+      ],
+      "tags": [
+        "가방",
+        "업무노하우",
+        "촬영스킬"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@kyuridream/77",
+      "title": "안경 하나에 담긴 마음",
+      "published_at": "2026-12-27T02:46:36+09:00",
+      "topics": [
+        "안경"
+      ],
+      "tags": [
+        "남편",
+        "안경"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@tonyshin/198",
+      "title": "[2부 캘리포니아의 초연]",
+      "published_at": "2026-12-26T20:00:13+09:00",
+      "topics": [
+        "가방"
+      ],
+      "tags": [
+        "가방",
+        "소리"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@reedoc/325",
+      "title": "우산 밖의 어깨",
+      "published_at": "2026-12-26T19:01:25+09:00",
+      "topics": [
+        "가방"
+      ],
+      "tags": [
+        "가방",
+        "우산"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@jyoungstone/184",
+      "title": "AI 해킹 5일 비용이 4만 원, 관세청도 뚫렸어요",
+      "published_at": "2026-12-26T18:45:36+09:00",
+      "topics": [
+        "안경"
+      ],
+      "tags": [
+        "AI",
+        "관세청",
+        "안경"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@826f12b6cfa5472/97",
+      "title": "반세기 가까이 내 얼굴에 머문 것",
+      "published_at": "2026-12-26T18:07:38+09:00",
+      "topics": [
+        "안경"
+      ],
+      "tags": [
+        "시력",
+        "안경",
+        "얼굴"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@ff91f0e4a1d5412/281",
+      "title": "제2부 — 보는 사람과 보이는 사람",
+      "published_at": "2026-12-25T23:19:19+09:00",
+      "topics": [
+        "헤어스타일"
+      ],
+      "tags": [
+        "미용실",
+        "해외여행",
+        "헤어스타일"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@fae71a11f52349e/3038",
+      "title": "대항해시대의 스페인인 헤어스타일은 대머리에 가까웠다",
+      "published_at": "2026-12-16T23:20:48+09:00",
+      "topics": [
+        "헤어스타일"
+      ],
+      "tags": [
+        "대머리",
+        "스페인",
+        "헤어스타일"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@yeirene/1917",
+      "title": "장면",
+      "published_at": "2026-12-14T20:24:55+09:00",
+      "topics": [
+        "주얼리"
+      ],
+      "tags": [
+        "아빠",
+        "일기",
+        "주얼리"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@tubetint/1214",
+      "title": " 20년대 진정한 뷰티 혁명가 콜린 무어",
+      "published_at": "2026-12-08T07:23:10+09:00",
+      "topics": [
+        "헤어스타일"
+      ],
+      "tags": [
+        "보브",
+        "헤어스타일"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@yunsiljang/36",
+      "title": "작은 파우치 하나에서 시작된 취향의 비즈니스",
+      "published_at": "2026-12-02T14:42:19+09:00",
+      "topics": [
+        "주얼리"
+      ],
+      "tags": [
+        "덴마크",
+        "브랜드스토리",
+        "주얼리"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@imusecom/210",
+      "title": "[주얼리] 보이지 않는 기술, 피어나는 보석의 예술",
+      "published_at": "2026-11-30T04:07:21+09:00",
+      "topics": [
+        "주얼리"
+      ],
+      "tags": [
+        "보석",
+        "세팅",
+        "주얼리"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "term": "업무노하우",
+      "count": 1,
+      "url": "https://brunch.co.kr/@umm-dealicious/59"
+    },
+    {
+      "term": "촬영스킬",
+      "count": 1,
+      "url": "https://brunch.co.kr/@umm-dealicious/59"
+    },
+    {
+      "term": "남편",
+      "count": 1,
+      "url": "https://brunch.co.kr/@kyuridream/77"
+    },
+    {
+      "term": "소리",
+      "count": 1,
+      "url": "https://brunch.co.kr/@tonyshin/198"
+    },
+    {
+      "term": "우산",
+      "count": 1,
+      "url": "https://brunch.co.kr/@reedoc/325"
+    },
+    {
+      "term": "AI",
+      "count": 1,
+      "url": "https://brunch.co.kr/@jyoungstone/184"
+    },
+    {
+      "term": "관세청",
+      "count": 1,
+      "url": "https://brunch.co.kr/@jyoungstone/184"
+    },
+    {
+      "term": "시력",
+      "count": 1,
+      "url": "https://brunch.co.kr/@826f12b6cfa5472/97"
+    },
+    {
+      "term": "얼굴",
+      "count": 1,
+      "url": "https://brunch.co.kr/@826f12b6cfa5472/97"
+    },
+    {
+      "term": "미용실",
+      "count": 1,
+      "url": "https://brunch.co.kr/@ff91f0e4a1d5412/281"
+    },
+    {
+      "term": "해외여행",
+      "count": 1,
+      "url": "https://brunch.co.kr/@ff91f0e4a1d5412/281"
+    },
+    {
+      "term": "대머리",
+      "count": 1,
+      "url": "https://brunch.co.kr/@fae71a11f52349e/3038"
+    },
+    {
+      "term": "스페인",
+      "count": 1,
+      "url": "https://brunch.co.kr/@fae71a11f52349e/3038"
+    },
+    {
+      "term": "아빠",
+      "count": 1,
+      "url": "https://brunch.co.kr/@yeirene/1917"
+    },
+    {
+      "term": "일기",
+      "count": 1,
+      "url": "https://brunch.co.kr/@yeirene/1917"
+    },
+    {
+      "term": "보브",
+      "count": 1,
+      "url": "https://brunch.co.kr/@tubetint/1214"
+    },
+    {
+      "term": "덴마크",
+      "count": 1,
+      "url": "https://brunch.co.kr/@yunsiljang/36"
+    },
+    {
+      "term": "브랜드스토리",
+      "count": 1,
+      "url": "https://brunch.co.kr/@yunsiljang/36"
+    },
+    {
+      "term": "보석",
+      "count": 1,
+      "url": "https://brunch.co.kr/@imusecom/210"
+    },
+    {
+      "term": "세팅",
+      "count": 1,
+      "url": "https://brunch.co.kr/@imusecom/210"
+    }
+  ],
+  "topic_failures": [],
+  "article_failures": 0,
+  "observed_at": "2026-12-27T02:38:35+00:00"
+}
