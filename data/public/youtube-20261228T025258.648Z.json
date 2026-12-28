@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "observed_at": "2026-12-28T02:52:58.648Z",
+  "source": "YouTube",
+  "region": "韩国",
+  "source_url": "https://developers.google.com/youtube/data/guides/push_notifications",
+  "coverage": "韩国是目标观察市场。数据为各品牌官方频道订阅源所列视频；播放量为全球累计，未按观众所在地筛选。",
+  "keyword_method": "提取原视频标题和简介中的 hashtag，以及匹配中、英、韩主题词表的词。词频为样本视频数。",
+  "terms": [
+    "眼镜",
+    "珠宝",
+    "包袋",
+    "化妆刷",
+    "美妆海绵",
+    "粉扑",
+    "化妆包",
+    "冬季",
+    "节日",
+    "快闪店",
+    "系列",
+    "合作",
+    "穿搭",
+    "幕后"
+  ],
+  "accounts": [
+    {
+      "name": "STAND OIL",
+      "id": "UCAkLbLYYdIbW49uw5bmVUlg",
+      "website": "https://standoil.kr/",
+      "category": "包袋",
+      "verification_url": "https://standoil.kr/",
+      "handle": "STAND OIL",
+      "source_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCAkLbLYYdIbW49uw5bmVUlg",
+      "profile_url": "https://www.youtube.com/channel/UCAkLbLYYdIbW49uw5bmVUlg",
+      "sample_count": 15
+    }
+  ],
+  "posts": [
+    {
+      "id": "yt:video:qqyPIXvJmVk",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=qqyPIXvJmVk",
+      "published_at": "2026-11-18T02:00:06.000Z",
+      "text": "STAND OIL 26HD 'Winter Frame'",
+      "keywords": [
+        "26hd",
+        "standoil",
+        "冬季",
+        "系列",
+        "节日",
+        "스탠드오일"
+      ],
+      "views": 228,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/qqyPIXvJmVk/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:aMorAwhURRk",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=aMorAwhURRk",
+      "published_at": "2026-08-11T02:00:29.000Z",
+      "text": "STAND OIL 26FW 'Move, Mess, Mine'",
+      "keywords": [
+        "26fw",
+        "standoil",
+        "冬季",
+        "스탠드오일"
+      ],
+      "views": 1864,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/aMorAwhURRk/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:qjk-Yx8ADXo",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=qjk-Yx8ADXo",
+      "published_at": "2026-08-10T02:00:18.000Z",
+      "text": "STAND OIL 26FW 'Move, Mess, Mine'",
+      "keywords": [
+        "26fw",
+        "standoil",
+        "冬季",
+        "스탠드오일"
+      ],
+      "views": 327,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/qjk-Yx8ADXo/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:5HYY6Vnm-hg",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=5HYY6Vnm-hg",
+      "published_at": "2026-05-28T02:50:47.000Z",
+      "text": "[𝙿𝙻𝙰𝚈𝙻𝙸𝚂𝚃] For driving somewhere far away…🛵🎵💭",
+      "keywords": [],
+      "views": 72,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/5HYY6Vnm-hg/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:lT3dOcSMtg0",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=lT3dOcSMtg0",
+      "published_at": "2026-03-04T02:00:49.000Z",
+      "text": "STAND OIL 26SS 'SO BREEZY'",
+      "keywords": [
+        "26ss",
+        "breezy",
+        "breezybag",
+        "standoil",
+        "스탠드오일"
+      ],
+      "views": 589,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i1.ytimg.com/vi/lT3dOcSMtg0/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:HHYWAWU6rt0",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=HHYWAWU6rt0",
+      "published_at": "2026-02-25T02:58:07.000Z",
+      "text": "STAND OIL 26SS ‘SO BREEZY’",
+      "keywords": [
+        "26ss",
+        "breezy",
+        "breezybag",
+        "standoil",
+        "스탠드오일"
+      ],
+      "views": 490,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i1.ytimg.com/vi/HHYWAWU6rt0/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:SByddKqfoXA",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=SByddKqfoXA",
+      "published_at": "2025-12-19T01:48:13.000Z",
+      "text": "STAND OIL 25MW 'LUCID WINTER'",
+      "keywords": [
+        "25mw",
+        "lucidwinter",
+        "standoil",
+        "冬季",
+        "스탠드오일"
+      ],
+      "views": 111,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/SByddKqfoXA/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:ottZJDZsNaw",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=ottZJDZsNaw",
+      "published_at": "2025-12-18T02:30:31.000Z",
+      "text": "STAND OIL 25MW ‘LUCID WINTER’",
+      "keywords": [
+        "25mw",
+        "lucidwinter",
+        "standoil",
+        "冬季",
+        "系列",
+        "스탠드오일"
+      ],
+      "views": 281,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/ottZJDZsNaw/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:aia15brMHUg",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=aia15brMHUg",
+      "published_at": "2025-10-24T02:50:37.000Z",
+      "text": "STAND OIL 25FW 'HAPPY TOGETHER' BTS",
+      "keywords": [
+        "幕后"
+      ],
+      "views": 78,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/aia15brMHUg/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:vk7W-DwVjNk",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=vk7W-DwVjNk",
+      "published_at": "2025-10-24T02:29:51.000Z",
+      "text": "STAND OIL 25FW ‘HAPPY TOGETHER’",
+      "keywords": [],
+      "views": 364,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/vk7W-DwVjNk/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:faGvpkitXrA",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=faGvpkitXrA",
+      "published_at": "2025-07-11T08:51:52.000Z",
+      "text": "𝗧𝗵𝗲 𝗖𝗼𝗹𝗹𝗲𝗰𝘁𝗶𝗼𝗻",
+      "keywords": [],
+      "views": 821,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/faGvpkitXrA/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:8LG_3FnOgY8",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=8LG_3FnOgY8",
+      "published_at": "2025-07-01T02:33:08.000Z",
+      "text": "𝗧𝗵𝗲 𝗖𝗼𝗹𝗹𝗲𝗰𝘁𝗶𝗼𝗻",
+      "keywords": [
+        "25hs",
+        "standoil",
+        "standoilfilm",
+        "standoilsunglasses",
+        "thecollection"
+      ],
+      "views": 1124,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i1.ytimg.com/vi/8LG_3FnOgY8/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:rIjUOzweRwY",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=rIjUOzweRwY",
+      "published_at": "2025-07-01T02:31:15.000Z",
+      "text": "𝗧𝗵𝗲 𝗖𝗼𝗹𝗹𝗲𝗰𝘁𝗶𝗼𝗻",
+      "keywords": [
+        "25hs",
+        "standoil",
+        "standoilfilm",
+        "standoilsunglasses",
+        "thecollection"
+      ],
+      "views": 593,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/rIjUOzweRwY/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:7gJL-sHgFpA",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=7gJL-sHgFpA",
+      "published_at": "2025-07-01T02:29:58.000Z",
+      "text": "𝗧𝗵𝗲 𝗖𝗼𝗹𝗹𝗲𝗰𝘁𝗶𝗼𝗻",
+      "keywords": [
+        "25hs",
+        "standoil",
+        "standoilfilm",
+        "standoilsunglasses",
+        "thecollection"
+      ],
+      "views": 2930,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/7gJL-sHgFpA/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:yDNxEkLcu_c",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=yDNxEkLcu_c",
+      "published_at": "2025-07-01T02:27:26.000Z",
+      "text": "'The Collection' Trailer",
+      "keywords": [
+        "系列"
+      ],
+      "views": 2007,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/yDNxEkLcu_c/hqdefault.jpg"
+    }
+  ],
+  "ads": [],
+  "topics": []
+}
