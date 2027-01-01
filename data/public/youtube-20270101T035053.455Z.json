@@ -1,0 +1,881 @@
+{
+  "version": 1,
+  "observed_at": "2027-01-01T03:50:53.455Z",
+  "source": "YouTube",
+  "region": "韩国",
+  "source_url": "https://developers.google.com/youtube/data/guides/push_notifications",
+  "coverage": "韩国是目标观察市场。数据为各品牌官方频道订阅源所列视频；播放量为全球累计，未按观众所在地筛选。",
+  "keyword_method": "提取原视频标题和简介中的 hashtag，以及匹配中、英、韩主题词表的词。词频为样本视频数。",
+  "terms": [
+    "眼镜",
+    "珠宝",
+    "包袋",
+    "化妆刷",
+    "美妆海绵",
+    "粉扑",
+    "化妆包",
+    "冬季",
+    "节日",
+    "快闪店",
+    "系列",
+    "合作",
+    "穿搭",
+    "幕后"
+  ],
+  "accounts": [
+    {
+      "name": "J.ESTINA",
+      "id": "UC7e-MHte0nu3HkFxJfsTGZQ",
+      "website": "https://jestina.com/",
+      "category": "珠宝饰品",
+      "verification_url": "https://www.jestina.co.kr/",
+      "handle": "J.ESTINA",
+      "source_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7e-MHte0nu3HkFxJfsTGZQ",
+      "profile_url": "https://www.youtube.com/channel/UC7e-MHte0nu3HkFxJfsTGZQ",
+      "sample_count": 15
+    },
+    {
+      "name": "STAND OIL",
+      "id": "UCAkLbLYYdIbW49uw5bmVUlg",
+      "website": "https://standoil.kr/",
+      "category": "包袋",
+      "verification_url": "https://standoil.kr/",
+      "handle": "STAND OIL",
+      "source_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCAkLbLYYdIbW49uw5bmVUlg",
+      "profile_url": "https://www.youtube.com/channel/UCAkLbLYYdIbW49uw5bmVUlg",
+      "sample_count": 15
+    },
+    {
+      "name": "VODANA",
+      "id": "UCUfgUzQDy7fTWd_64OMiXwA",
+      "website": "https://www.voshop.co.kr/index.html",
+      "category": "美发造型工具",
+      "verification_url": "https://www.voshop.co.kr/index.html",
+      "handle": "VODANA",
+      "source_url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCUfgUzQDy7fTWd_64OMiXwA",
+      "profile_url": "https://www.youtube.com/channel/UCUfgUzQDy7fTWd_64OMiXwA",
+      "sample_count": 15
+    }
+  ],
+  "posts": [
+    {
+      "id": "yt:video:JeGlAB85k3I",
+      "platform": "YouTube",
+      "account": "VODANA",
+      "url": "https://www.youtube.com/watch?v=JeGlAB85k3I",
+      "published_at": "2027-01-01T01:00:23.000Z",
+      "text": "Harry Potter × OLIVE YOUNG 보다나 포켓 미니 판고데기 해리포터 에디션.❄️ #해리포터  #HarryPotter #HarryPotterStyle",
+      "keywords": [
+        "harrypotter",
+        "harrypotterstyle",
+        "해리포터"
+      ],
+      "views": 268,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/JeGlAB85k3I/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:3WsvgOQ1d0o",
+      "platform": "YouTube",
+      "account": "VODANA",
+      "url": "https://www.youtube.com/watch?v=3WsvgOQ1d0o",
+      "published_at": "2026-12-31T09:00:01.000Z",
+      "text": "Harry Potter × OLIVE YOUNG 보다나 글로우 핏 물결고데기 해리포터 에디션. 🪄 #해리포터  #HarryPotter #HarryPotterStyle",
+      "keywords": [
+        "harrypotter",
+        "harrypotterstyle",
+        "해리포터"
+      ],
+      "views": 461,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/3WsvgOQ1d0o/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:sqS9oBq4bP4",
+      "platform": "YouTube",
+      "account": "VODANA",
+      "url": "https://www.youtube.com/watch?v=sqS9oBq4bP4",
+      "published_at": "2026-12-29T09:00:16.000Z",
+      "text": "2027년 주목해야 할 헤어 트렌드👀 #2027 #헤어트렌드 #헤어스타일링",
+      "keywords": [
+        "2027",
+        "穿搭",
+        "헤어스타일링",
+        "헤어트렌드"
+      ],
+      "views": 710,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/sqS9oBq4bP4/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:r8Dbzq2gJVM",
+      "platform": "YouTube",
+      "account": "VODANA",
+      "url": "https://www.youtube.com/watch?v=r8Dbzq2gJVM",
+      "published_at": "2026-12-27T09:00:09.000Z",
+      "text": "𝒗𝒐𝒅𝒂𝒏𝒂 𝒃𝒖𝒃𝒃𝒍𝒆 𝒂𝒔𝒎𝒓 🎧🫧 #asmr #보다나버블 #노워시버블트리트먼트 #빗자루해방템 #정전기컷버블",
+      "keywords": [
+        "asmr",
+        "노워시버블트리트먼트",
+        "보다나버블",
+        "빗자루해방템",
+        "정전기컷버블"
+      ],
+      "views": 177,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/r8Dbzq2gJVM/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:acHLcGEMmuQ",
+      "platform": "YouTube",
+      "account": "VODANA",
+      "url": "https://www.youtube.com/watch?v=acHLcGEMmuQ",
+      "published_at": "2026-12-26T09:15:09.000Z",
+      "text": "보다나 핑크북 📖 Chapter 02 — 이지 업 헤어스타일러 플립",
+      "keywords": [
+        "穿搭",
+        "무선고데기",
+        "보다나",
+        "빗고데기",
+        "뿌리볼륨",
+        "헤어스타일링"
+      ],
+      "views": 119,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/acHLcGEMmuQ/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:szj9bNaBTHQ",
+      "platform": "YouTube",
+      "account": "VODANA",
+      "url": "https://www.youtube.com/watch?v=szj9bNaBTHQ",
+      "published_at": "2026-12-26T09:00:37.000Z",
+      "text": "보다나 핑크북 📖 Chapter 03 — 글로우 봉고데기 #S컬 #웨이브 #헤어볼륨",
+      "keywords": [
+        "s컬",
+        "웨이브",
+        "헤어볼륨"
+      ],
+      "views": 154,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/szj9bNaBTHQ/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:fs1YFrlOhvA",
+      "platform": "YouTube",
+      "account": "VODANA",
+      "url": "https://www.youtube.com/watch?v=fs1YFrlOhvA",
+      "published_at": "2026-12-24T09:00:15.000Z",
+      "text": "Holiday Hair Must-Haves. 👯‍♀️˚₊🎄♡ #christmas #styling #bestie",
+      "keywords": [
+        "bestie",
+        "christmas",
+        "styling",
+        "穿搭",
+        "节日"
+      ],
+      "views": 1186,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/fs1YFrlOhvA/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:yYvbUpuLMko",
+      "platform": "YouTube",
+      "account": "VODANA",
+      "url": "https://www.youtube.com/watch?v=yYvbUpuLMko",
+      "published_at": "2026-12-24T03:00:34.000Z",
+      "text": "POV: 크리스마스 약속 없다고 했더니 트리로 캐스팅됨 #보다나 #보다나보들이 #vodanavodle #vodanavodri #크리스마스",
+      "keywords": [
+        "vodanavodle",
+        "vodanavodri",
+        "节日",
+        "보다나",
+        "보다나보들이",
+        "크리스마스"
+      ],
+      "views": 56,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/yYvbUpuLMko/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:54tJjCdgSww",
+      "platform": "YouTube",
+      "account": "VODANA",
+      "url": "https://www.youtube.com/watch?v=54tJjCdgSww",
+      "published_at": "2026-12-20T09:00:37.000Z",
+      "text": "The snow-kissed holiday hair hack ❄️✨ #hairhack #glitterhair #holidayhair",
+      "keywords": [
+        "glitterhair",
+        "hairhack",
+        "holidayhair",
+        "节日"
+      ],
+      "views": 1386,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/54tJjCdgSww/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:isz0GYCk8dI",
+      "platform": "YouTube",
+      "account": "VODANA",
+      "url": "https://www.youtube.com/watch?v=isz0GYCk8dI",
+      "published_at": "2026-12-17T09:00:01.000Z",
+      "text": "Your new hair bestie, 보들이! 🎀  #보다나 #보다나보들이 #vodanavodle #vodanavodri",
+      "keywords": [
+        "vodanavodle",
+        "vodanavodri",
+        "보다나",
+        "보다나보들이"
+      ],
+      "views": 95,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/isz0GYCk8dI/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:aTKl5iD1--w",
+      "platform": "YouTube",
+      "account": "VODANA",
+      "url": "https://www.youtube.com/watch?v=aTKl5iD1--w",
+      "published_at": "2026-12-16T09:00:21.000Z",
+      "text": "산타 할아버지 기다리다가 그냥 제가 결제했어요. 🎅🏻💳 #보다나",
+      "keywords": [
+        "보다나"
+      ],
+      "views": 512,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/aTKl5iD1--w/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:m47OPd28mZ8",
+      "platform": "YouTube",
+      "account": "VODANA",
+      "url": "https://www.youtube.com/watch?v=m47OPd28mZ8",
+      "published_at": "2026-12-13T03:00:37.000Z",
+      "text": "POV : 머리카락 기강 잡는 중​ 🤨 #이지업플립 #무선빗고데기 #휴대용빗고데기",
+      "keywords": [
+        "무선빗고데기",
+        "이지업플립",
+        "휴대용빗고데기"
+      ],
+      "views": 2379,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/m47OPd28mZ8/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:6MhdVYn_OEI",
+      "platform": "YouTube",
+      "account": "VODANA",
+      "url": "https://www.youtube.com/watch?v=6MhdVYn_OEI",
+      "published_at": "2026-12-11T09:00:28.000Z",
+      "text": "POV: 산타 보들이 열일하는 중 🎅🏻🎁 #캐릭터 #보다나보들이 #vodanavodle",
+      "keywords": [
+        "vodanavodle",
+        "보다나보들이",
+        "캐릭터"
+      ],
+      "views": 619,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/6MhdVYn_OEI/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:dfAJItOpC9U",
+      "platform": "YouTube",
+      "account": "VODANA",
+      "url": "https://www.youtube.com/watch?v=dfAJItOpC9U",
+      "published_at": "2026-12-09T09:00:27.000Z",
+      "text": "What do you want for Christmas? 🎄",
+      "keywords": [
+        "节日"
+      ],
+      "views": 1579,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i1.ytimg.com/vi/dfAJItOpC9U/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:68YPdXGtPgA",
+      "platform": "YouTube",
+      "account": "VODANA",
+      "url": "https://www.youtube.com/watch?v=68YPdXGtPgA",
+      "published_at": "2026-12-07T09:00:20.000Z",
+      "text": "보다나 막내 인턴의 마지막 Vlog  🥲  #보다나 #인턴브이로그 #직장인브이로그",
+      "keywords": [
+        "보다나",
+        "인턴브이로그",
+        "직장인브이로그"
+      ],
+      "views": 12460,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/68YPdXGtPgA/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:AHdkEdfJ5QQ",
+      "platform": "YouTube",
+      "account": "J.ESTINA",
+      "url": "https://www.youtube.com/watch?v=AHdkEdfJ5QQ",
+      "published_at": "2026-11-19T00:00:03.000Z",
+      "text": "[제이에스티나] Holiday with HALO",
+      "keywords": [
+        "珠宝",
+        "系列",
+        "节日"
+      ],
+      "views": 14740,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/AHdkEdfJ5QQ/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:qqyPIXvJmVk",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=qqyPIXvJmVk",
+      "published_at": "2026-11-18T02:00:06.000Z",
+      "text": "STAND OIL 26HD 'Winter Frame'",
+      "keywords": [
+        "26hd",
+        "standoil",
+        "冬季",
+        "系列",
+        "节日",
+        "스탠드오일"
+      ],
+      "views": 236,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/qqyPIXvJmVk/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:KjnuCW2mIJU",
+      "platform": "YouTube",
+      "account": "J.ESTINA",
+      "url": "https://www.youtube.com/watch?v=KjnuCW2mIJU",
+      "published_at": "2026-11-04T08:15:30.000Z",
+      "text": "KEEP IT SHINNING : MIOELLO",
+      "keywords": [],
+      "views": 256,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/KjnuCW2mIJU/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:9r4Pi5w--WU",
+      "platform": "YouTube",
+      "account": "J.ESTINA",
+      "url": "https://www.youtube.com/watch?v=9r4Pi5w--WU",
+      "published_at": "2026-09-17T00:00:10.000Z",
+      "text": "[제이에스티나] SIGNATURE. J with IU",
+      "keywords": [
+        "珠宝",
+        "系列"
+      ],
+      "views": 11061,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/9r4Pi5w--WU/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:TMq-jCFbx2Q",
+      "platform": "YouTube",
+      "account": "J.ESTINA",
+      "url": "https://www.youtube.com/watch?v=TMq-jCFbx2Q",
+      "published_at": "2026-08-13T05:17:49.000Z",
+      "text": "𝑾𝒆𝒂𝒓 𝒕𝒉𝒆 𝑨𝒇𝒕𝒆𝒓𝒈𝒍𝒐𝒘 : 𝐌𝐄𝐑𝐋",
+      "keywords": [
+        "珠宝",
+        "穿搭",
+        "系列"
+      ],
+      "views": 671,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i1.ytimg.com/vi/TMq-jCFbx2Q/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:aMorAwhURRk",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=aMorAwhURRk",
+      "published_at": "2026-08-11T02:00:29.000Z",
+      "text": "STAND OIL 26FW 'Move, Mess, Mine'",
+      "keywords": [
+        "26fw",
+        "standoil",
+        "冬季",
+        "스탠드오일"
+      ],
+      "views": 1869,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/aMorAwhURRk/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:qjk-Yx8ADXo",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=qjk-Yx8ADXo",
+      "published_at": "2026-08-10T02:00:18.000Z",
+      "text": "STAND OIL 26FW 'Move, Mess, Mine'",
+      "keywords": [
+        "26fw",
+        "standoil",
+        "冬季",
+        "스탠드오일"
+      ],
+      "views": 333,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/qjk-Yx8ADXo/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:IjwBUWs-9oY",
+      "platform": "YouTube",
+      "account": "J.ESTINA",
+      "url": "https://www.youtube.com/watch?v=IjwBUWs-9oY",
+      "published_at": "2026-07-24T00:00:28.000Z",
+      "text": "[제이에스티나] MERL with IU",
+      "keywords": [
+        "珠宝",
+        "系列"
+      ],
+      "views": 5797,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/IjwBUWs-9oY/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:5HYY6Vnm-hg",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=5HYY6Vnm-hg",
+      "published_at": "2026-05-28T02:50:47.000Z",
+      "text": "[𝙿𝙻𝙰𝚈𝙻𝙸𝚂𝚃] For driving somewhere far away…🛵🎵💭",
+      "keywords": [],
+      "views": 72,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/5HYY6Vnm-hg/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:OMpUbsmeDO8",
+      "platform": "YouTube",
+      "account": "J.ESTINA",
+      "url": "https://www.youtube.com/watch?v=OMpUbsmeDO8",
+      "published_at": "2026-05-22T02:00:11.000Z",
+      "text": "UNIS with IU",
+      "keywords": [
+        "系列"
+      ],
+      "views": 60995,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/OMpUbsmeDO8/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:kB-f4_Ez9y4",
+      "platform": "YouTube",
+      "account": "J.ESTINA",
+      "url": "https://www.youtube.com/watch?v=kB-f4_Ez9y4",
+      "published_at": "2026-05-11T00:56:36.000Z",
+      "text": "𝗝.𝗘𝗦𝗧𝗜𝗡𝗔 X 21세기 대군부인",
+      "keywords": [
+        "21세기대군부인",
+        "jestina",
+        "珠宝",
+        "성희주귀걸이",
+        "성희주패션",
+        "제이에스티나"
+      ],
+      "views": 10617,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/kB-f4_Ez9y4/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:wBspbZyU0cM",
+      "platform": "YouTube",
+      "account": "J.ESTINA",
+      "url": "https://www.youtube.com/watch?v=wBspbZyU0cM",
+      "published_at": "2026-05-11T00:53:15.000Z",
+      "text": "𝗝.𝗘𝗦𝗧𝗜𝗡𝗔 X 21세기 대군부인",
+      "keywords": [
+        "21세기대군부인",
+        "jestina",
+        "珠宝",
+        "성희주귀걸이",
+        "성희주패션",
+        "제이에스티나"
+      ],
+      "views": 5591,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/wBspbZyU0cM/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:RhqGJOvTH38",
+      "platform": "YouTube",
+      "account": "J.ESTINA",
+      "url": "https://www.youtube.com/watch?v=RhqGJOvTH38",
+      "published_at": "2026-05-11T00:52:15.000Z",
+      "text": "𝗝.𝗘𝗦𝗧𝗜𝗡𝗔 X 21세기 대군부인",
+      "keywords": [
+        "21세기대군부인",
+        "jestina",
+        "珠宝",
+        "성희주귀걸이",
+        "성희주패션",
+        "제이에스티나"
+      ],
+      "views": 35126,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/RhqGJOvTH38/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:vUtz8ELvHuQ",
+      "platform": "YouTube",
+      "account": "J.ESTINA",
+      "url": "https://www.youtube.com/watch?v=vUtz8ELvHuQ",
+      "published_at": "2026-05-11T00:49:24.000Z",
+      "text": "𝗝.𝗘𝗦𝗧𝗜𝗡𝗔 X 21세기 대군부인",
+      "keywords": [
+        "21세기대군부인",
+        "jestina",
+        "珠宝",
+        "성희주귀걸이",
+        "성희주패션",
+        "제이에스티나"
+      ],
+      "views": 20676,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/vUtz8ELvHuQ/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:_UkVaa91x1c",
+      "platform": "YouTube",
+      "account": "J.ESTINA",
+      "url": "https://www.youtube.com/watch?v=_UkVaa91x1c",
+      "published_at": "2026-05-08T08:51:49.000Z",
+      "text": "𝗝.𝗘𝗦𝗧𝗜𝗡𝗔 X 21세기 대군부인",
+      "keywords": [
+        "珠宝"
+      ],
+      "views": 4596,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/_UkVaa91x1c/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:veTIZ7yhjxQ",
+      "platform": "YouTube",
+      "account": "J.ESTINA",
+      "url": "https://www.youtube.com/watch?v=veTIZ7yhjxQ",
+      "published_at": "2026-05-08T08:49:13.000Z",
+      "text": "𝗝.𝗘𝗦𝗧𝗜𝗡𝗔 X 21세기 대군부인",
+      "keywords": [
+        "珠宝"
+      ],
+      "views": 1306,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/veTIZ7yhjxQ/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:GjhLJrPw3Ek",
+      "platform": "YouTube",
+      "account": "J.ESTINA",
+      "url": "https://www.youtube.com/watch?v=GjhLJrPw3Ek",
+      "published_at": "2026-05-08T08:47:01.000Z",
+      "text": "𝗝.𝗘𝗦𝗧𝗜𝗡𝗔 X 21세기 대군부인",
+      "keywords": [
+        "珠宝"
+      ],
+      "views": 3379,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/GjhLJrPw3Ek/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:dLbhRw0ul5c",
+      "platform": "YouTube",
+      "account": "J.ESTINA",
+      "url": "https://www.youtube.com/watch?v=dLbhRw0ul5c",
+      "published_at": "2026-05-08T08:43:59.000Z",
+      "text": "𝗝.𝗘𝗦𝗧𝗜𝗡𝗔 X 21세기 대군부인",
+      "keywords": [
+        "珠宝"
+      ],
+      "views": 1201,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i1.ytimg.com/vi/dLbhRw0ul5c/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:IdkWP7phSn4",
+      "platform": "YouTube",
+      "account": "J.ESTINA",
+      "url": "https://www.youtube.com/watch?v=IdkWP7phSn4",
+      "published_at": "2026-05-08T08:41:48.000Z",
+      "text": "𝗝.𝗘𝗦𝗧𝗜𝗡𝗔 X 21세기 대군부인",
+      "keywords": [
+        "珠宝"
+      ],
+      "views": 1437,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/IdkWP7phSn4/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:lT3dOcSMtg0",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=lT3dOcSMtg0",
+      "published_at": "2026-03-04T02:00:49.000Z",
+      "text": "STAND OIL 26SS 'SO BREEZY'",
+      "keywords": [
+        "26ss",
+        "breezy",
+        "breezybag",
+        "standoil",
+        "스탠드오일"
+      ],
+      "views": 599,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i1.ytimg.com/vi/lT3dOcSMtg0/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:HHYWAWU6rt0",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=HHYWAWU6rt0",
+      "published_at": "2026-02-25T02:58:07.000Z",
+      "text": "STAND OIL 26SS ‘SO BREEZY’",
+      "keywords": [
+        "26ss",
+        "breezy",
+        "breezybag",
+        "standoil",
+        "스탠드오일"
+      ],
+      "views": 496,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i1.ytimg.com/vi/HHYWAWU6rt0/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:SByddKqfoXA",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=SByddKqfoXA",
+      "published_at": "2025-12-19T01:48:13.000Z",
+      "text": "STAND OIL 25MW 'LUCID WINTER'",
+      "keywords": [
+        "25mw",
+        "lucidwinter",
+        "standoil",
+        "冬季",
+        "스탠드오일"
+      ],
+      "views": 111,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/SByddKqfoXA/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:ottZJDZsNaw",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=ottZJDZsNaw",
+      "published_at": "2025-12-18T02:30:31.000Z",
+      "text": "STAND OIL 25MW ‘LUCID WINTER’",
+      "keywords": [
+        "25mw",
+        "lucidwinter",
+        "standoil",
+        "冬季",
+        "系列",
+        "스탠드오일"
+      ],
+      "views": 282,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/ottZJDZsNaw/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:aia15brMHUg",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=aia15brMHUg",
+      "published_at": "2025-10-24T02:50:37.000Z",
+      "text": "STAND OIL 25FW 'HAPPY TOGETHER' BTS",
+      "keywords": [
+        "幕后"
+      ],
+      "views": 78,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/aia15brMHUg/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:vk7W-DwVjNk",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=vk7W-DwVjNk",
+      "published_at": "2025-10-24T02:29:51.000Z",
+      "text": "STAND OIL 25FW ‘HAPPY TOGETHER’",
+      "keywords": [],
+      "views": 364,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/vk7W-DwVjNk/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:faGvpkitXrA",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=faGvpkitXrA",
+      "published_at": "2025-07-11T08:51:52.000Z",
+      "text": "𝗧𝗵𝗲 𝗖𝗼𝗹𝗹𝗲𝗰𝘁𝗶𝗼𝗻",
+      "keywords": [],
+      "views": 823,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/faGvpkitXrA/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:8LG_3FnOgY8",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=8LG_3FnOgY8",
+      "published_at": "2025-07-01T02:33:08.000Z",
+      "text": "𝗧𝗵𝗲 𝗖𝗼𝗹𝗹𝗲𝗰𝘁𝗶𝗼𝗻",
+      "keywords": [
+        "25hs",
+        "standoil",
+        "standoilfilm",
+        "standoilsunglasses",
+        "thecollection"
+      ],
+      "views": 1124,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i1.ytimg.com/vi/8LG_3FnOgY8/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:rIjUOzweRwY",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=rIjUOzweRwY",
+      "published_at": "2025-07-01T02:31:15.000Z",
+      "text": "𝗧𝗵𝗲 𝗖𝗼𝗹𝗹𝗲𝗰𝘁𝗶𝗼𝗻",
+      "keywords": [
+        "25hs",
+        "standoil",
+        "standoilfilm",
+        "standoilsunglasses",
+        "thecollection"
+      ],
+      "views": 593,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i3.ytimg.com/vi/rIjUOzweRwY/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:7gJL-sHgFpA",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=7gJL-sHgFpA",
+      "published_at": "2025-07-01T02:29:58.000Z",
+      "text": "𝗧𝗵𝗲 𝗖𝗼𝗹𝗹𝗲𝗰𝘁𝗶𝗼𝗻",
+      "keywords": [
+        "25hs",
+        "standoil",
+        "standoilfilm",
+        "standoilsunglasses",
+        "thecollection"
+      ],
+      "views": 2930,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i4.ytimg.com/vi/7gJL-sHgFpA/hqdefault.jpg"
+    },
+    {
+      "id": "yt:video:yDNxEkLcu_c",
+      "platform": "YouTube",
+      "account": "STAND OIL",
+      "url": "https://www.youtube.com/watch?v=yDNxEkLcu_c",
+      "published_at": "2025-07-01T02:27:26.000Z",
+      "text": "'The Collection' Trailer",
+      "keywords": [
+        "系列"
+      ],
+      "views": 2009,
+      "likes": null,
+      "comments": null,
+      "shares": null,
+      "thumbnail": "https://i2.ytimg.com/vi/yDNxEkLcu_c/hqdefault.jpg"
+    }
+  ],
+  "ads": [],
+  "topics": []
+}

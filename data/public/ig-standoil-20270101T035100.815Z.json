@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "Instagram · STAND OIL",
+  "observed_at": "2027-01-01T03:51:00.815Z",
+  "provider": "Instagram 公开主页",
+  "method": "免费主页展示的原帖",
+  "posts": [
+    {
+      "id": "ig:Dhores_hUU-",
+      "platform": "Instagram",
+      "account": "STAND OIL",
+      "url": "https://www.instagram.com/p/Dhores_hUU-/",
+      "text": "ʜᴀᴘᴘʏ ɴᴇᴡ ʏᴇᴀʀ 𝟤𝟢𝟤𝟩 🐑 \nᴡɪꜱʜɪɴɢ ʏᴏᴜ ʟᴏᴛꜱ ᴏꜰ ʟɪᴛᴛʟᴇ ᴊᴏʏꜱ, ᴇᴠᴇʀʏ ꜱɪɴɢʟᴇ ᴅᴀʏ!",
+      "keywords": [],
+      "kind": "视频",
+      "published_at": "2027-01-01T02:00:07Z",
+      "views": null,
+      "likes": 65,
+      "comments": 0
+    },
+    {
+      "id": "ig:Dgq4bmYGgQf",
+      "platform": "Instagram",
+      "account": "STAND OIL",
+      "url": "https://www.instagram.com/p/Dgq4bmYGgQf/",
+      "text": "A little extra, just because.\n\n#STANDOIL #스탠드오일 #26HD",
+      "keywords": [
+        "26hd",
+        "standoil",
+        "스탠드오일"
+      ],
+      "kind": "图文",
+      "published_at": "2026-12-08T02:00:01Z",
+      "views": null,
+      "likes": 186,
+      "comments": 5
+    },
+    {
+      "id": "ig:DgoTrIqGi7z",
+      "platform": "Instagram",
+      "account": "STAND OIL",
+      "url": "https://www.instagram.com/p/DgoTrIqGi7z/",
+      "text": "For gifting, or for keeping.\n\n#STANDOIL #스탠드오일 #26HD",
+      "keywords": [
+        "26hd",
+        "standoil",
+        "스탠드오일"
+      ],
+      "kind": "图文",
+      "published_at": "2026-12-07T02:00:01Z",
+      "views": null,
+      "likes": 268,
+      "comments": 1
+    },
+    {
+      "id": "ig:DgglQncBaFn",
+      "platform": "Instagram",
+      "account": "STAND OIL",
+      "url": "https://www.instagram.com/p/DgglQncBaFn/",
+      "text": "Ready for the Holidays.\n\nA little something for you.\n당신을 위한 작은 선물.\n\n#STANDOIL #스탠드오일 #26HD",
+      "keywords": [
+        "26hd",
+        "standoil",
+        "스탠드오일"
+      ],
+      "kind": "视频",
+      "published_at": "2026-12-04T02:00:05Z",
+      "views": null,
+      "likes": 144,
+      "comments": 3
+    },
+    {
+      "id": "ig:DgeAenhhkbG",
+      "platform": "Instagram",
+      "account": "STAND OIL",
+      "url": "https://www.instagram.com/p/DgeAenhhkbG/",
+      "text": "Ready for the Holidays.\n\nWhat to wear?\n홀리데이에는 뭘 입지?\n\n#STANDOIL #스탠드오일 #26HD",
+      "keywords": [
+        "26hd",
+        "standoil",
+        "节日",
+        "스탠드오일"
+      ],
+      "kind": "视频",
+      "published_at": "2026-12-03T02:00:05Z",
+      "views": null,
+      "likes": 106,
+      "comments": 0
+    },
+    {
+      "id": "ig:DgbbnuLhyb2",
+      "platform": "Instagram",
+      "account": "STAND OIL",
+      "url": "https://www.instagram.com/p/DgbbnuLhyb2/",
+      "text": "Ready for the Holidays.\n\nSomething‘s on the table.\n테이블 위에서 시작되는 홀리데이.\n\n#STANDOIL #스탠드오일 #26HD",
+      "keywords": [
+        "26hd",
+        "standoil",
+        "节日",
+        "스탠드오일"
+      ],
+      "kind": "视频",
+      "published_at": "2026-12-02T02:00:04Z",
+      "views": null,
+      "likes": 101,
+      "comments": 1
+    }
+  ],
+  "ads": [],
+  "ad_checks": [],
+  "topics": []
+}
