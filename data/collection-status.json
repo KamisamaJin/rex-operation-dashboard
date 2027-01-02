@@ -1,12 +1,12 @@
 {
-  "at": "2027-01-01T03:50:53.457526+00:00",
+  "at": "2027-01-02T03:31:12.217343+00:00",
   "source": "YouTube",
-  "error": "3 / 6 个频道未更新",
+  "error": "6 / 6 个频道未更新",
   "checks": [
     {
       "brand": "GENTLE MONSTER",
       "id": "UCzsa6G23UA7EzsZJWiucwBw",
-      "at": "2027-01-01T03:50:19+00:00",
+      "at": "2027-01-02T03:30:31+00:00",
       "ok": false,
       "reason": "HTTP Error 503: Service Unavailable",
       "last_success": "2026-12-27T02:36:19.324Z"
@@ -14,21 +14,23 @@
     {
       "brand": "J.ESTINA",
       "id": "UC7e-MHte0nu3HkFxJfsTGZQ",
-      "at": "2027-01-01T03:50:27+00:00",
-      "ok": true,
+      "at": "2027-01-02T03:30:38+00:00",
+      "ok": false,
+      "reason": "HTTP Error 503: Service Unavailable",
       "last_success": "2027-01-01T03:50:53.455Z"
     },
     {
       "brand": "STAND OIL",
       "id": "UCAkLbLYYdIbW49uw5bmVUlg",
-      "at": "2027-01-01T03:50:29+00:00",
-      "ok": true,
+      "at": "2027-01-02T03:30:45+00:00",
+      "ok": false,
+      "reason": "HTTP Error 503: Service Unavailable",
       "last_success": "2027-01-01T03:50:53.455Z"
     },
     {
       "brand": "PICCASSO BRUSH",
       "id": "UC4_-vbeZN3B3W5EfTzz-9sA",
-      "at": "2027-01-01T03:50:38+00:00",
+      "at": "2027-01-02T03:30:52+00:00",
       "ok": false,
       "reason": "HTTP Error 503: Service Unavailable",
       "last_success": "2026-12-31T03:43:38.651Z"
@@ -36,14 +38,15 @@
     {
       "brand": "VODANA",
       "id": "UCUfgUzQDy7fTWd_64OMiXwA",
-      "at": "2027-01-01T03:50:45+00:00",
-      "ok": true,
+      "at": "2027-01-02T03:30:58+00:00",
+      "ok": false,
+      "reason": "HTTP Error 503: Service Unavailable",
       "last_success": "2027-01-01T03:50:53.455Z"
     },
     {
       "brand": "STONEHENgE",
       "id": "UC6HxuvGkgRPQxi9be95ldfg",
-      "at": "2027-01-01T03:50:46+00:00",
+      "at": "2027-01-02T03:31:05+00:00",
       "ok": false,
       "reason": "HTTP Error 503: Service Unavailable",
       "last_success": "2026-12-27T02:36:19.324Z"

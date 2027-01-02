@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "region": "韩国",
+  "source": "Meta 广告库 · 937771446243835",
+  "observed_at": "2027-01-02T03:31:28.277Z",
+  "provider": "ScrapeCreators",
+  "method": "广告主主页首批素材",
+  "posts": [],
+  "ads": [
+    {
+      "id": "1209631334877218",
+      "page_id": "937771446243835",
+      "account": "PICCASSO BRUSH",
+      "text": "🚨 피카소 클리어런스 세일 종료 임박!\n\n최대 72% 할인 혜택이 곧 종료됩니다.\n\n눈여겨봤던 피카소 브러쉬를\n특별한 가격으로 만날 마지막 기회!\n\n1월 5일 세일 종료.\n더 늦기 전에 피카소 라운지에서 만나보세요.",
+      "url": "https://www.facebook.com/ads/library/?id=1209631334877218",
+      "status": "active",
+      "start": "2026-12-29",
+      "kind": "IMAGE"
+    },
+    {
+      "id": "2479869036151854",
+      "page_id": "937771446243835",
+      "account": "PICCASSO BRUSH",
+      "text": "내가 커버하고 싶은 부위는? 👀\n\n다크서클, 잡티, 모공까지\n피카소 270 컨실러 브러쉬로 섬세하게 커버!\n\n굴곡진 부위에도 얇고 균일하게 밀착되고,\n가볍게 톡톡 두드리면 경계 없이 자연스러운 블렌딩.\n\n필요한 부위만 정교하게 커버해\n매끈하고 깔끔한 피부 표현을 완성해 보세요. 🤎",
+      "url": "https://www.facebook.com/ads/library/?id=2479869036151854",
+      "status": "active",
+      "start": "2026-12-29",
+      "kind": "VIDEO"
+    },
+    {
+      "id": "1482478210429801",
+      "page_id": "937771446243835",
+      "account": "PICCASSO BRUSH",
+      "text": "내가 커버하고 싶은 부위는? 👀\n\n다크서클, 잡티, 모공까지\n피카소 270 컨실러 브러쉬로 섬세하게 커버!\n\n굴곡진 부위에도 얇고 균일하게 밀착되고,\n가볍게 톡톡 두드리면 경계 없이 자연스러운 블렌딩.\n\n필요한 부위만 정교하게 커버해\n매끈하고 깔끔한 피부 표현을 완성해 보세요. 🤎",
+      "url": "https://www.facebook.com/ads/library/?id=1482478210429801",
+      "status": "active",
+      "start": "2026-12-29",
+      "kind": "VIDEO"
+    },
+    {
+      "id": "1152171567449861",
+      "page_id": "937771446243835",
+      "account": "PICCASSO BRUSH",
+      "text": "2027년, 아직도 작년 브러쉬 그대로?\n\n새로운 한 해,\n메이크업 브러쉬도 새롭게 바꿔보세요.\n\n매일의 메이크업을 위한 새로운 시작,\n피카소와 함께하세요. 🤍",
+      "url": "https://www.facebook.com/ads/library/?id=1152171567449861",
+      "status": "active",
+      "start": "2026-12-31",
+      "kind": "DPA"
+    }
+  ],
+  "ad_checks": [
+    {
+      "account": "PICCASSO BRUSH",
+      "page_id": "937771446243835",
+      "count": null,
+      "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=KR&view_all_page_id=937771446243835"
+    }
+  ],
+  "topics": []
+}

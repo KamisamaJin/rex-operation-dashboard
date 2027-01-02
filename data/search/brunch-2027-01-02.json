@@ -1,0 +1,231 @@
+{
+  "source": "BrunchStory",
+  "url": "https://brunch.co.kr/keyword/%EC%A3%BC%EC%96%BC%EB%A6%AC",
+  "period": "2026-12-14 至 2027-01-01",
+  "topics": [
+    "가방",
+    "주얼리",
+    "안경",
+    "헤어스타일"
+  ],
+  "attempted": 12,
+  "articles": [
+    {
+      "url": "https://brunch.co.kr/@ges0514/385",
+      "title": "어른이 동시 쓰기",
+      "published_at": "2027-01-01T22:18:58+09:00",
+      "topics": [
+        "가방"
+      ],
+      "tags": [
+        "가방",
+        "동시"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@jyoungstone/205",
+      "title": "14.9g에 월 구독료까지, AI 안경 새해 판도",
+      "published_at": "2027-01-01T11:13:11+09:00",
+      "topics": [
+        "안경"
+      ],
+      "tags": [
+        "AI",
+        "안경",
+        "애플"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@f8d02ca073704f6/14",
+      "title": "손가락이 간지러운 퇴근 길",
+      "published_at": "2027-01-01T07:48:16+09:00",
+      "topics": [
+        "가방"
+      ],
+      "tags": [
+        "가방",
+        "명품"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@isumstudio/168",
+      "title": "나의 기저귀가방 연대기",
+      "published_at": "2026-12-31T23:27:10+09:00",
+      "topics": [
+        "가방"
+      ],
+      "tags": [
+        "가방",
+        "기저귀",
+        "기저귀가방"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@834df4158dfe470/22",
+      "title": "4화. \"공대생이 만든 앱 같다\"에서",
+      "published_at": "2026-12-31T19:52:53+09:00",
+      "topics": [
+        "안경"
+      ],
+      "tags": [
+        "개발",
+        "시리",
+        "안경"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@intj-t/18",
+      "title": "10화 · 목이 꺾여도 좋을 에메랄드와 코발트 스피넬",
+      "published_at": "2026-12-31T19:17:44+09:00",
+      "topics": [
+        "주얼리"
+      ],
+      "tags": [
+        "에메랄드",
+        "주얼리"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@intj-t/7",
+      "title": "4화 · 복숭아빛 모거나이트와 GD도 울고갈 루벨라이트",
+      "published_at": "2026-12-31T18:58:34+09:00",
+      "topics": [
+        "주얼리"
+      ],
+      "tags": [
+        "반지",
+        "보석",
+        "주얼리"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@ff91f0e4a1d5412/281",
+      "title": "제2부 — 보는 사람과 보이는 사람",
+      "published_at": "2026-12-25T23:19:19+09:00",
+      "topics": [
+        "헤어스타일"
+      ],
+      "tags": [
+        "미용실",
+        "해외여행",
+        "헤어스타일"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@fae71a11f52349e/3038",
+      "title": "대항해시대의 스페인인 헤어스타일은 대머리에 가까웠다",
+      "published_at": "2026-12-16T23:20:48+09:00",
+      "topics": [
+        "헤어스타일"
+      ],
+      "tags": [
+        "대머리",
+        "스페인",
+        "헤어스타일"
+      ]
+    },
+    {
+      "url": "https://brunch.co.kr/@yeirene/1917",
+      "title": "장면",
+      "published_at": "2026-12-14T20:24:55+09:00",
+      "topics": [
+        "주얼리"
+      ],
+      "tags": [
+        "아빠",
+        "일기",
+        "주얼리"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "term": "동시",
+      "count": 1,
+      "url": "https://brunch.co.kr/@ges0514/385"
+    },
+    {
+      "term": "AI",
+      "count": 1,
+      "url": "https://brunch.co.kr/@jyoungstone/205"
+    },
+    {
+      "term": "애플",
+      "count": 1,
+      "url": "https://brunch.co.kr/@jyoungstone/205"
+    },
+    {
+      "term": "명품",
+      "count": 1,
+      "url": "https://brunch.co.kr/@f8d02ca073704f6/14"
+    },
+    {
+      "term": "기저귀",
+      "count": 1,
+      "url": "https://brunch.co.kr/@isumstudio/168"
+    },
+    {
+      "term": "기저귀가방",
+      "count": 1,
+      "url": "https://brunch.co.kr/@isumstudio/168"
+    },
+    {
+      "term": "개발",
+      "count": 1,
+      "url": "https://brunch.co.kr/@834df4158dfe470/22"
+    },
+    {
+      "term": "시리",
+      "count": 1,
+      "url": "https://brunch.co.kr/@834df4158dfe470/22"
+    },
+    {
+      "term": "에메랄드",
+      "count": 1,
+      "url": "https://brunch.co.kr/@intj-t/18"
+    },
+    {
+      "term": "반지",
+      "count": 1,
+      "url": "https://brunch.co.kr/@intj-t/7"
+    },
+    {
+      "term": "보석",
+      "count": 1,
+      "url": "https://brunch.co.kr/@intj-t/7"
+    },
+    {
+      "term": "미용실",
+      "count": 1,
+      "url": "https://brunch.co.kr/@ff91f0e4a1d5412/281"
+    },
+    {
+      "term": "해외여행",
+      "count": 1,
+      "url": "https://brunch.co.kr/@ff91f0e4a1d5412/281"
+    },
+    {
+      "term": "대머리",
+      "count": 1,
+      "url": "https://brunch.co.kr/@fae71a11f52349e/3038"
+    },
+    {
+      "term": "스페인",
+      "count": 1,
+      "url": "https://brunch.co.kr/@fae71a11f52349e/3038"
+    },
+    {
+      "term": "아빠",
+      "count": 1,
+      "url": "https://brunch.co.kr/@yeirene/1917"
+    },
+    {
+      "term": "일기",
+      "count": 1,
+      "url": "https://brunch.co.kr/@yeirene/1917"
+    }
+  ],
+  "topic_failures": [],
+  "article_failures": 0,
+  "observed_at": "2027-01-02T03:32:24+00:00"
+}

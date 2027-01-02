@@ -1,23 +1,23 @@
 {
   "naver": {
-    "at": "2027-01-01T03:51:44+00:00",
+    "at": "2027-01-02T03:31:51+00:00",
     "ok": true
   },
   "daum": {
-    "at": "2027-01-01T03:51:46+00:00",
+    "at": "2027-01-02T03:31:53+00:00",
     "ok": true
   },
   "wconcept": {
-    "at": "2027-01-01T03:51:48+00:00",
+    "at": "2027-01-02T03:31:56+00:00",
     "ok": false,
-    "reason": "W Concept 公开榜暂不可读 · 打开韩国站 · display.wconcept.co.kr ·  · 403 display.wconcept.co.kr · Error"
+    "reason": "W Concept 公开榜暂不可读 · 查看热门搜索 · display.wconcept.co.kr · W컨셉(W CONCEPT) · TimeoutError"
   },
   "zigzag": {
-    "at": "2027-01-01T03:51:59+00:00",
+    "at": "2027-01-02T03:32:20+00:00",
     "ok": true
   },
   "brunch": {
-    "at": "2027-01-01T03:52:01+00:00",
+    "at": "2027-01-02T03:32:24+00:00",
     "ok": true
   }
 }
